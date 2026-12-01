@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Numbers for a Line</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column on drafting-paper grey; every figure sits in a white field with its caption beneath. */
+:root{
+  --paper:#eef0ee; --field:#fbfcfb; --ink:#1b2127; --muted:#5a6570; --rule:#cfd5d2;
+  --line1:#1c6bb0; --line2:#4c7d1c; --point:#c4551a; --step:#6a52c4; --mult:#b23a78; --axis:#b8443a;
+  --font-display:"IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#15191c; --field:#1c2125; --ink:#e6eaec; --muted:#9aa5ad; --rule:#333b41;
+    --line1:#6fb3ee; --line2:#9ccb5e; --point:#f0935a; --step:#a996f2; --mult:#ee7fb5; --axis:#e88278;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#15191c; --field:#1c2125; --ink:#e6eaec; --muted:#9aa5ad; --rule:#333b41;
+  --line1:#6fb3ee; --line2:#9ccb5e; --point:#f0935a; --step:#a996f2; --mult:#ee7fb5; --axis:#e88278;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6}
+main{max-width:44rem;margin:0 auto;padding:2.2rem 1.1rem 4rem}
+h1{font-family:var(--font-display);font-weight:500;font-size:2.15rem;line-height:1.15;margin:0 0 .3rem;text-wrap:balance}
+.sub{font-family:var(--font-display);font-style:italic;font-size:1.25rem;color:var(--muted);margin:0 0 1.2rem}
+h2{font-family:var(--font-display);font-weight:500;font-size:1.45rem;line-height:1.25;margin:2.8rem 0 .6rem;padding-top:1rem;border-top:1px solid var(--rule);text-wrap:balance}
+h2 .num{color:var(--muted);font-family:var(--font-mono);font-size:1rem;margin-right:.6rem}
+h3{font-size:1.02rem;font-weight:600;margin:1.6rem 0 .3rem}
+p{margin:.7rem 0}
+.lead{font-size:1.08rem}
+.meta{color:var(--muted);font-size:.9rem}
+.tri{font-family:var(--font-mono);font-size:.94em;white-space:nowrap}
+ul,ol{padding-left:1.3rem;margin:.6rem 0}
+li{margin:.3rem 0}
+figure{margin:1.4rem 0;background:var(--field);border:1px solid var(--rule);border-radius:6px;padding:1rem 1rem .9rem}
+figure svg{display:block;width:100%;height:auto;max-width:30rem;margin:0 auto}
+figure.wide svg{max-width:34rem}
+figcaption{margin-top:.8rem;font-size:.93rem;color:var(--ink)}
+figcaption b{font-weight:600}
+svg text{font-family:var(--font-body);fill:var(--ink)}
+svg text.lab{font-size:15px;font-weight:600}
+svg text.tick{font-size:12.5px;fill:var(--muted)}
+.tw{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.85rem}
+td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.key{list-style:none;padding:0;margin:.7rem 0 0;font-size:.93rem}
+.key li{display:flex;gap:.6rem;align-items:baseline;margin:.25rem 0}
+.sw{flex:0 0 1.6rem;height:0;border-top:3px solid var(--ink);transform:translateY(-.25rem)}
+.sw.l1{border-color:var(--line1)} .sw.l2{border-color:var(--line2)} .sw.st{border-color:var(--step);border-top-style:dashed}
+.sw.ax{border-color:var(--axis);border-top-width:1.5px} .sw.th{border-top-width:1.5px} .sw.mu{border-color:var(--mult)} .sw.sp{border-color:var(--step)}
+.sw.dt{border:0;width:.7rem;height:.7rem;flex:0 0 .7rem;border-radius:50%;background:var(--point);transform:none;margin:0 .45rem}
+.slotbox{margin:1rem 0}
+.slot-title{font-weight:600;margin:0 0 .5rem}
+.slots{display:grid;grid-template-columns:minmax(4.6rem,auto) repeat(3,minmax(0,1fr));gap:.3rem .5rem;align-items:center;max-width:27rem}
+.sl-h,.sl-s{font-size:.82rem;color:var(--muted);text-align:center}
+.sl-l{font-size:.82rem;color:var(--muted);line-height:1.25}
+.sl-b{font-family:var(--font-mono);font-weight:500;font-size:1.1rem;text-align:center;padding:.35rem 0;border:2px solid var(--ink);border-radius:5px;background:var(--paper)}
+.sl-b.line{border-color:var(--line1)} .sl-b.point{border-color:var(--point)}
+.sl-x{text-align:center;color:var(--muted);line-height:1}
+.sl-p{font-family:var(--font-mono);font-size:.82rem;text-align:center;white-space:nowrap}
+.slot-sum{font-size:.93rem;margin:.6rem 0 0}
+.exch{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:flex-start;margin:1rem 0 .2rem}
+.exch .pair{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;justify-items:center}
+.exch small{grid-column:1 / -1;font-size:.8rem;color:var(--muted);text-align:center;line-height:1.25}
+.exch .arr{align-self:center;color:var(--muted);padding-bottom:1.6rem}
+.bx{font-family:var(--font-mono);font-weight:500;min-width:2.6rem;text-align:center;padding:.3rem .4rem;border:2px solid var(--ink);border-radius:5px;background:var(--paper)}
+.bx.a{border-color:var(--mult)} .bx.b{border-color:var(--step)}
+.ctl{display:grid;grid-template-columns:5.4rem minmax(0,1fr) 2.6rem;gap:.4rem .7rem;align-items:center;margin:.3rem 0}
+.ctl label{font-size:.92rem}
+.ctl output{font-family:var(--font-mono);text-align:right;font-size:.95rem}
+.ctl-h{font-size:.82rem;color:var(--muted);margin:.9rem 0 .1rem}
+input[type=range]{width:100%;accent-color:var(--line1);min-height:28px}
+.presets{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 .3rem}
+button{font:inherit;font-size:.88rem;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:.4rem .65rem;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--line1);outline-offset:2px}
+.read{font-size:.95rem;margin-top:.8rem;border-top:1px solid var(--rule);padding-top:.6rem}
+.read div{margin:.2rem 0}
+.read b{font-family:var(--font-mono);font-weight:500}
+.note{border-left:3px solid var(--rule);padding:.1rem 0 .1rem .9rem;color:var(--ink);margin:1rem 0}
+dl{margin:.6rem 0}
+dt{font-weight:600;margin-top:.9rem}
+dd{margin:.15rem 0 0}
+.std{color:var(--muted)}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Three Numbers for a Line</h1>
+<p class="sub">and for a point, and for a step</p>
+
+<p class="lead">In the plane, a point, a line and a step can each be written as three numbers. Written that way, the question "does this point lie on this line?" becomes one small sum that comes out as zero or does not. This page builds that up in six parts, each with a figure.</p>
+<p class="meta">Prepared 30 November 2026 from a working session of 29 and 30 November. Everything stated here is classical. The names for things are plain words; the standard name follows each in the Terms at the end.</p>
+
+<div class="tw"><table>
+<thead><tr><th>kind</th><th>written</th><th>third number</th><th>what it is</th></tr></thead>
+<tbody>
+<tr><td>point</td><td class="n">(across, up, 1)</td><td class="n">1</td><td>a place</td></tr>
+<tr><td>step</td><td class="n">(across, up, 0)</td><td class="n">0</td><td>a change of place</td></tr>
+<tr><td>line</td><td class="n">(first, second, third)</td><td class="n">any</td><td>a test that is applied to points</td></tr>
+</tbody></table></div>
+
+<h2><span class="num">1</span>A point</h2>
+<p>Lay a grid on the plane with a corner where the two axes cross. A point is a place on the grid. It is found by two measurements from the corner: how far <b>across</b> and how far <b>up</b>.</p>
+<p>A point is written with those two numbers and then a third number, which is always 1. The point 2 across and 1 up is <span class="tri">(2, 1, 1)</span>. For now the 1 is only a marker that says "this is a place". Part 4 shows what it keeps track of, and part 6 shows where it comes from.</p>
+<figure>
+<svg viewBox="0 0 360 250" role="img" aria-label="Two points on a grid"><title>Two points on a grid</title><desc>A grid numbered 1 to 5 across and 1 to 4 up. Point P is 2 across and 1 up, written (2, 1, 1). Point Q is 5 across and 3 up, written (5, 3, 1). Dotted lines run from each point to the two axes.</desc><line x1="60.0" y1="215.0" x2="295.4" y2="215.0" stroke="var(--muted)" stroke-width="0.9"/><line x1="60.0" y1="215.0" x2="60.0" y2="23.6" stroke="var(--muted)" stroke-width="0.9"/><line x1="104.0" y1="215.0" x2="104.0" y2="219.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="104.0" y="233.0" text-anchor="middle">1</text><line x1="148.0" y1="215.0" x2="148.0" y2="219.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="148.0" y="233.0" text-anchor="middle">2</text><line x1="192.0" y1="215.0" x2="192.0" y2="219.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="192.0" y="233.0" text-anchor="middle">3</text><line x1="236.0" y1="215.0" x2="236.0" y2="219.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="236.0" y="233.0" text-anchor="middle">4</text><line x1="280.0" y1="215.0" x2="280.0" y2="219.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="280.0" y="233.0" text-anchor="middle">5</text><line x1="56.0" y1="171.0" x2="60.0" y2="171.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="51.0" y="175.0" text-anchor="end">1</text><line x1="56.0" y1="127.0" x2="60.0" y2="127.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="51.0" y="131.0" text-anchor="end">2</text><line x1="56.0" y1="83.0" x2="60.0" y2="83.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="51.0" y="87.0" text-anchor="end">3</text><line x1="56.0" y1="39.0" x2="60.0" y2="39.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="51.0" y="43.0" text-anchor="end">4</text><text class="tick" x="301.4" y="219.0" text-anchor="start">across</text><text class="tick" x="60.0" y="15.6" text-anchor="middle">up</text><line x1="148.0" y1="215.0" x2="148.0" y2="171.0" stroke="var(--axis)" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="60.0" y1="171.0" x2="148.0" y2="171.0" stroke="var(--axis)" stroke-width="0.9" stroke-dasharray="3 3"/><circle cx="148.0" cy="171.0" r="5" fill="var(--point)"/><text class="lab" x="158.0" y="163.0" text-anchor="start">P = (2, 1, 1)</text><line x1="280.0" y1="215.0" x2="280.0" y2="83.0" stroke="var(--axis)" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="60.0" y1="83.0" x2="280.0" y2="83.0" stroke="var(--axis)" stroke-width="0.9" stroke-dasharray="3 3"/><circle cx="280.0" cy="83.0" r="5" fill="var(--point)"/><text class="lab" x="270.0" y="74.0" text-anchor="end">Q = (5, 3, 1)</text></svg>
+<figcaption><b>Figure 1. Two points.</b> P is 2 across and 1 up. Q is 5 across and 3 up. The dotted lines run from each point back to the axes, landing on the ticks that give its first two numbers.</figcaption>
+</figure>
+
+<h2><span class="num">2</span>A line</h2>
+<p>A line is also written as three numbers, but they mean something different. They are the three parts of a rule:</p>
+<p class="tri" style="white-space:normal">first × across + second × up + third = 0</p>
+<p>A point lies on the line when its across and its up satisfy the rule.</p>
+<ul>
+<li><b>The first two numbers are multipliers.</b> They say how many times to count a point's across and how many times to count its up. They do not say where anything is.</li>
+<li><b>The third number places the line.</b> With the first two numbers fixed, changing the third slides the line across the grid without turning it.</li>
+</ul>
+<p>The line m is <span class="tri">(1, 1, −3)</span>. Its rule is across + up − 3 = 0, so m is where the across and the up add to 3. The line n is <span class="tri">(1, 1, −1)</span>, where they add to 1.</p>
+<figure>
+<svg viewBox="0 0 360 250" role="img" aria-label="Two lines with the same first two numbers"><title>Two lines with the same first two numbers</title><desc>The blue line m crosses each axis at the tick 3. The green line n crosses each axis at the tick 1. They are parallel. Dashed lines show other levels of the same stack.</desc><line x1="60.0" y1="215.0" x2="295.4" y2="215.0" stroke="var(--muted)" stroke-width="0.9"/><line x1="60.0" y1="215.0" x2="60.0" y2="23.6" stroke="var(--muted)" stroke-width="0.9"/><line x1="104.0" y1="215.0" x2="104.0" y2="219.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="104.0" y="233.0" text-anchor="middle">1</text><line x1="148.0" y1="215.0" x2="148.0" y2="219.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="148.0" y="233.0" text-anchor="middle">2</text><line x1="192.0" y1="215.0" x2="192.0" y2="219.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="192.0" y="233.0" text-anchor="middle">3</text><line x1="236.0" y1="215.0" x2="236.0" y2="219.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="236.0" y="233.0" text-anchor="middle">4</text><line x1="280.0" y1="215.0" x2="280.0" y2="219.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="280.0" y="233.0" text-anchor="middle">5</text><line x1="56.0" y1="171.0" x2="60.0" y2="171.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="51.0" y="175.0" text-anchor="end">1</text><line x1="56.0" y1="127.0" x2="60.0" y2="127.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="51.0" y="131.0" text-anchor="end">2</text><line x1="56.0" y1="83.0" x2="60.0" y2="83.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="51.0" y="87.0" text-anchor="end">3</text><line x1="56.0" y1="39.0" x2="60.0" y2="39.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="51.0" y="43.0" text-anchor="end">4</text><text class="tick" x="301.4" y="219.0" text-anchor="start">across</text><text class="tick" x="60.0" y="15.6" text-anchor="middle">up</text><line x1="60.0" y1="127.0" x2="148.0" y2="215.0" stroke="var(--muted)" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="60.0" y1="39.0" x2="236.0" y2="215.0" stroke="var(--muted)" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="280.0" y1="215.0" x2="104.0" y2="39.0" stroke="var(--muted)" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="60.0" y1="83.0" x2="192.0" y2="215.0" stroke="var(--line1)" stroke-width="2.4"/><line x1="60.0" y1="171.0" x2="104.0" y2="215.0" stroke="var(--line2)" stroke-width="2.4"/><circle cx="192.0" cy="215.0" r="3.5" fill="var(--line1)"/><circle cx="60.0" cy="83.0" r="3.5" fill="var(--line1)"/><circle cx="104.0" cy="215.0" r="3.5" fill="var(--line2)"/><circle cx="60.0" cy="171.0" r="3.5" fill="var(--line2)"/><text class="lab" x="134.0" y="143.0" text-anchor="start">m</text><text class="lab" x="90.0" y="187.0" text-anchor="start">n</text></svg>
+<figcaption><b>Figure 2. Two lines with the same first two numbers.</b> The blue line m crosses each axis at the tick 3. The green line n crosses each axis at the tick 1. They are parallel because their first two numbers agree. The dashed lines are other lines of the same family, for third numbers −2, −4 and −5.</figcaption>
+</figure>
+
+<h3>Why the third number is −3 and not 3</h3>
+<p>The rule is always written so that it comes out as zero on the line. "Across plus up equals 3" becomes "across + up − 3 = 0", and the three numbers are read off in order: 1, 1, −3. The numbers <span class="tri">(1, 1, 3)</span> describe a different line, where across plus up equals −3. That line lies down and to the left of the corner.</p>
+
+<h3>A common factor makes no difference</h3>
+<p>The numbers <span class="tri">(2, 2, −6)</span> give zero at exactly the same points as <span class="tri">(1, 1, −3)</span>, so they describe the same line m. So do <span class="tri">(−1, −1, 3)</span>. Three numbers with one factor to spare leave two free choices, which is the right count for a line in a plane.</p>
+
+<h3>Where the line meets the axes</h3>
+<p>On the across axis the up is 0, so the line crosses it where first × across = −third. On the up axis the across is 0. For the line k = <span class="tri">(2, 1, −4)</span> that gives the tick 4 ÷ 2 = 2 on the across axis and the tick 4 ÷ 1 = 4 on the up axis. The two ticks are equal only when the two multipliers are equal, as they are for m and n.</p>
+
+<p class="note">On this page lines are named m, n, k and j. The letter l is avoided because it reads as the numeral 1.</p>
+
+<h2><span class="num">3</span>Applying a line to a point</h2>
+<p>To test a point against a line, set the line's three numbers above the point's three numbers, multiply down each column, and add the three products. If the total is 0, the point lies on the line.</p>
+<figure>
+<div class="slotbox"><p class="slot-title">Line m = (1, 1, −3), applied to the point (2, 1, 1)</p><div class="slots"><div class="sl-h"></div><div class="sl-h">first</div><div class="sl-h">second</div><div class="sl-h">third</div><div class="sl-l">line:<br>multipliers</div><div class="sl-b line">1</div><div class="sl-b line">1</div><div class="sl-b line">−3</div><div></div><div class="sl-x">×</div><div class="sl-x">×</div><div class="sl-x">×</div><div class="sl-l">point:<br>position</div><div class="sl-b point">2</div><div class="sl-b point">1</div><div class="sl-b point">1</div><div></div><div class="sl-s">across</div><div class="sl-s">up</div><div class="sl-s">always 1</div><div class="sl-l">products</div><div class="sl-p">1 × 2 = 2</div><div class="sl-p">1 × 1 = 1</div><div class="sl-p">−3 × 1 = −3</div></div><p class="slot-sum">added: 2 + 1 + (−3) = 0, so the point is on the line</p></div>
+<div class="slotbox"><p class="slot-title">Line k = (2, 1, −4), applied to the point (1, 2, 1)</p><div class="slots"><div class="sl-h"></div><div class="sl-h">first</div><div class="sl-h">second</div><div class="sl-h">third</div><div class="sl-l">line:<br>multipliers</div><div class="sl-b line">2</div><div class="sl-b line">1</div><div class="sl-b line">−4</div><div></div><div class="sl-x">×</div><div class="sl-x">×</div><div class="sl-x">×</div><div class="sl-l">point:<br>position</div><div class="sl-b point">1</div><div class="sl-b point">2</div><div class="sl-b point">1</div><div></div><div class="sl-s">across</div><div class="sl-s">up</div><div class="sl-s">always 1</div><div class="sl-l">products</div><div class="sl-p">2 × 1 = 2</div><div class="sl-p">1 × 2 = 2</div><div class="sl-p">−4 × 1 = −4</div></div><p class="slot-sum">added: 2 + 2 + (−4) = 0, so the point is on the line</p></div>
+<figcaption><b>Figure 3. Two worked tests.</b> Blue boxes hold a line's numbers and orange boxes a point's. "Across" and "up" are always read from the orange row, never from the blue one. In the first test the blue row begins 1, 1: count the across once and the up once. In the second it begins 2, 1: count the across twice and the up once.</figcaption>
+</figure>
+<p>When the total is not 0, it is still a number, and all the points that give the same number lie on a line parallel to the first. So a line's three numbers sort the whole plane into parallel <b>levels</b>, numbered by the total. The line itself is the level numbered 0. The other levels are not part of the line: doubling the three numbers doubles every level number and leaves only the zero level where it was.</p>
+
+<figure class="wide">
+<svg id="g-svg" viewBox="0 0 380 222" role="img" aria-label="A grid with a line, its neighbouring levels and a test point"></svg>
+<div class="presets" role="group" aria-label="Example lines">
+<button type="button" data-p="1,1,-3">m (1, 1, −3)</button>
+<button type="button" data-p="1,1,-1">n (1, 1, −1)</button>
+<button type="button" data-p="2,1,-4">k (2, 1, −4)</button>
+<button type="button" data-p="0,1,-2">level (0, 1, −2)</button>
+<button type="button" data-p="1,0,-4">upright (1, 0, −4)</button>
+<button type="button" data-p="1,-1,0">through the corner (1, −1, 0)</button>
+<button type="button" data-p="2,2,-6">m doubled (2, 2, −6)</button>
+</div>
+<p class="ctl-h">The line's three numbers</p>
+<div class="ctl"><label for="la">first</label><input type="range" min="-2" max="2" step="1" value="1" id="la"><output id="va" for="la"></output></div>
+<div class="ctl"><label for="lb">second</label><input type="range" min="-2" max="2" step="1" value="1" id="lb"><output id="vb" for="lb"></output></div>
+<div class="ctl"><label for="lc">third</label><input type="range" min="-8" max="4" step="1" value="-3" id="lc"><output id="vc" for="lc"></output></div>
+<p class="ctl-h">The point</p>
+<div class="ctl"><label for="px">across</label><input type="range" min="0" max="6" step="0.5" value="1" id="px"><output id="vx" for="px"></output></div>
+<div class="ctl"><label for="py">up</label><input type="range" min="0" max="4" step="0.5" value="2" id="py"><output id="vy" for="py"></output></div>
+<div class="read" aria-live="polite">
+<div>line: <b id="o1"></b></div>
+<div>point: <b id="o2"></b></div>
+<div>line applied to point: <b id="o3"></b></div>
+<div id="o4"></div>
+</div>
+<figcaption><b>Figure 4. Try it.</b> The heavy blue line is the zero level of the three numbers shown. The dashed lines are the levels numbered −2, −1, 1 and 2. The orange dot is the point being tested. Move only the third slider and the line slides without turning. Move the first or second and it turns. Compare "m" with "m doubled": the blue line stays put and the dashed levels close up.</figcaption>
+</figure>
+
+<h2><span class="num">4</span>A step</h2>
+<p>A <b>step</b> is a change of place: so much across and so much up. It says how far to go and in which direction, and nothing about where to start. A step is written with third number 0. The step "2 across and 1 up" is <span class="tri">(2, 1, 0)</span>.</p>
+<figure>
+<svg viewBox="0 0 360 250" role="img" aria-label="The same step taken from two starting points"><title>The same step taken from two starting points</title><desc>Points A at (1, 1) and B at (3, 2) are joined by a purple arrow going 2 across and 1 up. Points D at (1, 3) and E at (3, 4) are joined by an equal arrow.</desc><defs><marker id="ah5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><line x1="60.0" y1="215.0" x2="295.4" y2="215.0" stroke="var(--muted)" stroke-width="0.9"/><line x1="60.0" y1="215.0" x2="60.0" y2="23.6" stroke="var(--muted)" stroke-width="0.9"/><line x1="104.0" y1="215.0" x2="104.0" y2="219.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="104.0" y="233.0" text-anchor="middle">1</text><line x1="148.0" y1="215.0" x2="148.0" y2="219.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="148.0" y="233.0" text-anchor="middle">2</text><line x1="192.0" y1="215.0" x2="192.0" y2="219.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="192.0" y="233.0" text-anchor="middle">3</text><line x1="236.0" y1="215.0" x2="236.0" y2="219.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="236.0" y="233.0" text-anchor="middle">4</text><line x1="280.0" y1="215.0" x2="280.0" y2="219.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="280.0" y="233.0" text-anchor="middle">5</text><line x1="56.0" y1="171.0" x2="60.0" y2="171.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="51.0" y="175.0" text-anchor="end">1</text><line x1="56.0" y1="127.0" x2="60.0" y2="127.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="51.0" y="131.0" text-anchor="end">2</text><line x1="56.0" y1="83.0" x2="60.0" y2="83.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="51.0" y="87.0" text-anchor="end">3</text><line x1="56.0" y1="39.0" x2="60.0" y2="39.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="51.0" y="43.0" text-anchor="end">4</text><text class="tick" x="301.4" y="219.0" text-anchor="start">across</text><text class="tick" x="60.0" y="15.6" text-anchor="middle">up</text><line x1="104.0" y1="171.0" x2="185.7" y2="130.1" stroke="var(--step)" stroke-width="2.6" marker-end="url(#ah5)"/><circle cx="104.0" cy="171.0" r="5" fill="var(--point)"/><circle cx="192.0" cy="127.0" r="5" fill="var(--point)"/><text class="lab" x="96.0" y="189.0" text-anchor="end">A</text><text class="lab" x="201.0" y="121.0" text-anchor="start">B</text><line x1="104.0" y1="83.0" x2="185.7" y2="42.1" stroke="var(--step)" stroke-width="2.6" marker-end="url(#ah5)"/><circle cx="104.0" cy="83.0" r="5" fill="var(--point)"/><circle cx="192.0" cy="39.0" r="5" fill="var(--point)"/><text class="lab" x="96.0" y="101.0" text-anchor="end">D</text><text class="lab" x="201.0" y="33.0" text-anchor="start">E</text></svg>
+<figcaption><b>Figure 5. One step, two starting points.</b> The purple arrow from A to B goes 2 across and 1 up. So does the arrow from D to E. They are the same step, <span class="tri">(2, 1, 0)</span>, taken from different places.</figcaption>
+</figure>
+<p>The gap between two points is a step. Subtract slot by slot and the two 1s cancel:</p>
+<p class="tri" style="white-space:normal">B − A = (3, 2, 1) − (1, 1, 1) = (2, 1, 0)</p>
+<p>The third number keeps the books on what each combination produces.</p>
+<div class="tw"><table>
+<thead><tr><th>combination</th><th>third numbers</th><th>result</th></tr></thead>
+<tbody>
+<tr><td>point + step</td><td class="n">1 + 0 = 1</td><td>a point</td></tr>
+<tr><td>step + step</td><td class="n">0 + 0 = 0</td><td>a step</td></tr>
+<tr><td>point − point</td><td class="n">1 − 1 = 0</td><td>a step</td></tr>
+<tr><td>point + point</td><td class="n">1 + 1 = 2</td><td>neither, as it stands</td></tr>
+</tbody></table></div>
+<p>The last row needs one refinement. Three numbers with third number 2 do name something once all three are halved. <span class="tri">(0, 4, 1) + (1, 2, 1) = (1, 6, 2)</span>, and halving gives <span class="tri">(½, 3, 1)</span>, the point midway between the two.</p>
+<p>When a line is applied to a step, the line's third number multiplies 0 and drops out. Whether a step runs along a line depends only on the line's first two numbers, not on where the line sits.</p>
+
+<h2><span class="num">5</span>Across a line and along it</h2>
+<p>The line k is <span class="tri">(2, 1, −4)</span>, yet to the eye it runs "1 across for 2 up". Both are right, because they are different things.</p>
+<div class="tw"><table>
+<thead><tr><th>thing</th><th>numbers</th><th>meaning</th></tr></thead>
+<tbody>
+<tr><td>the line k</td><td class="n">(2, 1, −4)</td><td>multipliers: count the across twice and the up once</td></tr>
+<tr><td>the step along k</td><td class="n">(−1, 2, 0)</td><td>1 less across, 2 more up</td></tr>
+</tbody></table></div>
+<p>The step along a line is the step its multipliers cannot detect. Moving along k must not change "twice the across plus the up", or the move would leave the line:</p>
+<p class="tri" style="white-space:normal">2 × (−1) + 1 × 2 + (−4) × 0 = 0</p>
+<p>There is a quick way to find it: exchange the first two numbers and change the sign of one.</p>
+<div class="exch" role="img" aria-label="Three pairs of boxes: 2 and 1, then 1 and 2, then minus 1 and 2">
+<div class="pair"><span class="bx a">2</span><span class="bx b">1</span><small>multipliers<br>across k</small></div>
+<div class="arr">→</div>
+<div class="pair"><span class="bx b">1</span><span class="bx a">2</span><small>exchanged</small></div>
+<div class="arr">→</div>
+<div class="pair"><span class="bx b">−1</span><span class="bx a">2</span><small>one sign changed<br>along k</small></div>
+</div>
+<div class="tw"><table>
+<thead><tr><th>line</th><th>multipliers</th><th>runs in the direction</th></tr></thead>
+<tbody>
+<tr><td>m, n</td><td class="n">1, 1</td><td class="n">−1, 1</td></tr>
+<tr><td>k, j</td><td class="n">2, 1</td><td class="n">−1, 2</td></tr>
+</tbody></table></div>
+<p>For m and n the exchange cannot be seen, because both multipliers are 1.</p>
+<figure>
+<svg viewBox="0 0 360 250" role="img" aria-label="Across the line k and along it"><title>Across the line k and along it</title><desc>A true-shape grid with the blue line k through the tick 2 across and the tick 4 up. From the point 1 across, 2 up, a pink arrow goes 2 across and 1 up, leaving the line squarely. A purple arrow lies on the line, going 1 back across and 2 up.</desc><defs><marker id="ah6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><line x1="60.0" y1="215.0" x2="251.4" y2="215.0" stroke="var(--muted)" stroke-width="0.9"/><line x1="60.0" y1="215.0" x2="60.0" y2="23.6" stroke="var(--muted)" stroke-width="0.9"/><line x1="104.0" y1="215.0" x2="104.0" y2="219.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="104.0" y="233.0" text-anchor="middle">1</text><line x1="148.0" y1="215.0" x2="148.0" y2="219.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="148.0" y="233.0" text-anchor="middle">2</text><line x1="192.0" y1="215.0" x2="192.0" y2="219.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="192.0" y="233.0" text-anchor="middle">3</text><line x1="236.0" y1="215.0" x2="236.0" y2="219.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="236.0" y="233.0" text-anchor="middle">4</text><line x1="56.0" y1="171.0" x2="60.0" y2="171.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="51.0" y="175.0" text-anchor="end">1</text><line x1="56.0" y1="127.0" x2="60.0" y2="127.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="51.0" y="131.0" text-anchor="end">2</text><line x1="56.0" y1="83.0" x2="60.0" y2="83.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="51.0" y="87.0" text-anchor="end">3</text><line x1="56.0" y1="39.0" x2="60.0" y2="39.0" stroke="var(--muted)" stroke-width="0.9"/><text class="tick" x="51.0" y="43.0" text-anchor="end">4</text><text class="tick" x="257.4" y="219.0" text-anchor="start">across</text><text class="tick" x="60.0" y="15.6" text-anchor="middle">up</text><line x1="60.0" y1="39.0" x2="148.0" y2="215.0" stroke="var(--line1)" stroke-width="2.0"/><line x1="126.0" y1="171.0" x2="85.1" y2="89.3" stroke="var(--step)" stroke-width="3.4" marker-end="url(#ah6)"/><line x1="104.0" y1="127.0" x2="185.7" y2="86.1" stroke="var(--mult)" stroke-width="3.0" marker-end="url(#ah6)"/><path d="M99.5 118.1 L108.5 113.6 L112.9 122.5" fill="none" stroke="var(--ink)" stroke-width="1"/><circle cx="104.0" cy="127.0" r="4.5" fill="var(--point)"/><text class="tick" x="200.0" y="87.0" text-anchor="start">multipliers (2, 1)</text><text class="tick" x="138.0" y="185.0" text-anchor="start">runs (−1, 2)</text><text class="lab" x="79.0" y="57.0" text-anchor="start">k</text></svg>
+<figcaption><b>Figure 6. The multipliers point across the line; the step runs along it.</b> The grid is true-shape: a unit across is as long as a unit up, and the axes are square. The pink arrow starts at the point <span class="tri">(1, 2, 1)</span> of k and goes 2 across and 1 up. Those are k's multipliers drawn as if they were a step. The purple arrow lies on k and is the step <span class="tri">(−1, 2, 0)</span>. The small corner mark shows the two arrows square to each other.</figcaption>
+</figure>
+<p>Exchanging two numbers and changing one sign is what a quarter turn does to any step on a true-shape grid. That is why the pink arrow leaves the line squarely.</p>
+<p class="note">The right angle in Figure 6 depends on the grid being true-shape. On a skewed grid the same numbers would give arrows that do not look square. The sum that comes out as 0 does not depend on the grid at all. So "the step runs along the line" is a fact about the three numbers, and "the multipliers point squarely across it" is a fact about how the grid is drawn.</p>
+
+<h2><span class="num">6</span>The eye picture</h2>
+<p>The third numbers have a single source. Place an eye, O, off the plane of the drawing and one unit away from it. Through O runs a second plane, parallel to the first.</p>
+<ul>
+<li><b>A point of the drawing is a sight line from O.</b> A sight line is a direction in space, and a direction takes three numbers: across, up, and how far toward the drawing. Scaled so that it lands on the drawing, the third number is 1.</li>
+<li><b>A step is a direction that lies in the eye's own plane.</b> It has nothing toward the drawing, so its third number is 0, and it never reaches the drawing.</li>
+<li><b>A line of the drawing is a sight plane through O.</b> The line's three numbers are the rule that comes out as 0 on that whole plane. "The point lies on the line" says that the sight line lies in the sight plane.</li>
+</ul>
+<figure class="wide">
+<svg viewBox="0 58 400 272" role="img" aria-label="Paraline view: the lines m and n, their sight planes and the hinge"><title>Paraline view: the lines m and n, their sight planes and the hinge</title><desc>Two parallel planes one unit apart. The lower passes through the eye O; the upper is the plane of the drawing, with corner C above O. Each plane carries an across axis and an up axis with ticks. In the upper plane lie the blue line m and the green line n, parallel to each other. A shaded plane runs from a heavy hinge line through O up to each of them. A solid line from O reaches the point P on m. A dashed purple arrow with the same across and up lies in the lower plane.</desc><defs><marker id="ah7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><polygon points="185.7,296.0 371.9,251.9 215.3,188.1 29.1,232.2" fill="none" stroke="var(--muted)" stroke-width="1"/><line x1="181.0" y1="274.5" x2="329.2" y2="239.4" stroke="var(--axis)" stroke-width="0.9"/><line x1="213.5" y1="275.5" x2="83.9" y2="222.7" stroke="var(--axis)" stroke-width="0.9"/><circle cx="238.0" cy="261.0" r="2.3" fill="var(--axis)"/><circle cx="276.0" cy="252.0" r="2.3" fill="var(--axis)"/><circle cx="314.0" cy="243.0" r="2.3" fill="var(--axis)"/><circle cx="173.0" cy="259.0" r="2.3" fill="var(--axis)"/><circle cx="146.0" cy="248.0" r="2.3" fill="var(--axis)"/><circle cx="119.0" cy="237.0" r="2.3" fill="var(--axis)"/><circle cx="92.0" cy="226.0" r="2.3" fill="var(--axis)"/><polygon points="243.7,271.3 330.2,148.5 102.8,141.5 156.3,268.7" fill="var(--line1)" fill-opacity="0.14" stroke="var(--line1)" stroke-width="0.6"/><polygon points="243.7,271.3 254.2,166.5 156.8,163.5 156.3,268.7" fill="var(--line2)" fill-opacity="0.14" stroke="var(--line2)" stroke-width="0.6"/><polygon points="185.7,201.0 371.9,156.9 215.3,93.1 29.1,137.2" fill="none" stroke="var(--muted)" stroke-width="1"/><line x1="181.0" y1="179.5" x2="329.2" y2="144.4" stroke="var(--axis)" stroke-width="0.9"/><line x1="213.5" y1="180.5" x2="83.9" y2="127.7" stroke="var(--axis)" stroke-width="0.9"/><circle cx="238.0" cy="166.0" r="2.3" fill="var(--axis)"/><circle cx="276.0" cy="157.0" r="2.3" fill="var(--axis)"/><circle cx="314.0" cy="148.0" r="2.3" fill="var(--axis)"/><circle cx="173.0" cy="164.0" r="2.3" fill="var(--axis)"/><circle cx="146.0" cy="153.0" r="2.3" fill="var(--axis)"/><circle cx="119.0" cy="142.0" r="2.3" fill="var(--axis)"/><circle cx="92.0" cy="131.0" r="2.3" fill="var(--axis)"/><line x1="243.7" y1="271.3" x2="156.3" y2="268.7" stroke="var(--ink)" stroke-width="2.8"/><line x1="330.2" y1="148.5" x2="102.8" y2="141.5" stroke="var(--line1)" stroke-width="2.6"/><text class="lab" x="89.8" y="146.1" text-anchor="middle">m</text><line x1="254.2" y1="166.5" x2="156.8" y2="163.5" stroke="var(--line2)" stroke-width="2.6"/><text class="lab" x="143.8" y="168.1" text-anchor="middle">n</text><line x1="200.0" y1="270.0" x2="200.0" y2="175.0" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/><line x1="249.0" y1="146.0" x2="276.0" y2="157.0" stroke="var(--axis)" stroke-width="0.9" stroke-dasharray="2 3"/><line x1="249.0" y1="146.0" x2="173.0" y2="164.0" stroke="var(--axis)" stroke-width="0.9" stroke-dasharray="2 3"/><line x1="249.0" y1="241.0" x2="276.0" y2="252.0" stroke="var(--axis)" stroke-width="0.9" stroke-dasharray="2 3"/><line x1="249.0" y1="241.0" x2="173.0" y2="259.0" stroke="var(--axis)" stroke-width="0.9" stroke-dasharray="2 3"/><line x1="249.0" y1="146.0" x2="249.0" y2="241.0" stroke="var(--muted)" stroke-width="0.9" stroke-dasharray="2 3"/><line x1="200.0" y1="270.0" x2="249.0" y2="146.0" stroke="var(--ink)" stroke-width="1.6"/><line x1="200.0" y1="270.0" x2="243.8" y2="244.1" stroke="var(--step)" stroke-width="2.0" stroke-dasharray="6 3" marker-end="url(#ah7)"/><circle cx="200.0" cy="270.0" r="4.2" fill="var(--ink)"/><circle cx="200.0" cy="175.0" r="3.2" fill="var(--axis)"/><circle cx="249.0" cy="146.0" r="5" fill="var(--point)"/><text class="tick" x="247.0" y="184.0" text-anchor="middle">1</text><text class="tick" x="285.0" y="175.0" text-anchor="middle">2</text><text class="tick" x="323.0" y="166.0" text-anchor="middle">3</text><text class="tick" x="161.0" y="179.0" text-anchor="end">1</text><text class="tick" x="107.0" y="157.0" text-anchor="end">3</text><text class="lab" x="196.0" y="292.0" text-anchor="end">O</text><line x1="163.0" y1="200.0" x2="196.0" y2="178.0" stroke="var(--muted)" stroke-width="0.6" stroke-dasharray="2 2"/><text class="lab" x="156.0" y="209.0" text-anchor="middle">C</text><text class="lab" x="259.0" y="151.0" text-anchor="start">P</text><text class="tick" x="371.9" y="79.1" text-anchor="end">plane of the drawing: third number 1</text><text class="tick" x="29.1" y="314.0" text-anchor="start">plane through the eye: third number 0</text></svg>
+<ul class="key">
+<li><span class="sw l1"></span><span>m = <span class="tri">(1, 1, −3)</span>, and its sight plane</span></li>
+<li><span class="sw l2"></span><span>n = <span class="tri">(1, 1, −1)</span>, and its sight plane</span></li>
+<li><span class="sw"></span><span>hinge: the direction both lines run in, <span class="tri">(−1, 1, 0)</span></span></li>
+<li><span class="sw th"></span><span>sight line <span class="tri">(2, 1, 1)</span>: reaches the drawing at P</span></li>
+<li><span class="sw st"></span><span>step <span class="tri">(2, 1, 0)</span>: stays in the eye's plane, directly below</span></li>
+<li><span class="sw ax"></span><span>axes and ticks: across runs to the right, up to the upper left</span></li>
+</ul>
+<figcaption><b>Figure 7. The lines m and n seen from the side.</b> The drawing is a paraline: parallel lines in space are drawn parallel. O is the eye, <span class="tri">(0, 0, 0)</span>. C is the corner of the grid, <span class="tri">(0, 0, 1)</span>, one unit above O along the dotted line. P is the point 2 across and 1 up, on m. Both sight planes pass through the heavy hinge line through O.</figcaption>
+</figure>
+<p>The figure shows what each of a line's numbers does.</p>
+<ul>
+<li><b>The first two numbers fix the hinge.</b> Every line beginning <span class="tri">(1, 1, …)</span> has a sight plane through the same hinge, which is why all such lines are parallel. The hinge is the step along those lines, seen as a direction from the eye.</li>
+<li><b>The third number tilts the sight plane about the hinge.</b> At −3 the plane meets the drawing along m, and at −1 along n. Tilting the plane slides the line across the drawing without turning it.</li>
+</ul>
+<figure class="wide">
+<svg viewBox="0 58 400 272" role="img" aria-label="Paraline view: the lines k and j, their sight planes and the hinge"><title>Paraline view: the lines k and j, their sight planes and the hinge</title><desc>Two parallel planes one unit apart. The lower passes through the eye O; the upper is the plane of the drawing, with corner C above O. Each plane carries an across axis and an up axis with ticks. In the upper plane lie the blue line k and the green line j, parallel to each other. A shaded plane runs from a heavy hinge line through O up to each of them. A solid line from O reaches the point P on k. A dashed purple arrow with the same across and up lies in the lower plane.</desc><defs><marker id="ah8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><polygon points="185.7,296.0 371.9,251.9 215.3,188.1 29.1,232.2" fill="none" stroke="var(--muted)" stroke-width="1"/><line x1="181.0" y1="274.5" x2="329.2" y2="239.4" stroke="var(--axis)" stroke-width="0.9"/><line x1="213.5" y1="275.5" x2="83.9" y2="222.7" stroke="var(--axis)" stroke-width="0.9"/><circle cx="238.0" cy="261.0" r="2.3" fill="var(--axis)"/><circle cx="276.0" cy="252.0" r="2.3" fill="var(--axis)"/><circle cx="314.0" cy="243.0" r="2.3" fill="var(--axis)"/><circle cx="173.0" cy="259.0" r="2.3" fill="var(--axis)"/><circle cx="146.0" cy="248.0" r="2.3" fill="var(--axis)"/><circle cx="119.0" cy="237.0" r="2.3" fill="var(--axis)"/><circle cx="92.0" cy="226.0" r="2.3" fill="var(--axis)"/><polygon points="239.1,275.5 287.5,158.6 78.2,129.1 160.9,264.5" fill="var(--line1)" fill-opacity="0.14" stroke="var(--line1)" stroke-width="0.6"/><polygon points="239.1,275.5 249.5,167.6 123.0,149.8 160.9,264.5" fill="var(--line2)" fill-opacity="0.14" stroke="var(--line2)" stroke-width="0.6"/><polygon points="185.7,201.0 371.9,156.9 215.3,93.1 29.1,137.2" fill="none" stroke="var(--muted)" stroke-width="1"/><line x1="181.0" y1="179.5" x2="329.2" y2="144.4" stroke="var(--axis)" stroke-width="0.9"/><line x1="213.5" y1="180.5" x2="83.9" y2="127.7" stroke="var(--axis)" stroke-width="0.9"/><circle cx="238.0" cy="166.0" r="2.3" fill="var(--axis)"/><circle cx="276.0" cy="157.0" r="2.3" fill="var(--axis)"/><circle cx="314.0" cy="148.0" r="2.3" fill="var(--axis)"/><circle cx="173.0" cy="164.0" r="2.3" fill="var(--axis)"/><circle cx="146.0" cy="153.0" r="2.3" fill="var(--axis)"/><circle cx="119.0" cy="142.0" r="2.3" fill="var(--axis)"/><circle cx="92.0" cy="131.0" r="2.3" fill="var(--axis)"/><line x1="239.1" y1="275.5" x2="160.9" y2="264.5" stroke="var(--ink)" stroke-width="2.8"/><line x1="287.5" y1="158.6" x2="78.2" y2="129.1" stroke="var(--line1)" stroke-width="2.6"/><text class="lab" x="65.3" y="132.2" text-anchor="middle">k</text><line x1="249.5" y1="167.6" x2="123.0" y2="149.8" stroke="var(--line2)" stroke-width="2.6"/><text class="lab" x="110.1" y="152.9" text-anchor="middle">j</text><line x1="200.0" y1="270.0" x2="200.0" y2="175.0" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/><line x1="184.0" y1="144.0" x2="238.0" y2="166.0" stroke="var(--axis)" stroke-width="0.9" stroke-dasharray="2 3"/><line x1="184.0" y1="144.0" x2="146.0" y2="153.0" stroke="var(--axis)" stroke-width="0.9" stroke-dasharray="2 3"/><line x1="184.0" y1="239.0" x2="238.0" y2="261.0" stroke="var(--axis)" stroke-width="0.9" stroke-dasharray="2 3"/><line x1="184.0" y1="239.0" x2="146.0" y2="248.0" stroke="var(--axis)" stroke-width="0.9" stroke-dasharray="2 3"/><line x1="184.0" y1="144.0" x2="184.0" y2="239.0" stroke="var(--muted)" stroke-width="0.9" stroke-dasharray="2 3"/><line x1="200.0" y1="270.0" x2="184.0" y2="144.0" stroke="var(--ink)" stroke-width="1.6"/><line x1="200.0" y1="270.0" x2="186.8" y2="244.3" stroke="var(--step)" stroke-width="2.0" stroke-dasharray="6 3" marker-end="url(#ah8)"/><circle cx="200.0" cy="270.0" r="4.2" fill="var(--ink)"/><circle cx="200.0" cy="175.0" r="3.2" fill="var(--axis)"/><circle cx="184.0" cy="144.0" r="5" fill="var(--point)"/><text class="tick" x="247.0" y="184.0" text-anchor="middle">1</text><text class="tick" x="285.0" y="175.0" text-anchor="middle">2</text><text class="tick" x="134.0" y="168.0" text-anchor="end">2</text><text class="tick" x="80.0" y="146.0" text-anchor="end">4</text><text class="lab" x="196.0" y="292.0" text-anchor="end">O</text><line x1="163.0" y1="200.0" x2="196.0" y2="178.0" stroke="var(--muted)" stroke-width="0.6" stroke-dasharray="2 2"/><text class="lab" x="156.0" y="209.0" text-anchor="middle">C</text><text class="lab" x="194.0" y="149.0" text-anchor="start">P</text><text class="tick" x="371.9" y="79.1" text-anchor="end">plane of the drawing: third number 1</text><text class="tick" x="29.1" y="314.0" text-anchor="start">plane through the eye: third number 0</text></svg>
+<ul class="key">
+<li><span class="sw l1"></span><span>k = <span class="tri">(2, 1, −4)</span>, and its sight plane</span></li>
+<li><span class="sw l2"></span><span>j = <span class="tri">(2, 1, −2)</span>, and its sight plane</span></li>
+<li><span class="sw"></span><span>hinge: the direction both lines run in, <span class="tri">(−1, 2, 0)</span></span></li>
+<li><span class="sw th"></span><span>sight line <span class="tri">(1, 2, 1)</span>: reaches the drawing at P</span></li>
+<li><span class="sw st"></span><span>step <span class="tri">(1, 2, 0)</span>: stays in the eye's plane, directly below</span></li>
+</ul>
+<figcaption><b>Figure 8. The lines k and j in the same setting.</b> k crosses the across axis at the tick 2 and the up axis at the tick 4. j crosses them at 1 and 2. P is the point 1 across and 2 up, on k. Compared with Figure 7, only the hinge has changed: it has turned in the eye's plane from "1 less across per 1 up" to "1 less across per 2 up".</figcaption>
+</figure>
+<p>One set of three numbers names nothing: <span class="tri">(0, 0, 0)</span>. It is the eye itself, and it gives no direction to look in. Every other set is either a point of the drawing, after scaling its third number to 1, or a step.</p>
+<p>Because a point and a line each carry three numbers, matched slot for slot, the two kinds can change places. That exchange is the subject of point and line duality, which this page stops short of.</p>
+
+<h2><span class="num">7</span>What is claimed</h2>
+<div class="tw"><table>
+<thead><tr><th>statement</th><th>standing</th></tr></thead>
+<tbody>
+<tr><td>A point of the plane can be written as three numbers with third number 1, and a line as three numbers free up to a common factor.</td><td>classical</td></tr>
+<tr><td>A point lies on a line exactly when the line's numbers applied to the point's numbers give 0.</td><td>classical</td></tr>
+<tr><td>The gap between two points has third number 0, and a line applied to it ignores the line's third number.</td><td>classical</td></tr>
+<tr><td>The step along the line (a, b, c) is (−b, a, 0).</td><td>classical</td></tr>
+<tr><td>On a true-shape grid the multipliers, drawn as a step, are square to the line.</td><td>classical; depends on the grid</td></tr>
+<tr><td>Points are sight lines, lines are sight planes, and steps are directions in the eye's plane.</td><td>classical</td></tr>
+</tbody></table></div>
+<p class="meta">Checks. A script verified 48 statements made on this page: every worked sum, every listed point of m, n, k and j, the axis ticks, the step arithmetic, the midpoint, and the exchange rule. The static figures are drawn from computed coordinates by the same script. Nothing here has been audited outside this session.</p>
+
+<h2><span class="num">8</span>Terms</h2>
+<p class="meta">The plain words are this page's own. The standard name, for looking things up elsewhere, follows each.</p>
+<dl>
+<dt>across, up</dt><dd>The two measurements that place a point on the grid, taken from the corner along the two axes. <span class="std">Standard: the coordinates x and y.</span></dd>
+<dt>corner</dt><dd>The place where the two axes cross, with across 0 and up 0. Written (0, 0, 1) and marked C in Figures 7 and 8. <span class="std">Standard: the origin of the plane.</span></dd>
+<dt>point</dt><dd>A place. Written (across, up, 1). <span class="std">Standard: a point in homogeneous coordinates, (x : y : 1).</span></dd>
+<dt>step</dt><dd>A change of place, written (across, up, 0). It can be taken from any starting point. <span class="std">Standard: a vector, or displacement. As a direction from the eye: a point at infinity.</span></dd>
+<dt>third number</dt><dd>The last of the three numbers. For a point it is 1, for a step 0. For a line it is the number that places the line. <span class="std">Standard: the homogeneous coordinate, often written w for points and c for lines.</span></dd>
+<dt>line</dt><dd>Written (first, second, third): the three parts of the rule first × across + second × up + third = 0. <span class="std">Standard: homogeneous line coordinates [a : b : c].</span></dd>
+<dt>multipliers</dt><dd>A line's first two numbers. They say how many times the across and the up are counted. <span class="std">Standard: the coefficients a and b. Drawn as an arrow on a true-shape grid, they are the line's normal vector.</span></dd>
+<dt>applying a line to a point</dt><dd>Multiplying matching numbers and adding the three products. <span class="std">Standard: evaluating the linear form, or the pairing of a covector with a vector: ax + by + cw.</span></dd>
+<dt>common factor</dt><dd>One number multiplying all three. It changes neither a line nor the sight line of a point. <span class="std">Standard: homogeneous coordinates are defined up to scale.</span></dd>
+<dt>level</dt><dd>All the points that give the same total when a line's numbers are applied to them. Levels of one line are parallel lines. <span class="std">Standard: a level set of the linear form.</span></dd>
+<dt>zero level</dt><dd>The level whose total is 0. It is the line itself. <span class="std">Standard: the kernel, or zero set, of the linear form.</span></dd>
+<dt>tick</dt><dd>A numbered mark on an axis. A line (a, b, c) crosses the across axis at the tick −c ÷ a and the up axis at −c ÷ b. <span class="std">Standard: the intercepts.</span></dd>
+<dt>step along a line</dt><dd>The step that keeps a point on the line: for (a, b, c) it is (−b, a, 0). <span class="std">Standard: the direction vector of the line; its point at infinity.</span></dd>
+<dt>exchange</dt><dd>Swapping a line's first two numbers and changing the sign of one, to get the step along it. <span class="std">Standard: rotation through a right angle.</span></dd>
+<dt>true-shape grid</dt><dd>A grid whose units across and up are equal and whose axes are square. <span class="std">Standard: an orthonormal coordinate system.</span></dd>
+<dt>eye, O</dt><dd>The place off the drawing from which every point is a direction. Written (0, 0, 0). <span class="std">Standard: the origin of three-dimensional space; the centre of projection.</span></dd>
+<dt>plane of the drawing</dt><dd>The plane one unit from the eye, where the third number is 1. <span class="std">Standard: the affine plane w = 1; the picture plane.</span></dd>
+<dt>eye's plane</dt><dd>The plane through the eye parallel to the drawing, where the third number is 0. <span class="std">Standard: the plane w = 0, whose directions are the points at infinity.</span></dd>
+<dt>sight line</dt><dd>A straight line through the eye. Each one that reaches the drawing marks one point there. <span class="std">Standard: a line through the origin; a one-dimensional subspace.</span></dd>
+<dt>sight plane</dt><dd>A plane through the eye. It meets the drawing in one line. <span class="std">Standard: a plane through the origin; a two-dimensional subspace.</span></dd>
+<dt>hinge</dt><dd>The line through the eye, in the eye's plane, that the sight planes of parallel lines share. <span class="std">Standard: the common point at infinity of a family of parallel lines.</span></dd>
+<dt>paraline</dt><dd>A drawing of a solid arrangement in which lines parallel in space are drawn parallel. <span class="std">Standard: a parallel projection; an axonometric or oblique drawing.</span></dd>
+</dl>
+
+<footer>
+<p>Two other uses of the word "step" came up in the working session and are not meant here: a step of 45° about a point, meaning one application of a turn, and a step of a construction, meaning one stage of it. On this page "step" means only a change of place.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var OX=62,OY=196,U=42,W=6,H=4;
+  var C={ink:'var(--ink)',muted:'var(--muted)',line:'var(--line1)',pt:'var(--point)'};
+  function f(n){var s=(Math.round(n*10)/10).toString();return n<0?'−'+s.slice(1):s}
+  function pf(n){return n<0?'('+f(n)+')':f(n)}
+  function clip(a,b,c){var q=[],e=1e-9;
+    function push(x,y){if(x<-e||x>W+e||y<-e||y>H+e)return;for(var i=0;i<q.length;i++){if(Math.abs(q[i][0]-x)<1e-6&&Math.abs(q[i][1]-y)<1e-6)return}q.push([x,y])}
+    if(Math.abs(b)>e){push(0,-c/b);push(W,-(a*W+c)/b)}
+    if(Math.abs(a)>e){push(-c/a,0);push(-(b*H+c)/a,H)}
+    return q.length>=2?[q[0],q[1]]:null}
+  function L(s,col,w,d){if(!s)return '';return '<line x1="'+(OX+U*s[0][0]).toFixed(1)+'" y1="'+(OY-U*s[0][1]).toFixed(1)+'" x2="'+(OX+U*s[1][0]).toFixed(1)+'" y2="'+(OY-U*s[1][1]).toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"'+(d?' stroke-dasharray="3 3"':'')+'/>'}
+  function draw(){
+    var a=+$('la').value,b=+$('lb').value,c=+$('lc').value,x=+$('px').value,y=+$('py').value,h='',i;
+    h+='<rect x="'+OX+'" y="'+(OY-U*H)+'" width="'+U*W+'" height="'+U*H+'" fill="none" stroke="'+C.muted+'" stroke-width="0.8"/>';
+    for(i=1;i<=W;i++)h+='<text class="tick" x="'+(OX+U*i)+'" y="'+(OY+17)+'" text-anchor="middle">'+i+'</text>';
+    for(i=1;i<=H;i++)h+='<text class="tick" x="'+(OX-9)+'" y="'+(OY-U*i+4)+'" text-anchor="end">'+i+'</text>';
+    h+='<text class="tick" x="'+(OX+U*W+7)+'" y="'+(OY+4)+'">across</text><text class="tick" x="'+OX+'" y="'+(OY-U*H-8)+'" text-anchor="middle">up</text>';
+    var ok=!(a===0&&b===0);
+    if(ok){[-2,-1,1,2].forEach(function(k){h+=L(clip(a,b,c-k),C.muted,0.9,true)});h+=L(clip(a,b,c),C.line,2.6,false)}
+    h+='<circle cx="'+(OX+U*x)+'" cy="'+(OY-U*y)+'" r="6" fill="'+C.pt+'"/>';
+    $('g-svg').innerHTML=h;
+    $('va').textContent=f(a);$('vb').textContent=f(b);$('vc').textContent=f(c);$('vx').textContent=f(x);$('vy').textContent=f(y);
+    $('o1').textContent='('+f(a)+', '+f(b)+', '+f(c)+')';
+    $('o2').textContent='('+f(x)+', '+f(y)+', 1)';
+    var v=a*x+b*y+c;
+    $('o3').textContent=pf(a)+' × '+f(x)+' + '+pf(b)+' × '+f(y)+' + '+pf(c)+' × 1 = '+f(v);
+    $('o4').textContent=!ok?'With the first two numbers both 0 there is no family of levels, and so no line.':(Math.abs(v)<1e-9?'The total is 0: the point lies on the line.':'The total is not 0: the point is off the line, on the level numbered '+f(v)+'.');
+  }
+  ['la','lb','lc','px','py'].forEach(function(id){$(id).addEventListener('input',draw)});
+  Array.prototype.forEach.call(document.querySelectorAll('button[data-p]'),function(bt){bt.addEventListener('click',function(){var p=bt.getAttribute('data-p').split(',');$('la').value=p[0];$('lb').value=p[1];$('lc').value=p[2];draw()})});
+  draw();
+})();
+</script>
+</body>
+</html>
