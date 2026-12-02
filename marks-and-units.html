@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Units, Marks and One Count</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column on drafting-paper grey; every figure sits in a white field with its caption beneath. */
+:root{
+  --paper:#eef0ee; --field:#fbfcfb; --ink:#1b2127; --muted:#5a6570; --rule:#cfd5d2;
+  --line1:#1c6bb0; --line2:#4c7d1c; --point:#c4551a; --step:#6a52c4; --mult:#b23a78; --axis:#b8443a;
+  --font-display:"IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#15191c; --field:#1c2125; --ink:#e6eaec; --muted:#9aa5ad; --rule:#333b41;
+    --line1:#6fb3ee; --line2:#9ccb5e; --point:#f0935a; --step:#a996f2; --mult:#ee7fb5; --axis:#e88278;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#15191c; --field:#1c2125; --ink:#e6eaec; --muted:#9aa5ad; --rule:#333b41;
+  --line1:#6fb3ee; --line2:#9ccb5e; --point:#f0935a; --step:#a996f2; --mult:#ee7fb5; --axis:#e88278;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6}
+main{max-width:44rem;margin:0 auto;padding:2.2rem 1.1rem 4rem}
+h1{font-family:var(--font-display);font-weight:500;font-size:2.15rem;line-height:1.15;margin:0 0 .3rem;text-wrap:balance}
+.sub{font-family:var(--font-display);font-style:italic;font-size:1.25rem;color:var(--muted);margin:0 0 1.2rem}
+h2{font-family:var(--font-display);font-weight:500;font-size:1.45rem;line-height:1.25;margin:2.8rem 0 .6rem;padding-top:1rem;border-top:1px solid var(--rule);text-wrap:balance}
+h2 .num{color:var(--muted);font-family:var(--font-mono);font-size:1rem;margin-right:.6rem}
+h3{font-size:1.02rem;font-weight:600;margin:1.6rem 0 .3rem}
+p{margin:.7rem 0}
+.lead{font-size:1.08rem}
+.meta{color:var(--muted);font-size:.9rem}
+.tri{font-family:var(--font-mono);font-size:.94em;white-space:nowrap}
+ul,ol{padding-left:1.3rem;margin:.6rem 0}
+li{margin:.3rem 0}
+figure{margin:1.4rem 0;background:var(--field);border:1px solid var(--rule);border-radius:6px;padding:1rem 1rem .9rem}
+figure svg{display:block;width:100%;height:auto;max-width:30rem;margin:0 auto}
+figure.wide svg{max-width:34rem}
+figcaption{margin-top:.8rem;font-size:.93rem;color:var(--ink)}
+figcaption b{font-weight:600}
+svg text{font-family:var(--font-body);fill:var(--ink)}
+svg text.lab{font-size:15px;font-weight:600}
+svg text.tick{font-size:12.5px;fill:var(--muted)}
+.tw{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.85rem}
+td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.key{list-style:none;padding:0;margin:.7rem 0 0;font-size:.93rem}
+.key li{display:flex;gap:.6rem;align-items:baseline;margin:.25rem 0}
+.sw{flex:0 0 1.6rem;height:0;border-top:3px solid var(--ink);transform:translateY(-.25rem)}
+.sw.l1{border-color:var(--line1)} .sw.l2{border-color:var(--line2)} .sw.st{border-color:var(--step);border-top-style:dashed}
+.sw.ax{border-color:var(--axis);border-top-width:1.5px} .sw.th{border-top-width:1.5px} .sw.mu{border-color:var(--mult)} .sw.sp{border-color:var(--step)}
+.sw.dt{border:0;width:.7rem;height:.7rem;flex:0 0 .7rem;border-radius:50%;background:var(--point);transform:none;margin:0 .45rem}
+.slotbox{margin:1rem 0}
+.slot-title{font-weight:600;margin:0 0 .5rem}
+.slots{display:grid;grid-template-columns:minmax(4.6rem,auto) repeat(3,minmax(0,1fr));gap:.3rem .5rem;align-items:center;max-width:27rem}
+.sl-h,.sl-s{font-size:.82rem;color:var(--muted);text-align:center}
+.sl-l{font-size:.82rem;color:var(--muted);line-height:1.25}
+.sl-b{font-family:var(--font-mono);font-weight:500;font-size:1.1rem;text-align:center;padding:.35rem 0;border:2px solid var(--ink);border-radius:5px;background:var(--paper)}
+.sl-b.line{border-color:var(--line1)} .sl-b.point{border-color:var(--point)}
+.sl-x{text-align:center;color:var(--muted);line-height:1}
+.sl-p{font-family:var(--font-mono);font-size:.82rem;text-align:center;white-space:nowrap}
+.slot-sum{font-size:.93rem;margin:.6rem 0 0}
+.exch{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:flex-start;margin:1rem 0 .2rem}
+.exch .pair{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;justify-items:center}
+.exch small{grid-column:1 / -1;font-size:.8rem;color:var(--muted);text-align:center;line-height:1.25}
+.exch .arr{align-self:center;color:var(--muted);padding-bottom:1.6rem}
+.bx{font-family:var(--font-mono);font-weight:500;min-width:2.6rem;text-align:center;padding:.3rem .4rem;border:2px solid var(--ink);border-radius:5px;background:var(--paper)}
+.bx.a{border-color:var(--mult)} .bx.b{border-color:var(--step)}
+.ctl{display:grid;grid-template-columns:5.4rem minmax(0,1fr) 2.6rem;gap:.4rem .7rem;align-items:center;margin:.3rem 0}
+.ctl label{font-size:.92rem}
+.ctl output{font-family:var(--font-mono);text-align:right;font-size:.95rem}
+.ctl-h{font-size:.82rem;color:var(--muted);margin:.9rem 0 .1rem}
+input[type=range]{width:100%;accent-color:var(--line1);min-height:28px}
+.presets{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 .3rem}
+button{font:inherit;font-size:.88rem;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:.4rem .65rem;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--line1);outline-offset:2px}
+.read{font-size:.95rem;margin-top:.8rem;border-top:1px solid var(--rule);padding-top:.6rem}
+.read div{margin:.2rem 0}
+.read b{font-family:var(--font-mono);font-weight:500}
+.note{border-left:3px solid var(--rule);padding:.1rem 0 .1rem .9rem;color:var(--ink);margin:1rem 0}
+dl{margin:.6rem 0}
+dt{font-weight:600;margin-top:.9rem}
+dd{margin:.15rem 0 0}
+.std{color:var(--muted)}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.9rem;color:var(--muted)}
+
+:root{--height:#16806a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--height:#5fcfb0}}
+:root[data-theme="dark"]{--height:#5fcfb0}
+svg text.sm{font-size:13px}
+.sw.ax{border-top-width:3px} .sw.ht{border-color:var(--height)} .sw.cut{border-color:var(--line2);border-top-style:dashed} .sw.ink{border-color:var(--ink)}
+.ctl.wide{grid-template-columns:9.4rem minmax(0,1fr)}
+.how{font-size:.95rem;margin:.9rem 0 0}
+.how h4{margin:0 0 .2rem;font-size:.9rem;font-weight:600;color:var(--muted)}
+.how ul{margin:.2rem 0}
+.rule{font-family:var(--font-mono);font-size:.98rem;background:var(--field);border:1px solid var(--rule);border-radius:6px;padding:.6rem .8rem;margin:.9rem 0}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Units, Marks and One Count</h1>
+<p class="sub">a small model to build from</p>
+
+<p class="lead">An edge can be measured in two ways at once: by its length in units, and by the number of marks placed in each unit. Multiplied together, the two give a count of marks on the whole edge. This page sets out that model in nine parts, each with a figure, using one example throughout: the numbers 3, 4 and 12.</p>
+<p class="meta">Prepared 2 December 2026 from a working session of 1 and 2 December. It continues the page "Three Numbers for a Line" and uses its words: across, up, point, step, line, level, hinge, eye. Everything stated here is classical. The plain words are this page's own; the standard name follows each in the Terms at the end.</p>
+
+<div class="rule">length in units × marks per unit = marks on the whole edge</div>
+
+<div class="tw"><table>
+<thead><tr><th>edge</th><th>length in units</th><th>marks per unit</th><th>marks on the edge</th></tr></thead>
+<tbody>
+<tr><td>across, C to A</td><td class="n">4</td><td class="n">3</td><td class="n">12</td></tr>
+<tr><td>up, C to B</td><td class="n">3</td><td class="n">4</td><td class="n">12</td></tr>
+<tr><td>height, O to C</td><td class="n">1</td><td class="n">12</td><td class="n">12</td></tr>
+</tbody></table></div>
+
+<h2><span class="num">1</span>A unit and a mark</h2>
+<p>Two different things divide an edge, and they have different owners.</p>
+<ul>
+<li><b>A unit belongs to the grid.</b> It is there before any line is drawn, and it is the same for every line on that grid.</li>
+<li><b>A mark belongs to an edge.</b> It is a subdivision chosen for that edge, for a purpose. Another edge may be given a different subdivision.</li>
+</ul>
+<p>The edge from C to A runs along the across axis and is 4 units long. Each of its units is divided into 3 marks. So the edge carries 4 × 3 = 12 marks.</p>
+<figure>
+<svg viewBox="0 0 400 124" role="img" aria-label="The edge from C to A: 4 units long, each unit divided into 3 marks, 12 marks in all"><text class="sm" x="44" y="18" text-anchor="start">units, numbered at the tall ticks</text><text class="tick" x="44" y="40" text-anchor="middle">0</text><text class="tick" x="122" y="40" text-anchor="middle">1</text><text class="tick" x="200" y="40" text-anchor="middle">2</text><text class="tick" x="278" y="40" text-anchor="middle">3</text><text class="tick" x="356" y="40" text-anchor="middle">4</text><rect x="44" y="56" width="78" height="16" fill="var(--line1)" fill-opacity="0.22"/><rect x="122" y="56" width="78" height="16" fill="var(--line1)" fill-opacity="0.07"/><rect x="200" y="56" width="78" height="16" fill="var(--line1)" fill-opacity="0.22"/><rect x="278" y="56" width="78" height="16" fill="var(--line1)" fill-opacity="0.07"/><line x1="44" y1="64" x2="356" y2="64" stroke="var(--line1)" stroke-width="2.4"/><line x1="44" y1="52" x2="44" y2="76" stroke="var(--line1)" stroke-width="2.4"/><line x1="70" y1="59" x2="70" y2="69" stroke="var(--line1)" stroke-width="1.4"/><line x1="96" y1="59" x2="96" y2="69" stroke="var(--line1)" stroke-width="1.4"/><line x1="122" y1="52" x2="122" y2="76" stroke="var(--line1)" stroke-width="2.4"/><line x1="148" y1="59" x2="148" y2="69" stroke="var(--line1)" stroke-width="1.4"/><line x1="174" y1="59" x2="174" y2="69" stroke="var(--line1)" stroke-width="1.4"/><line x1="200" y1="52" x2="200" y2="76" stroke="var(--line1)" stroke-width="2.4"/><line x1="226" y1="59" x2="226" y2="69" stroke="var(--line1)" stroke-width="1.4"/><line x1="252" y1="59" x2="252" y2="69" stroke="var(--line1)" stroke-width="1.4"/><line x1="278" y1="52" x2="278" y2="76" stroke="var(--line1)" stroke-width="2.4"/><line x1="304" y1="59" x2="304" y2="69" stroke="var(--line1)" stroke-width="1.4"/><line x1="330" y1="59" x2="330" y2="69" stroke="var(--line1)" stroke-width="1.4"/><line x1="356" y1="52" x2="356" y2="76" stroke="var(--line1)" stroke-width="2.4"/><text class="lab" x="29" y="69" text-anchor="middle">C</text><text class="lab" x="371" y="69" text-anchor="middle">A</text><text class="tick" x="44" y="96" text-anchor="middle">0</text><text class="tick" x="70" y="96" text-anchor="middle">1</text><text class="tick" x="96" y="96" text-anchor="middle">2</text><text class="tick" x="122" y="96" text-anchor="middle">3</text><text class="tick" x="148" y="96" text-anchor="middle">4</text><text class="tick" x="174" y="96" text-anchor="middle">5</text><text class="tick" x="200" y="96" text-anchor="middle">6</text><text class="tick" x="226" y="96" text-anchor="middle">7</text><text class="tick" x="252" y="96" text-anchor="middle">8</text><text class="tick" x="278" y="96" text-anchor="middle">9</text><text class="tick" x="304" y="96" text-anchor="middle">10</text><text class="tick" x="330" y="96" text-anchor="middle">11</text><text class="tick" x="356" y="96" text-anchor="middle">12</text><text class="sm" x="44" y="116" text-anchor="start">marks, numbered at every tick</text></svg>
+<figcaption><b>Figure 1. One edge, measured two ways.</b> The edge from C to A. The tall ticks are the unit boundaries, numbered 0 to 4 above the line. Every tick, tall or short, is a mark, numbered 0 to 12 below the line. The alternating shading shows the four units. A "mark" names both a tick and the gap leading up to it: mark 5 is the fifth tick after C.</figcaption>
+</figure>
+
+<h2><span class="num">2</span>Two pictures of a product</h2>
+<p>The product 3 × 4 = 12 can be drawn in two ways. They differ in how many directions they use.</p>
+<div class="tw"><table>
+<thead><tr><th></th><th>where the two numbers sit</th><th>where the 12 appears</th></tr></thead>
+<tbody>
+<tr><td><b>area picture</b></td><td>one number on each of two sides</td><td>as 12 cells filling a rectangle</td></tr>
+<tr><td><b>nested picture</b></td><td>both numbers on one line, one count inside the other</td><td>as 12 marks along that line</td></tr>
+</tbody></table></div>
+<figure>
+<svg viewBox="0 0 400 428" role="img" aria-label="Top: a rectangle 4 units by 3 units holding 12 cells. Bottom: the across edge as 4 units of 3 marks and the up edge as 3 units of 4 marks, matched mark for mark"><text class="lab" x="20" y="20" text-anchor="start">Area picture: two directions</text><rect x="112" y="36" width="176" height="132" fill="var(--step)" fill-opacity="0.10" stroke="var(--step)" stroke-width="1.6"/><line x1="156" y1="36" x2="156" y2="168" stroke="var(--step)" stroke-width="1"/><line x1="200" y1="36" x2="200" y2="168" stroke="var(--step)" stroke-width="1"/><line x1="244" y1="36" x2="244" y2="168" stroke="var(--step)" stroke-width="1"/><line x1="112" y1="80" x2="288" y2="80" stroke="var(--step)" stroke-width="1"/><line x1="112" y1="124" x2="288" y2="124" stroke="var(--step)" stroke-width="1"/><text class="tick" x="134" y="151" text-anchor="middle">1</text><text class="tick" x="178" y="151" text-anchor="middle">2</text><text class="tick" x="222" y="151" text-anchor="middle">3</text><text class="tick" x="266" y="151" text-anchor="middle">4</text><text class="tick" x="134" y="107" text-anchor="middle">5</text><text class="tick" x="178" y="107" text-anchor="middle">6</text><text class="tick" x="222" y="107" text-anchor="middle">7</text><text class="tick" x="266" y="107" text-anchor="middle">8</text><text class="tick" x="134" y="63" text-anchor="middle">9</text><text class="tick" x="178" y="63" text-anchor="middle">10</text><text class="tick" x="222" y="63" text-anchor="middle">11</text><text class="tick" x="266" y="63" text-anchor="middle">12</text><line x1="112" y1="176" x2="288" y2="176" stroke="var(--line1)" stroke-width="2.4"/><line x1="104" y1="36" x2="104" y2="168" stroke="var(--axis)" stroke-width="2.4"/><text class="sm" x="200" y="194" text-anchor="middle">across side: 4 units</text><text class="sm" x="96" y="98" text-anchor="end">up side:</text><text class="sm" x="96" y="115" text-anchor="end">3 units</text><text class="sm" x="296" y="107" text-anchor="start">12 cells</text><line x1="20" y1="212" x2="380" y2="212" stroke="var(--muted)" stroke-width="0.6"/><text class="lab" x="20" y="236" text-anchor="start">Nested picture: one line at a time</text><text class="sm" x="44" y="258" text-anchor="start">Across edge: 4 units, each divided into 3 marks</text><rect x="44" y="274" width="78" height="16" fill="var(--line1)" fill-opacity="0.22"/><rect x="122" y="274" width="78" height="16" fill="var(--line1)" fill-opacity="0.07"/><rect x="200" y="274" width="78" height="16" fill="var(--line1)" fill-opacity="0.22"/><rect x="278" y="274" width="78" height="16" fill="var(--line1)" fill-opacity="0.07"/><line x1="44" y1="282" x2="356" y2="282" stroke="var(--line1)" stroke-width="2.4"/><line x1="44" y1="270" x2="44" y2="294" stroke="var(--line1)" stroke-width="2.4"/><line x1="70" y1="277" x2="70" y2="287" stroke="var(--line1)" stroke-width="1.4"/><line x1="96" y1="277" x2="96" y2="287" stroke="var(--line1)" stroke-width="1.4"/><line x1="122" y1="270" x2="122" y2="294" stroke="var(--line1)" stroke-width="2.4"/><line x1="148" y1="277" x2="148" y2="287" stroke="var(--line1)" stroke-width="1.4"/><line x1="174" y1="277" x2="174" y2="287" stroke="var(--line1)" stroke-width="1.4"/><line x1="200" y1="270" x2="200" y2="294" stroke="var(--line1)" stroke-width="2.4"/><line x1="226" y1="277" x2="226" y2="287" stroke="var(--line1)" stroke-width="1.4"/><line x1="252" y1="277" x2="252" y2="287" stroke="var(--line1)" stroke-width="1.4"/><line x1="278" y1="270" x2="278" y2="294" stroke="var(--line1)" stroke-width="2.4"/><line x1="304" y1="277" x2="304" y2="287" stroke="var(--line1)" stroke-width="1.4"/><line x1="330" y1="277" x2="330" y2="287" stroke="var(--line1)" stroke-width="1.4"/><line x1="356" y1="270" x2="356" y2="294" stroke="var(--line1)" stroke-width="2.4"/><text class="lab" x="29" y="287" text-anchor="middle">C</text><text class="lab" x="371" y="287" text-anchor="middle">A</text><path d="M44 298V310 M70 298V310 M96 298V310 M122 298V310 M148 298V310 M174 298V310 M200 298V310 M226 298V310 M252 298V310 M278 298V310 M304 298V310 M330 298V310 M356 298V310" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3" fill="none"/><text class="tick" x="44" y="326" text-anchor="middle">0</text><text class="tick" x="70" y="326" text-anchor="middle">1</text><text class="tick" x="96" y="326" text-anchor="middle">2</text><text class="tick" x="122" y="326" text-anchor="middle">3</text><text class="tick" x="148" y="326" text-anchor="middle">4</text><text class="tick" x="174" y="326" text-anchor="middle">5</text><text class="tick" x="200" y="326" text-anchor="middle">6</text><text class="tick" x="226" y="326" text-anchor="middle">7</text><text class="tick" x="252" y="326" text-anchor="middle">8</text><text class="tick" x="278" y="326" text-anchor="middle">9</text><text class="tick" x="304" y="326" text-anchor="middle">10</text><text class="tick" x="330" y="326" text-anchor="middle">11</text><text class="tick" x="356" y="326" text-anchor="middle">12</text><path d="M44 332V344 M70 332V344 M96 332V344 M122 332V344 M148 332V344 M174 332V344 M200 332V344 M226 332V344 M252 332V344 M278 332V344 M304 332V344 M330 332V344 M356 332V344" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3" fill="none"/><rect x="44" y="352" width="104" height="16" fill="var(--axis)" fill-opacity="0.22"/><rect x="148" y="352" width="104" height="16" fill="var(--axis)" fill-opacity="0.07"/><rect x="252" y="352" width="104" height="16" fill="var(--axis)" fill-opacity="0.22"/><line x1="44" y1="360" x2="356" y2="360" stroke="var(--axis)" stroke-width="2.4"/><line x1="44" y1="348" x2="44" y2="372" stroke="var(--axis)" stroke-width="2.4"/><line x1="70" y1="355" x2="70" y2="365" stroke="var(--axis)" stroke-width="1.4"/><line x1="96" y1="355" x2="96" y2="365" stroke="var(--axis)" stroke-width="1.4"/><line x1="122" y1="355" x2="122" y2="365" stroke="var(--axis)" stroke-width="1.4"/><line x1="148" y1="348" x2="148" y2="372" stroke="var(--axis)" stroke-width="2.4"/><line x1="174" y1="355" x2="174" y2="365" stroke="var(--axis)" stroke-width="1.4"/><line x1="200" y1="355" x2="200" y2="365" stroke="var(--axis)" stroke-width="1.4"/><line x1="226" y1="355" x2="226" y2="365" stroke="var(--axis)" stroke-width="1.4"/><line x1="252" y1="348" x2="252" y2="372" stroke="var(--axis)" stroke-width="2.4"/><line x1="278" y1="355" x2="278" y2="365" stroke="var(--axis)" stroke-width="1.4"/><line x1="304" y1="355" x2="304" y2="365" stroke="var(--axis)" stroke-width="1.4"/><line x1="330" y1="355" x2="330" y2="365" stroke="var(--axis)" stroke-width="1.4"/><line x1="356" y1="348" x2="356" y2="372" stroke="var(--axis)" stroke-width="2.4"/><text class="lab" x="29" y="365" text-anchor="middle">C</text><text class="lab" x="371" y="365" text-anchor="middle">B</text><text class="sm" x="44" y="394" text-anchor="start">Up edge: 3 units, each divided into 4 marks</text><text class="sm" x="44" y="416" text-anchor="start">Middle row: the mark numbers, shared by both edges</text></svg>
+<figcaption><b>Figure 2. The area picture and the nested picture.</b> Top: a rectangle 4 units along its across side (blue) and 3 units along its up side (red), holding 12 numbered cells. No single side carries the 12. Bottom: each edge drawn as its own line from C. On the blue line the tall ticks mark 4 units and the short ticks divide each into 3. On the red line the tall ticks mark 3 units and the short ticks divide each into 4. The dotted lines tie each mark to the mark with the same number on the other edge.</figcaption>
+</figure>
+<div class="how"><h4>How to read it</h4>
+<ul>
+<li><b>The tall ticks disagree and the short ticks agree.</b> The unit boundaries of the two edges line up only at marks 0 and 12. The marks line up everywhere.</li>
+<li><b>The two lines are drawn the same length on purpose,</b> so the marks sit above one another. Measured in units they are not the same length: the blue edge is 4 and the red edge is 3.</li>
+<li><b>The nesting runs in opposite order.</b> The blue edge is 4 groups of 3. The red edge is 3 groups of 4.</li>
+</ul></div>
+<p>The nested picture needs only one line. That is why it can be placed on any edge, including edges where there is no rectangle to draw.</p>
+
+<h2><span class="num">3</span>Two edges matched mark for mark</h2>
+<p>Put the two edges back on the grid, meeting at the corner C. The line through A and B crosses the across axis at 4 and the up axis at 3. Its three numbers are <span class="tri">(3, 4, −12)</span>, and its rule is</p>
+<p class="tri" style="white-space:normal">3 × across + 4 × up − 12 = 0</p>
+<p>Read in marks, the rule becomes simpler. A point's across, multiplied by 3, is its number of across marks. Its up, multiplied by 4, is its number of up marks. So:</p>
+<div class="rule">on the line A B: across marks + up marks = 12</div>
+<figure>
+<svg viewBox="0 0 400 306" role="img" aria-label="The triangle C A B with twelve marks on each edge, the cuts joining equal-numbered marks, and the point P at across mark 3 and up mark 9"><polygon points="74,252 330,252 74,60" fill="var(--muted)" fill-opacity="0.06"/><line x1="95.3" y1="252" x2="74" y2="236" stroke="var(--line2)" stroke-width="0.7" stroke-dasharray="2 3"/><line x1="116.7" y1="252" x2="74" y2="220" stroke="var(--line2)" stroke-width="0.7" stroke-dasharray="2 3"/><line x1="138" y1="252" x2="74" y2="204" stroke="var(--line2)" stroke-width="1.6" stroke-dasharray="5 3"/><line x1="159.3" y1="252" x2="74" y2="188" stroke="var(--line2)" stroke-width="0.7" stroke-dasharray="2 3"/><line x1="180.7" y1="252" x2="74" y2="172" stroke="var(--line2)" stroke-width="0.7" stroke-dasharray="2 3"/><line x1="202" y1="252" x2="74" y2="156" stroke="var(--line2)" stroke-width="1.6" stroke-dasharray="5 3"/><line x1="223.3" y1="252" x2="74" y2="140" stroke="var(--line2)" stroke-width="0.7" stroke-dasharray="2 3"/><line x1="244.7" y1="252" x2="74" y2="124" stroke="var(--line2)" stroke-width="0.7" stroke-dasharray="2 3"/><line x1="266" y1="252" x2="74" y2="108" stroke="var(--line2)" stroke-width="1.6" stroke-dasharray="5 3"/><line x1="287.3" y1="252" x2="74" y2="92" stroke="var(--line2)" stroke-width="0.7" stroke-dasharray="2 3"/><line x1="308.7" y1="252" x2="74" y2="76" stroke="var(--line2)" stroke-width="0.7" stroke-dasharray="2 3"/><line x1="74" y1="252" x2="330" y2="252" stroke="var(--line1)" stroke-width="2.4"/><line x1="74" y1="252" x2="74" y2="60" stroke="var(--axis)" stroke-width="2.4"/><line x1="330" y1="252" x2="74" y2="60" stroke="var(--ink)" stroke-width="2.6"/><line x1="74" y1="243" x2="74" y2="261" stroke="var(--line1)" stroke-width="2.2"/><line x1="65" y1="252" x2="83" y2="252" stroke="var(--axis)" stroke-width="2.2"/><line x1="95.3" y1="248" x2="95.3" y2="256" stroke="var(--line1)" stroke-width="1.3"/><line x1="70" y1="236" x2="78" y2="236" stroke="var(--axis)" stroke-width="1.3"/><circle cx="308.7" cy="236" r="2.3" fill="var(--ink)"/><line x1="116.7" y1="248" x2="116.7" y2="256" stroke="var(--line1)" stroke-width="1.3"/><line x1="70" y1="220" x2="78" y2="220" stroke="var(--axis)" stroke-width="1.3"/><circle cx="287.3" cy="220" r="2.3" fill="var(--ink)"/><line x1="138" y1="243" x2="138" y2="261" stroke="var(--line1)" stroke-width="2.2"/><line x1="70" y1="204" x2="78" y2="204" stroke="var(--axis)" stroke-width="1.3"/><circle cx="266" cy="204" r="2.3" fill="var(--ink)"/><line x1="159.3" y1="248" x2="159.3" y2="256" stroke="var(--line1)" stroke-width="1.3"/><line x1="65" y1="188" x2="83" y2="188" stroke="var(--axis)" stroke-width="2.2"/><circle cx="244.7" cy="188" r="2.3" fill="var(--ink)"/><line x1="180.7" y1="248" x2="180.7" y2="256" stroke="var(--line1)" stroke-width="1.3"/><line x1="70" y1="172" x2="78" y2="172" stroke="var(--axis)" stroke-width="1.3"/><circle cx="223.3" cy="172" r="2.3" fill="var(--ink)"/><line x1="202" y1="243" x2="202" y2="261" stroke="var(--line1)" stroke-width="2.2"/><line x1="70" y1="156" x2="78" y2="156" stroke="var(--axis)" stroke-width="1.3"/><circle cx="202" cy="156" r="2.3" fill="var(--ink)"/><line x1="223.3" y1="248" x2="223.3" y2="256" stroke="var(--line1)" stroke-width="1.3"/><line x1="70" y1="140" x2="78" y2="140" stroke="var(--axis)" stroke-width="1.3"/><circle cx="180.7" cy="140" r="2.3" fill="var(--ink)"/><line x1="244.7" y1="248" x2="244.7" y2="256" stroke="var(--line1)" stroke-width="1.3"/><line x1="65" y1="124" x2="83" y2="124" stroke="var(--axis)" stroke-width="2.2"/><circle cx="159.3" cy="124" r="2.3" fill="var(--ink)"/><line x1="266" y1="243" x2="266" y2="261" stroke="var(--line1)" stroke-width="2.2"/><line x1="70" y1="108" x2="78" y2="108" stroke="var(--axis)" stroke-width="1.3"/><circle cx="138" cy="108" r="2.3" fill="var(--ink)"/><line x1="287.3" y1="248" x2="287.3" y2="256" stroke="var(--line1)" stroke-width="1.3"/><line x1="70" y1="92" x2="78" y2="92" stroke="var(--axis)" stroke-width="1.3"/><circle cx="116.7" cy="92" r="2.3" fill="var(--ink)"/><line x1="308.7" y1="248" x2="308.7" y2="256" stroke="var(--line1)" stroke-width="1.3"/><line x1="70" y1="76" x2="78" y2="76" stroke="var(--axis)" stroke-width="1.3"/><circle cx="95.3" cy="76" r="2.3" fill="var(--ink)"/><line x1="330" y1="243" x2="330" y2="261" stroke="var(--line1)" stroke-width="2.2"/><line x1="65" y1="60" x2="83" y2="60" stroke="var(--axis)" stroke-width="2.2"/><text class="tick" x="138" y="277" text-anchor="middle">3</text><text class="tick" x="59" y="208" text-anchor="end">3</text><text class="tick" x="202" y="277" text-anchor="middle">6</text><text class="tick" x="59" y="160" text-anchor="end">6</text><text class="tick" x="266" y="277" text-anchor="middle">9</text><text class="tick" x="59" y="112" text-anchor="end">9</text><text class="tick" x="330" y="277" text-anchor="middle">12</text><text class="tick" x="59" y="64" text-anchor="end">12</text><text class="tick" x="59" y="277" text-anchor="end">0</text><line x1="138" y1="108" x2="138" y2="252" stroke="var(--point)" stroke-width="1.6" stroke-dasharray="3 3"/><line x1="138" y1="108" x2="74" y2="108" stroke="var(--point)" stroke-width="1.6" stroke-dasharray="3 3"/><circle cx="138" cy="108" r="6" fill="var(--point)"/><text class="lab" x="150" y="100" text-anchor="start">P</text><text class="lab" x="70" y="296" text-anchor="middle">C</text><text class="lab" x="334" y="296" text-anchor="middle">A</text><text class="lab" x="40" y="52" text-anchor="middle">B</text><text class="sm" x="97" y="213.6" text-anchor="start" style="fill:var(--line2)">cut 3</text><text class="sm" x="154" y="209.8" text-anchor="start" style="fill:var(--line2)">cut 6</text><text class="sm" x="177.7" y="179" text-anchor="start" style="fill:var(--line2)">cut 9</text><text class="sm" x="202" y="296" text-anchor="middle">across marks</text><text class="sm" x="30" y="156" text-anchor="middle" transform="rotate(-90 30 156)">up marks</text><text class="sm" x="232" y="120" text-anchor="start">the line A B</text></svg>
+<ul class="key">
+<li><span class="sw l1"></span><span>across edge C to A: 4 units, 3 marks per unit</span></li>
+<li><span class="sw ax"></span><span>up edge C to B: 3 units, 4 marks per unit</span></li>
+<li><span class="sw ink"></span><span>the line A B, <span class="tri">(3, 4, −12)</span>, with eleven dots dividing it into twelve</span></li>
+<li><span class="sw cut"></span><span>cuts: each joins an across mark to the up mark with the same number</span></li>
+<li><span class="sw dt"></span><span>P, with dotted guides to its across mark and its up mark</span></li>
+</ul>
+<figcaption><b>Figure 3. The triangle C A B.</b> The grid is true-shape here, but nothing in the figure depends on that. Tall ticks are unit boundaries and all ticks are marks; the numbers 0, 3, 6, 9, 12 are mark numbers. The heavier dashed cuts are cut 3, cut 6 and cut 9. The point P lies on the line A B at 1 unit across and 2¼ units up, which is across mark 3 and up mark 9.</figcaption>
+</figure>
+<div class="how"><h4>How to read it</h4>
+<ul>
+<li><b>Every cut is parallel to the line A B.</b> Cut k joins across mark k to up mark k. On it, across marks + up marks = k.</li>
+<li><b>The line A B is itself the last cut,</b> cut 12. The corner C is cut 0, shrunk to a point.</li>
+<li><b>P's two marks add to 12:</b> 3 + 9. Every point of the line A B splits the 12 between across and up in its own way. A is 12 + 0 and B is 0 + 12.</li>
+<li><b>The cuts are the line's levels.</b> In the words of the earlier page, they are levels of the line's first two numbers, 3 and 4, and the mark number is the level number.</li>
+</ul></div>
+
+<h2><span class="num">4</span>Length and marks per unit are inverse to each other</h2>
+<p>The numbers 3 and 4 appear in two roles, the other way round from each other.</p>
+<div class="tw"><table>
+<thead><tr><th></th><th>across</th><th>up</th></tr></thead>
+<tbody>
+<tr><td>length of the edge, in units</td><td class="n">4</td><td class="n">3</td></tr>
+<tr><td>marks per unit (the first two numbers of the line)</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td>marks on the whole edge</td><td class="n">12</td><td class="n">12</td></tr>
+</tbody></table></div>
+<p>With the product held at 12, each number is 12 divided by the other. A longer edge must have fewer marks per unit, and a shorter edge more. This is why the line that crosses the axes at 4 and 3 is named <span class="tri">(3, 4, −12)</span> and not <span class="tri">(4, 3, −12)</span>: the crossings are lengths, and the first two numbers of the name are marks per unit.</p>
+<figure class="wide">
+<svg id="e-svg" viewBox="0 0 430 118" role="img" aria-label="An edge of adjustable length carrying twelve marks, drawn against a ruler of units"></svg>
+<div class="ctl wide"><label for="el">Length of the edge</label><input type="range" min="2" max="6" step="0.5" value="4" id="el"></div>
+<div class="presets" role="group" aria-label="Example lengths">
+<button type="button" data-l="2">2 units</button><button type="button" data-l="3">3 units</button><button type="button" data-l="4">4 units</button><button type="button" data-l="6">6 units</button>
+</div>
+<div class="read" aria-live="polite">
+<div>length in units: <b id="e1"></b></div>
+<div>marks per unit: <b id="e2"></b></div>
+<div>length × marks per unit: <b id="e3"></b></div>
+</div>
+<figcaption><b>Figure 4. Try it.</b> The grey ruler above shows units, numbered 0 to 6, and does not move. The blue edge below it starts at C and always carries twelve marks. The slider changes the edge's length. As the edge lengthens, fewer of its marks fall inside each unit of the ruler. The product in the last line of the readout stays at 12.</figcaption>
+</figure>
+<h3>The inversion is an involution</h3>
+<p>Take the rule "send a number to 12 divided by it". Doing it twice returns every number to itself, so it has period 2. The numbers pair off as partners.</p>
+<div class="tw"><table>
+<thead><tr><th>number</th><th>its partner</th><th>and back</th></tr></thead>
+<tbody>
+<tr><td class="n">4</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td class="n">2</td><td class="n">6</td><td class="n">2</td></tr>
+<tr><td class="n">1</td><td class="n">12</td><td class="n">1</td></tr>
+<tr><td class="n">2.5</td><td class="n">4.8</td><td class="n">2.5</td></tr>
+</tbody></table></div>
+<p>The same form, two quantities tied by a fixed product, has appeared before with different content.</p>
+<div class="tw"><table>
+<thead><tr><th>where</th><th>the two quantities</th><th>their fixed product</th><th>kind of product</th></tr></thead>
+<tbody>
+<tr><td>partners on a horizon</td><td>distances from the centre of vision</td><td>d², with a minus sign</td><td>an area; needs its zero at the centre of vision</td></tr>
+<tr><td>pole and polar</td><td>distances from the circle's centre</td><td>r²</td><td>an area; needs the circle's centre</td></tr>
+<tr><td>an edge with marks</td><td>length in units, marks per unit</td><td>12</td><td>a count; needs no zero and no unit</td></tr>
+</tbody></table></div>
+
+<h2><span class="num">5</span>When the product is more than is needed</h2>
+<p>Multiplying the two lengths always gives a subdivision that matches the two edges. It is not always the smallest one. If both edges are 4 units long they already match unit for unit, and 4 marks on each are enough; the product, 16, is four times too many.</p>
+<div class="tw"><table>
+<thead><tr><th>lengths</th><th>greatest common divisor</th><th>least common multiple</th><th>product</th><th>line named by the rule</th><th>in lowest terms</th></tr></thead>
+<tbody><tr><td class="n">4 and 3</td><td class="n">1</td><td class="n">12</td><td class="n">12</td><td class="n">(3, 4, −12)</td><td class="n">(3, 4, −12)</td></tr><tr><td class="n">4 and 4</td><td class="n">4</td><td class="n">4</td><td class="n">16</td><td class="n">(4, 4, −16)</td><td class="n">(1, 1, −4)</td></tr><tr><td class="n">4 and 6</td><td class="n">2</td><td class="n">12</td><td class="n">24</td><td class="n">(6, 4, −24)</td><td class="n">(3, 2, −12)</td></tr></tbody></table></div>
+<ul>
+<li><b>Greatest common divisor:</b> the largest number that divides both lengths.</li>
+<li><b>Least common multiple:</b> the smallest number both lengths divide into. It is the fewest marks that match the two edges.</li>
+<li><b>The three are tied by one rule:</b> greatest common divisor × least common multiple = product.</li>
+<li><b>Coprime</b> lengths, such as 4 and 3, share no divisor but 1. Only then is the product itself the fewest marks.</li>
+</ul>
+<p>The line's three numbers show the same thing. For crossings at p across and q up the rule gives the name (q, p, −p × q). When p and q share a factor, all three numbers share it, and dividing it out leaves the same line in lowest terms. The third number, without its sign, is then the least common multiple.</p>
+<figure>
+<svg viewBox="0 0 400 166" role="img" aria-label="An edge of 4 units and an edge of 6 units, matched by 12 marks: 3 marks per unit on the first and 2 per unit on the second"><text class="sm" x="44" y="20" text-anchor="start">One edge: 4 units, each divided into 3 marks</text><rect x="44" y="36" width="78" height="16" fill="var(--line1)" fill-opacity="0.22"/><rect x="122" y="36" width="78" height="16" fill="var(--line1)" fill-opacity="0.07"/><rect x="200" y="36" width="78" height="16" fill="var(--line1)" fill-opacity="0.22"/><rect x="278" y="36" width="78" height="16" fill="var(--line1)" fill-opacity="0.07"/><line x1="44" y1="44" x2="356" y2="44" stroke="var(--line1)" stroke-width="2.4"/><line x1="44" y1="32" x2="44" y2="56" stroke="var(--line1)" stroke-width="2.4"/><line x1="70" y1="39" x2="70" y2="49" stroke="var(--line1)" stroke-width="1.4"/><line x1="96" y1="39" x2="96" y2="49" stroke="var(--line1)" stroke-width="1.4"/><line x1="122" y1="32" x2="122" y2="56" stroke="var(--line1)" stroke-width="2.4"/><line x1="148" y1="39" x2="148" y2="49" stroke="var(--line1)" stroke-width="1.4"/><line x1="174" y1="39" x2="174" y2="49" stroke="var(--line1)" stroke-width="1.4"/><line x1="200" y1="32" x2="200" y2="56" stroke="var(--line1)" stroke-width="2.4"/><line x1="226" y1="39" x2="226" y2="49" stroke="var(--line1)" stroke-width="1.4"/><line x1="252" y1="39" x2="252" y2="49" stroke="var(--line1)" stroke-width="1.4"/><line x1="278" y1="32" x2="278" y2="56" stroke="var(--line1)" stroke-width="2.4"/><line x1="304" y1="39" x2="304" y2="49" stroke="var(--line1)" stroke-width="1.4"/><line x1="330" y1="39" x2="330" y2="49" stroke="var(--line1)" stroke-width="1.4"/><line x1="356" y1="32" x2="356" y2="56" stroke="var(--line1)" stroke-width="2.4"/><text class="lab" x="29" y="49" text-anchor="middle"></text><text class="lab" x="371" y="49" text-anchor="middle"></text><path d="M44 60V72 M70 60V72 M96 60V72 M122 60V72 M148 60V72 M174 60V72 M200 60V72 M226 60V72 M252 60V72 M278 60V72 M304 60V72 M330 60V72 M356 60V72" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3" fill="none"/><text class="tick" x="44" y="88" text-anchor="middle">0</text><text class="tick" x="70" y="88" text-anchor="middle">1</text><text class="tick" x="96" y="88" text-anchor="middle">2</text><text class="tick" x="122" y="88" text-anchor="middle">3</text><text class="tick" x="148" y="88" text-anchor="middle">4</text><text class="tick" x="174" y="88" text-anchor="middle">5</text><text class="tick" x="200" y="88" text-anchor="middle">6</text><text class="tick" x="226" y="88" text-anchor="middle">7</text><text class="tick" x="252" y="88" text-anchor="middle">8</text><text class="tick" x="278" y="88" text-anchor="middle">9</text><text class="tick" x="304" y="88" text-anchor="middle">10</text><text class="tick" x="330" y="88" text-anchor="middle">11</text><text class="tick" x="356" y="88" text-anchor="middle">12</text><path d="M44 94V106 M70 94V106 M96 94V106 M122 94V106 M148 94V106 M174 94V106 M200 94V106 M226 94V106 M252 94V106 M278 94V106 M304 94V106 M330 94V106 M356 94V106" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3" fill="none"/><rect x="44" y="114" width="52" height="16" fill="var(--axis)" fill-opacity="0.22"/><rect x="96" y="114" width="52" height="16" fill="var(--axis)" fill-opacity="0.07"/><rect x="148" y="114" width="52" height="16" fill="var(--axis)" fill-opacity="0.22"/><rect x="200" y="114" width="52" height="16" fill="var(--axis)" fill-opacity="0.07"/><rect x="252" y="114" width="52" height="16" fill="var(--axis)" fill-opacity="0.22"/><rect x="304" y="114" width="52" height="16" fill="var(--axis)" fill-opacity="0.07"/><line x1="44" y1="122" x2="356" y2="122" stroke="var(--axis)" stroke-width="2.4"/><line x1="44" y1="110" x2="44" y2="134" stroke="var(--axis)" stroke-width="2.4"/><line x1="70" y1="117" x2="70" y2="127" stroke="var(--axis)" stroke-width="1.4"/><line x1="96" y1="110" x2="96" y2="134" stroke="var(--axis)" stroke-width="2.4"/><line x1="122" y1="117" x2="122" y2="127" stroke="var(--axis)" stroke-width="1.4"/><line x1="148" y1="110" x2="148" y2="134" stroke="var(--axis)" stroke-width="2.4"/><line x1="174" y1="117" x2="174" y2="127" stroke="var(--axis)" stroke-width="1.4"/><line x1="200" y1="110" x2="200" y2="134" stroke="var(--axis)" stroke-width="2.4"/><line x1="226" y1="117" x2="226" y2="127" stroke="var(--axis)" stroke-width="1.4"/><line x1="252" y1="110" x2="252" y2="134" stroke="var(--axis)" stroke-width="2.4"/><line x1="278" y1="117" x2="278" y2="127" stroke="var(--axis)" stroke-width="1.4"/><line x1="304" y1="110" x2="304" y2="134" stroke="var(--axis)" stroke-width="2.4"/><line x1="330" y1="117" x2="330" y2="127" stroke="var(--axis)" stroke-width="1.4"/><line x1="356" y1="110" x2="356" y2="134" stroke="var(--axis)" stroke-width="2.4"/><text class="lab" x="29" y="127" text-anchor="middle"></text><text class="lab" x="371" y="127" text-anchor="middle"></text><text class="sm" x="44" y="156" text-anchor="start">Other edge: 6 units, each divided into 2 marks</text></svg>
+<figcaption><b>Figure 5. Lengths 4 and 6.</b> Twelve marks match the two edges: 3 per unit on the edge of 4 units, 2 per unit on the edge of 6 units. The product, 24, would also match them, with every mark here split in two. The line crossing the axes at 4 and 6 is <span class="tri">(6, 4, −24)</span> by the rule and <span class="tri">(3, 2, −12)</span> in lowest terms.</figcaption>
+</figure>
+<p>When the two lengths are equal, the number is its own partner under the inversion: with lengths 4 and 4 the rule "send a number to 16 divided by it" sends 4 to 4. A square is the self-partnered case.</p>
+
+<h2><span class="num">6</span>The third edge: height</h2>
+<p>The earlier page placed an eye, O, one unit off the plane of the drawing. In the figures O is drawn directly below the corner C. The edge from O to C is that one unit of height. Divide it into 12 marks as well. Now O, C, A and B are the four corners of a solid with six edges, and every edge carries twelve marks.</p>
+<p>The line's third number takes its place beside the other two. In space the rule for the sight plane through O and the line A B is</p>
+<p class="tri" style="white-space:normal">3 × across + 4 × up − 12 × height = 0</p>
+<p>and 12 is the number of height marks per unit, as 3 and 4 are the across and up marks per unit. Read in marks:</p>
+<div class="rule">on the sight plane: across marks + up marks = height marks</div>
+<figure class="wide">
+<svg id="t-svg" viewBox="0 0 380 300" role="img" aria-label="The solid O C A B with every edge divided into twelve, three slices, the hinge and the point P"></svg>
+<div class="ctl wide"><label for="k1">Stretch across</label><input type="range" id="k1" min="0.5" max="1.5" step="0.05" value="1"></div>
+<div class="ctl wide"><label for="k2">Stretch up</label><input type="range" id="k2" min="0.5" max="1.5" step="0.05" value="1"></div>
+<div class="ctl wide"><label for="k3">Stretch height</label><input type="range" id="k3" min="0.5" max="1.5" step="0.05" value="1"></div>
+<div class="ctl wide"><label for="k4">Lean the vertical</label><input type="range" id="k4" min="-1.5" max="1.5" step="0.1" value="0"></div>
+<div class="ctl wide"><label for="k5">Lean the up axis</label><input type="range" id="k5" min="-1.5" max="1.5" step="0.1" value="0"></div>
+<div class="presets"><button type="button" id="rs">Return to the square-cornered shape</button></div>
+<div class="read" aria-live="polite" id="t-read"></div>
+<ul class="key">
+<li><span class="sw ht"></span><span>height edge O to C: 1 unit, 12 marks per unit</span></li>
+<li><span class="sw l1"></span><span>across edge C to A</span></li>
+<li><span class="sw ax"></span><span>up edge C to B</span></li>
+<li><span class="sw ink"></span><span>the line A B</span></li>
+<li><span class="sw th"></span><span>the sight lines O to A and O to B</span></li>
+<li><span class="sw cut"></span><span>slices at height marks 3, 6 and 9</span></li>
+<li><span class="sw sp"></span><span>hinge: the line through O parallel to A B</span></li>
+<li><span class="sw dt"></span><span>P, with guides to across mark 3 and up mark 9</span></li>
+</ul>
+<figcaption><b>Figure 6. The solid O C A B. Try it.</b> The drawing is a paraline. O is the eye, C the corner of the grid one unit above it, A and B the ends of the line. Each edge carries eleven dots dividing it into twelve. The five sliders stretch and lean the solid. The first two lines of the readout do not change. The third line, the six edge lengths, changes with every slider. The drawing rescales to stay in its frame, so judge the stretching by the shape and by the lengths in the readout, not by size on the page.</figcaption>
+</figure>
+<div class="how"><h4>How to read it</h4>
+<ul>
+<li><b>Each slice is a cut, lifted.</b> The slice at height mark k runs from mark k on the edge O A to mark k on the edge O B. It lies below cut k of Figure 3, in the direction of the edge from C to O, and on it across marks + up marks = k.</li>
+<li><b>The top face is slice 12</b> and contains the line A B. P is on it: 3 + 9 = 12.</li>
+<li><b>The hinge is slice 0.</b> It passes through O, parallel to A B. Marks do appear on it, as pairs that cancel: across mark 3 with up mark −3, across mark −6 with up mark 6. A mark with a minus sign is counted on the far side of the edge O C.</li>
+<li><b>As the sliders move, watch four things:</b> the dots stay evenly spaced along each edge; the slices stay parallel to the top face; P's guides still land on the third and ninth dots; the hinge turns with the line A B and stays parallel to it.</li>
+</ul></div>
+
+<h2><span class="num">7</span>What stretching keeps, and what perspective keeps</h2>
+<p>A row of marks carries two different things. They do not survive the same changes.</p>
+<div class="tw"><table>
+<thead><tr><th>carried by the marks</th><th>what kind of fact it is</th><th>kept by stretching and leaning</th><th>kept by perspective</th></tr></thead>
+<tbody>
+<tr><td>the count, and which mark pairs with which</td><td>which lines pass through which points</td><td>yes</td><td>yes</td></tr>
+<tr><td>even spacing</td><td>a comparison of gaps along one line</td><td>yes</td><td>no</td></tr>
+<tr><td>lengths in units, and angles</td><td>a comparison across different directions</td><td>no</td><td>no</td></tr>
+</tbody></table></div>
+<figure>
+<svg viewBox="0 0 400 184" role="img" aria-label="The same twelve marks drawn evenly spaced, and drawn in perspective with the gaps shrinking toward the far end"><text class="sm" x="44" y="20" text-anchor="start">Stretched: twelve marks, evenly spaced</text><line x1="44" y1="44" x2="356" y2="44" stroke="var(--line1)" stroke-width="2.4"/><line x1="44" y1="35" x2="44" y2="53" stroke="var(--line1)" stroke-width="1.6"/><line x1="70" y1="35" x2="70" y2="53" stroke="var(--line1)" stroke-width="1.6"/><line x1="96" y1="35" x2="96" y2="53" stroke="var(--line1)" stroke-width="1.6"/><line x1="122" y1="35" x2="122" y2="53" stroke="var(--line1)" stroke-width="1.6"/><line x1="148" y1="35" x2="148" y2="53" stroke="var(--line1)" stroke-width="1.6"/><line x1="174" y1="35" x2="174" y2="53" stroke="var(--line1)" stroke-width="1.6"/><line x1="200" y1="35" x2="200" y2="53" stroke="var(--line1)" stroke-width="1.6"/><line x1="226" y1="35" x2="226" y2="53" stroke="var(--line1)" stroke-width="1.6"/><line x1="252" y1="35" x2="252" y2="53" stroke="var(--line1)" stroke-width="1.6"/><line x1="278" y1="35" x2="278" y2="53" stroke="var(--line1)" stroke-width="1.6"/><line x1="304" y1="35" x2="304" y2="53" stroke="var(--line1)" stroke-width="1.6"/><line x1="330" y1="35" x2="330" y2="53" stroke="var(--line1)" stroke-width="1.6"/><line x1="356" y1="35" x2="356" y2="53" stroke="var(--line1)" stroke-width="1.6"/><text class="tick" x="44" y="72" text-anchor="middle">0</text><text class="tick" x="70" y="72" text-anchor="middle">1</text><text class="tick" x="96" y="72" text-anchor="middle">2</text><text class="tick" x="122" y="72" text-anchor="middle">3</text><text class="tick" x="148" y="72" text-anchor="middle">4</text><text class="tick" x="174" y="72" text-anchor="middle">5</text><text class="tick" x="200" y="72" text-anchor="middle">6</text><text class="tick" x="226" y="72" text-anchor="middle">7</text><text class="tick" x="252" y="72" text-anchor="middle">8</text><text class="tick" x="278" y="72" text-anchor="middle">9</text><text class="tick" x="304" y="72" text-anchor="middle">10</text><text class="tick" x="330" y="72" text-anchor="middle">11</text><text class="tick" x="356" y="72" text-anchor="middle">12</text><text class="sm" x="44" y="104" text-anchor="start">In perspective: twelve marks, crowding toward the far end</text><line x1="44" y1="128" x2="356" y2="128" stroke="var(--line1)" stroke-width="2.4"/><line x1="44" y1="119" x2="44" y2="137" stroke="var(--line1)" stroke-width="1.6"/><line x1="103.6" y1="119" x2="103.6" y2="137" stroke="var(--line1)" stroke-width="1.6"/><line x1="150.7" y1="119" x2="150.7" y2="137" stroke="var(--line1)" stroke-width="1.6"/><line x1="188.9" y1="119" x2="188.9" y2="137" stroke="var(--line1)" stroke-width="1.6"/><line x1="220.3" y1="119" x2="220.3" y2="137" stroke="var(--line1)" stroke-width="1.6"/><line x1="246.8" y1="119" x2="246.8" y2="137" stroke="var(--line1)" stroke-width="1.6"/><line x1="269.3" y1="119" x2="269.3" y2="137" stroke="var(--line1)" stroke-width="1.6"/><line x1="288.8" y1="119" x2="288.8" y2="137" stroke="var(--line1)" stroke-width="1.6"/><line x1="305.7" y1="119" x2="305.7" y2="137" stroke="var(--line1)" stroke-width="1.6"/><line x1="320.5" y1="119" x2="320.5" y2="137" stroke="var(--line1)" stroke-width="1.6"/><line x1="333.7" y1="119" x2="333.7" y2="137" stroke="var(--line1)" stroke-width="1.6"/><line x1="345.5" y1="119" x2="345.5" y2="137" stroke="var(--line1)" stroke-width="1.6"/><line x1="356" y1="119" x2="356" y2="137" stroke="var(--line1)" stroke-width="1.6"/><text class="tick" x="44" y="156" text-anchor="middle">0</text><text class="tick" x="103.6" y="156" text-anchor="middle">1</text><text class="tick" x="150.7" y="156" text-anchor="middle">2</text><text class="tick" x="188.9" y="156" text-anchor="middle">3</text><text class="tick" x="220.3" y="156" text-anchor="middle">4</text><text class="tick" x="269.3" y="156" text-anchor="middle">6</text><text class="tick" x="305.7" y="156" text-anchor="middle">8</text><text class="tick" x="356" y="156" text-anchor="middle">12</text><text class="tick" x="44" y="176" text-anchor="start">near end</text><text class="tick" x="356" y="176" text-anchor="end">far end</text></svg>
+<figcaption><b>Figure 7. The same twelve marks, twice.</b> Top: the edge as every setting of Figure 6 shows it, with equal gaps. Bottom: the same edge drawn in perspective, running away from the viewer to the right. The gaps shrink toward the far end, and some mark numbers are omitted there only for lack of room. The count is twelve in both.</figcaption>
+</figure>
+<p>No setting of the sliders in Figure 6 produces the lower row. Those sliders stretch and lean; they never crowd. In a perspective the cuts are no longer drawn parallel, since they run to a vanishing point, but cut 3 still joins across mark 3 to up mark 3. What a perspective keeps of the spacing is the cross-ratio of any four marks, and nothing simpler.</p>
+
+<h2><span class="num">8</span>The model as a step and a set of levels</h2>
+<p>The two measures of an edge are the two kinds of thing from the earlier page.</p>
+<ul>
+<li><b>Length in units behaves as a step.</b> The edge from C to A is the step <span class="tri">(4, 0, 0)</span>.</li>
+<li><b>Marks per unit behave as levels.</b> The line's first two numbers, 3 and 4, lay down the cuts of Figure 3, and those cuts are its levels.</li>
+<li><b>Applying the levels to a step counts the cuts crossed.</b></li>
+</ul>
+<div class="tw"><table>
+<thead><tr><th>step</th><th>numbers</th><th>3 × across + 4 × up</th><th>meaning</th></tr></thead>
+<tbody>
+<tr><td>C to A, the whole across edge</td><td class="n">(4, 0, 0)</td><td class="n">12</td><td>crosses 12 cuts</td></tr>
+<tr><td>C to B, the whole up edge</td><td class="n">(0, 3, 0)</td><td class="n">12</td><td>crosses 12 cuts</td></tr>
+<tr><td>one unit across</td><td class="n">(1, 0, 0)</td><td class="n">3</td><td>crosses 3 cuts: the marks per unit</td></tr>
+<tr><td>one unit up</td><td class="n">(0, 1, 0)</td><td class="n">4</td><td>crosses 4 cuts: the marks per unit</td></tr>
+<tr><td>B to A, along the line</td><td class="n">(4, −3, 0)</td><td class="n">0</td><td>crosses none: it runs along a cut</td></tr>
+</tbody></table></div>
+<p>Stretch the across edge to twice its length. Its length in units doubles. Its marks per unit halve. The count of cuts crossed does not change. Two quantities that answer the same stretch in opposite ways, with a product that does not answer at all: that is the relation between a step and a set of levels, here in whole numbers.</p>
+<p class="note">Nothing in this part uses a right angle. Counting the cuts a step crosses needs only straight lines and parallels.</p>
+
+<h2><span class="num">9</span>Where the model stops</h2>
+<ol>
+<li><b>Whole numbers and fractions only.</b> The marks picture needs two lengths with a common subdivision. An edge of length 1 and an edge whose length is the square root of 2 have none. The three numbers still name the line through their ends, but there is no count to draw.</li>
+<li><b>Lines with a missing crossing.</b> A line through the corner C, or a line parallel to an axis, does not cross both axes away from C. Its three numbers handle the case, since one of them is 0. The picture of two edges does not.</li>
+<li><b>No right angle, and so no measure across directions.</b> The model compares marks along one edge with marks along another only by counting. It says nothing about which lengths in different directions are equal, and nothing about exchanging a set of levels for a step. That needs something added, which the working sessions called a decree.</li>
+</ol>
+
+<h2><span class="num">10</span>What is claimed</h2>
+<div class="tw"><table>
+<thead><tr><th>statement</th><th>standing</th></tr></thead>
+<tbody>
+<tr><td>For an edge divided evenly, length in units × marks per unit = marks on the edge.</td><td>classical; a matter of definition</td></tr>
+<tr><td>The line crossing the axes at p and q has three numbers (q, p, −p × q), up to a common factor.</td><td>classical</td></tr>
+<tr><td>On the line A B, across marks + up marks = 12; on cut k the sum is k.</td><td>classical; the line's rule read in marks</td></tr>
+<tr><td>On the sight plane, across marks + up marks = height marks; the hinge is the case 0.</td><td>classical</td></tr>
+<tr><td>Greatest common divisor × least common multiple = product.</td><td>classical</td></tr>
+<tr><td>"Send a number to 12 divided by it" has period 2.</td><td>classical</td></tr>
+<tr><td>Stretching and leaning keep counts and even spacing; a perspective keeps counts and cross-ratios.</td><td>classical</td></tr>
+<tr><td>Length behaves as a step and marks per unit as a set of levels.</td><td>classical; the picture of it with marks is this page's way of drawing it</td></tr>
+</tbody></table></div>
+<p class="meta">Checks. A script verified 83 statements made on this page: that A, B and P lie on the line; every cut and every slice from 0 to 12; the cancelling pairs on the hinge; the products of length and marks per unit; the involution; the three rows of the table in part 5; and that the gaps in the lower row of Figure 7 shrink. The static figures are drawn from computed coordinates by the same script. Nothing here is new mathematics, and nothing here has been audited outside this session.</p>
+
+<h2><span class="num">11</span>Terms</h2>
+<p class="meta">The standard name, for looking things up elsewhere, follows each.</p>
+<dl>
+<dt>unit</dt><dd>The spacing of the grid. It belongs to the grid and is the same for every line drawn on it. <span class="std">Standard: the unit of the coordinate system.</span></dd>
+<dt>mark</dt><dd>One of the equal subdivisions chosen for a particular edge, and the tick that ends it. Marks are numbered from one end of the edge, starting at 0. <span class="std">Standard: a division point; the edge's parameter in equal parts.</span></dd>
+<dt>edge</dt><dd>A straight piece between two named points, such as C to A. <span class="std">Standard: a line segment.</span></dd>
+<dt>length in units</dt><dd>How many grid units an edge spans. It changes when the edge is stretched. <span class="std">Standard: the component of a vector.</span></dd>
+<dt>marks per unit</dt><dd>How many of an edge's marks fall inside one grid unit. For the line A B these are the line's first two numbers, called multipliers on the earlier page. <span class="std">Standard: the component of a covector; a density.</span></dd>
+<dt>count</dt><dd>The number of marks on a whole edge. Here always 12. It does not change when the edge is stretched. <span class="std">Standard: the value of the pairing of the covector with the vector.</span></dd>
+<dt>area picture</dt><dd>A product drawn as a rectangle, one number on each side, the product as cells. <span class="std">Standard: the area model of multiplication.</span></dd>
+<dt>nested picture</dt><dd>A product drawn on one line: groups, and equal parts inside each group. <span class="std">Standard: iterated subdivision; multiplication as repeated grouping.</span></dd>
+<dt>cut</dt><dd>In the plane of the drawing, the straight line joining an across mark to the up mark with the same number. Cut k is the level on which across marks + up marks = k. <span class="std">Standard: a level set of the linear form 3x + 4y.</span></dd>
+<dt>level</dt><dd>From the earlier page: all the points that give the same total when a line's numbers are applied to them. <span class="std">Standard: a level set of a linear form.</span></dd>
+<dt>height mark</dt><dd>A mark on the edge from the eye O to the corner C. There are 12 in that one unit. <span class="std">Standard: the third homogeneous coordinate, scaled by 12.</span></dd>
+<dt>slice</dt><dd>The cut made through the solid O C A B at one height mark. The slice at height mark k lies below cut k, in the direction of the edge from C to O. <span class="std">Standard: a section by a plane parallel to the picture plane.</span></dd>
+<dt>sight plane</dt><dd>From the earlier page: a plane through the eye. Here, the plane through O, A and B. <span class="std">Standard: a plane through the origin.</span></dd>
+<dt>hinge</dt><dd>From the earlier page: the line through the eye parallel to the line A B. Here it is the slice at height mark 0. <span class="std">Standard: the line's point at infinity, seen as a direction through the origin.</span></dd>
+<dt>inversion</dt><dd>The relation between two quantities whose product is fixed: each is the fixed product divided by the other. <span class="std">Standard: inverse proportion; a reciprocal relation.</span></dd>
+<dt>involution</dt><dd>A rule that, applied twice, returns everything to where it began. "Send a number to 12 divided by it" is one. <span class="std">Standard: an involution; a map of period 2.</span></dd>
+<dt>partner</dt><dd>What an involution sends a thing to. Under "12 divided by", 3 and 4 are partners. <span class="std">Standard: the image; a conjugate.</span></dd>
+<dt>self-partnered</dt><dd>Sent to itself by an involution. Under "16 divided by", 4 is self-partnered. <span class="std">Standard: a fixed point; in older projective geometry, a double point.</span></dd>
+<dt>greatest common divisor</dt><dd>The largest whole number that divides two given whole numbers. <span class="std">Standard: the same; written gcd.</span></dd>
+<dt>least common multiple</dt><dd>The smallest whole number that two given whole numbers both divide into. <span class="std">Standard: the same; written lcm.</span></dd>
+<dt>coprime</dt><dd>Having greatest common divisor 1. <span class="std">Standard: the same; also "relatively prime".</span></dd>
+<dt>lowest terms</dt><dd>A line's three whole numbers with every common factor removed. <span class="std">Standard: a primitive integer vector.</span></dd>
+<dt>stretching and leaning</dt><dd>Changing the lengths of the edges and the angles between them while straight lines stay straight, parallels stay parallel and even divisions stay even. <span class="std">Standard: an affine transformation.</span></dd>
+<dt>perspective</dt><dd>A drawing made by sight lines to an eye at a finite distance. Straight lines stay straight; parallels and even divisions are not kept. <span class="std">Standard: a central projection; a projective transformation.</span></dd>
+<dt>paraline</dt><dd>From the earlier page: a drawing in which lines parallel in space are drawn parallel. <span class="std">Standard: a parallel projection.</span></dd>
+<dt>true-shape grid</dt><dd>From the earlier page: a grid whose units across and up are equal and whose axes are square. <span class="std">Standard: an orthonormal coordinate system.</span></dd>
+</dl>
+
+<footer>
+<p>On this page "mark" has one meaning throughout: an equal subdivision of an edge. It does not mean a pencil mark or an annotation. "Cut" is used for the plane of the drawing and "slice" for the solid; they name the same family of lines at two places.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var INK='var(--ink)',MU='var(--muted)',BL='var(--line1)',RD='var(--axis)',GR='var(--line2)',PT='var(--point)',ST='var(--step)',HT='var(--height)';
+  function nice(v){var s=(Math.round(v*100)/100).toString();return s}
+
+  /* Figure 4: an edge of adjustable length with twelve marks */
+  function edge(){
+    var L=+$('el').value,x0=44,u=52,yr=34,ye=78,h='',i,x;
+    h+='<line x1="'+x0+'" y1="'+yr+'" x2="'+(x0+6*u)+'" y2="'+yr+'" stroke="'+MU+'" stroke-width="1.2"/>';
+    for(i=0;i<=6;i++){x=x0+i*u;
+      h+='<line x1="'+x+'" y1="'+(yr-7)+'" x2="'+x+'" y2="'+(ye+12)+'" stroke="'+MU+'" stroke-width="'+(i<=L?1:0.5)+'" stroke-dasharray="'+(i<=L?'none':'2 3')+'"/>';
+      h+='<text class="tick" x="'+x+'" y="'+(yr-12)+'" text-anchor="middle">'+i+'</text>'}
+    h+='<text class="tick" x="'+(x0+6*u+12)+'" y="'+(yr+4)+'">units</text>';
+    h+='<line x1="'+x0+'" y1="'+ye+'" x2="'+(x0+L*u).toFixed(1)+'" y2="'+ye+'" stroke="'+BL+'" stroke-width="2.6"/>';
+    for(i=0;i<=12;i++){x=x0+L*u*i/12;
+      h+='<line x1="'+x.toFixed(1)+'" y1="'+(ye-6)+'" x2="'+x.toFixed(1)+'" y2="'+(ye+6)+'" stroke="'+BL+'" stroke-width="1.8"/>';
+      if(i%3===0)h+='<text class="tick" x="'+x.toFixed(1)+'" y="'+(ye+28)+'" text-anchor="middle">'+i+'</text>'}
+    h+='<text class="lab" x="'+(x0-16)+'" y="'+(ye+5)+'" text-anchor="middle">C</text>';
+    h+='<text class="tick" x="'+(x0+6*u+12)+'" y="'+(ye+28)+'">marks</text>';
+    $('e-svg').innerHTML=h;
+    $('e1').textContent=nice(L);
+    $('e2').textContent='12 ÷ '+nice(L)+' = '+nice(12/L);
+    $('e3').textContent=nice(L)+' × '+nice(12/L)+' = 12';
+  }
+  $('el').addEventListener('input',edge);
+  Array.prototype.forEach.call(document.querySelectorAll('button[data-l]'),function(b){b.addEventListener('click',function(){$('el').value=b.getAttribute('data-l');edge()})});
+  edge();
+
+  /* Figure 6: the solid O C A B */
+  function add(a,b){return [a[0]+b[0],a[1]+b[1],a[2]+b[2]]}
+  function sub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]]}
+  function mul(a,t){return [a[0]*t,a[1]*t,a[2]*t]}
+  function lerp(a,b,t){return add(a,mul(sub(b,a),t))}
+  function len(a,b){var d=sub(a,b);return Math.sqrt(d[0]*d[0]+d[1]*d[1]+d[2]*d[2])}
+  function pr(p){return [40*p[0]-22*p[1],-4*p[0]-24*p[1]-100*p[2]]}
+  function solid(){
+    var sx=+$('k1').value,sy=+$('k2').value,sz=+$('k3').value,L=+$('k4').value,K=+$('k5').value;
+    var O=[0,0,0],C=[L,0,sz],A=add(C,[4*sx,0,0]),B=add(C,[K,3*sy,0]);
+    var hd=mul(sub(A,B),0.24),H1=sub(O,hd),H2=add(O,hd);
+    var P=add(C,add(mul(sub(A,C),3/12),mul(sub(B,C),9/12)));
+    var Pa=lerp(C,A,3/12),Pb=lerp(C,B,9/12);
+    var all=[O,C,A,B,H1,H2].map(pr),x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+    all.forEach(function(q){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});
+    var s=Math.min(300/(x1-x0),232/(y1-y0),1.5),cx=(x0+x1)/2,cy=(y0+y1)/2;
+    function S(p){var q=pr(p);return [190+(q[0]-cx)*s,150+(q[1]-cy)*s]}
+    function f(v){return v.toFixed(1)}
+    function ln(a,b,c,w,d){var p=S(a),q=S(b);return '<line x1="'+f(p[0])+'" y1="'+f(p[1])+'" x2="'+f(q[0])+'" y2="'+f(q[1])+'" stroke="'+c+'" stroke-width="'+w+'"'+(d?' stroke-dasharray="'+d+'"':'')+'/>'}
+    function dot(a,c,r){var p=S(a);return '<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="'+r+'" fill="'+c+'"/>'}
+    function poly(ps,c,o){return '<polygon points="'+ps.map(function(a){var p=S(a);return f(p[0])+','+f(p[1])}).join(' ')+'" fill="'+c+'" fill-opacity="'+o+'"/>'}
+    var h=poly([O,A,B],BL,0.10)+poly([C,A,B],MU,0.10),k,t;
+    [3,6,9].forEach(function(k){t=k/12;var v=lerp(O,C,t),a=lerp(O,A,t),b=lerp(O,B,t);
+      h+=poly([v,a,b],GR,0.10)+ln(v,a,HT,0.9,'2 3')+ln(v,b,HT,0.9,'2 3')+ln(a,b,GR,1.6,'5 3')});
+    h+=ln(H1,H2,ST,2.6)+ln(O,A,INK,1)+ln(O,B,INK,1)+ln(O,C,HT,2.2)+ln(C,A,BL,2.2)+ln(C,B,RD,2.2)+ln(A,B,INK,2.6);
+    h+=ln(P,Pa,PT,1.6,'3 3')+ln(P,Pb,PT,1.6,'3 3');
+    for(k=1;k<12;k++){t=k/12;h+=dot(lerp(O,C,t),HT,2.2)+dot(lerp(O,A,t),MU,1.7)+dot(lerp(O,B,t),MU,1.7)+dot(lerp(C,A,t),BL,2)+dot(lerp(C,B,t),RD,2)+dot(lerp(A,B,t),INK,2.2)}
+    [O,C,A,B].forEach(function(p){h+=dot(p,INK,4)});h+=dot(P,PT,5.5);
+    var g=[0,0];[O,C,A,B].forEach(function(p){var q=S(p);g[0]+=q[0]/4;g[1]+=q[1]/4});
+    [[O,'O'],[C,'C'],[A,'A'],[B,'B'],[P,'P']].forEach(function(e){var q=S(e[0]),dx=q[0]-g[0],dy=q[1]-g[1],n=Math.sqrt(dx*dx+dy*dy)||1,d=(e[1]==='C')?-16:17;
+      h+='<text class="lab" x="'+f(q[0]+dx/n*d)+'" y="'+f(q[1]+dy/n*d+5)+'" text-anchor="middle">'+e[1]+'</text>'});
+    $('t-svg').innerHTML=h;
+    function n2(v){return v.toFixed(2)}
+    $('t-read').innerHTML='<div>marks on every edge: <b>12</b></div><div>P: across mark <b>3</b>, up mark <b>9</b>, and <b>3 + 9 = 12</b></div>'+
+      '<div>edge lengths in units: O–C <b>'+n2(len(O,C))+'</b>, C–A <b>'+n2(len(C,A))+'</b>, C–B <b>'+n2(len(C,B))+'</b>, A–B <b>'+n2(len(A,B))+'</b>, O–A <b>'+n2(len(O,A))+'</b>, O–B <b>'+n2(len(O,B))+'</b></div>';
+  }
+  ['k1','k2','k3','k4','k5'].forEach(function(id){$(id).addEventListener('input',solid)});
+  $('rs').addEventListener('click',function(){$('k1').value=1;$('k2').value=1;$('k3').value=1;$('k4').value=0;$('k5').value=0;solid()});
+  solid();
+})();
+</script>
+</body>
+</html>
