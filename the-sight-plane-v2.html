@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The sight plane</title>
+<style>
+:root{
+  --paper:#faf9f5; --card:#ffffff; --ink:#1f1e1b; --ink2:#5f5e5a; --rule:#d9d6cc;
+  --orange:#D85A30; --teal:#1D9E75; --purple:#7F77DD; --amber:#854F0B; --blue:#378ADD;
+  --tealtx:#0F6E56; --browntx:#993C1D; --bluetx:#185FA5; --ambertx:#854F0B;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#1b1a18; --card:#242320; --ink:#ecebe6; --ink2:#a9a79f; --rule:#3d3b36;
+    --tealtx:#5DCAA5; --browntx:#F0997B; --bluetx:#85B7EB; --ambertx:#EF9F27; --amber:#EF9F27; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+main{max-width:820px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:34px;line-height:1.15;margin:8px 0 6px;font-weight:600;letter-spacing:-0.01em}
+h2{font-size:23px;margin:44px 0 8px;font-weight:600;border-top:1px solid var(--rule);padding-top:22px}
+h3{font-size:18px;margin:26px 0 4px;font-weight:600}
+p{margin:10px 0}
+.kicker{font:13px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.lede{font-size:19px;color:var(--ink2)}
+.ui{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 14px 10px;margin:18px 0}
+.tg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;padding:2px 0 10px}
+.tg label{display:flex;align-items:center;gap:6px}
+.tg input{width:18px;height:18px}
+.bt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 0 8px;font-size:14px;color:var(--ink2)}
+button{font:15px -apple-system,"Helvetica Neue",Arial,sans-serif;padding:7px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.on{border-color:var(--ink);font-weight:600}
+.sl{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px;padding:4px 0 8px;color:var(--ink2)}
+.sl input{width:100%}
+#st,#fano,#lk,#rg{display:block;width:100%;height:auto}
+#st,#rg{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+svg text{font:12px -apple-system,"Helvetica Neue",Arial,sans-serif}
+table.ledger{width:100%;border-collapse:collapse;font:14px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif;margin:6px 0 2px}
+table.ledger td{padding:6px 6px;border-top:1px solid var(--rule);vertical-align:top}
+table.ledger td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ok{color:var(--tealtx)} .no{color:var(--orange)}
+dl{margin:8px 0}
+dt{font-weight:600;margin-top:12px}
+dd{margin:2px 0 0 0;padding-left:16px;border-left:2px solid var(--rule)}
+.sw{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.price{font:12px/1 -apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);border-radius:4px;padding:3px 6px;margin-right:8px;white-space:nowrap}
+ul.led{list-style:none;padding:0;margin:8px 0}
+ul.led li{padding:8px 0;border-top:1px solid var(--rule)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0}
+.note{font-size:15px;color:var(--ink2)}
+footer{margin-top:50px;border-top:1px solid var(--rule);padding-top:14px;font:13px/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink2)}
+</style>
+</head>
+<body>
+<main>
+
+<div class="kicker">Figure first &middot; v2</div>
+<h1>The sight plane</h1>
+<p class="lede">A tetrahedron, one eye point, and the harmonic relation, seen before any number is used. Then the same figure seated on a two-slit rig.</p>
+
+<p>This page records one argument. It starts from a solid, a tetrahedron with corners A, B, R, S, and an eye point E standing outside it. Using only the rules of incidence in space (two points lie on one line, two planes meet in one line, two lines in a common plane meet), it arrives at the harmonic arrangement of four lines, and at the reason the eye's picture of the solid carries the harmonic relation.</p>
+
+<p>Two reading rules. First, <em>drawing words</em> describe the page: solid, dotted, ringed, tap. <em>Geometry words</em> describe the objects: point, line, plane, lies on. Second, nothing here is to be accepted silently. Every claim is priced in the ledger at the foot of the page, including the ones this page does not show.</p>
+
+<h2>1. The instrument</h2>
+
+<div class="card ui">
+<div class="tg">
+<label><input type="checkbox" data-g="gT" checked> Tetrahedron edges</label>
+<label><input type="checkbox" data-g="gC" checked> Corners</label>
+<label><input type="checkbox" data-g="gP" checked> Points</label>
+<label><input type="checkbox" data-g="gE"> Edge lines</label>
+<label><input type="checkbox" data-g="gF"> Faces</label>
+<label><input type="checkbox" data-g="gV" id="cV"> Picture: O, W, N, Q, U</label>
+</div>
+<div class="bt"><button id="bF">Flat view</button><button id="bS">Tilted view</button><span>Drag the drawing to turn the view.</span></div>
+<svg id="st" viewBox="0 0 550 440" role="img" aria-label="A tetrahedron cut by the sight plane, shown in three dimensions. Drag to turn the view."></svg>
+<div class="sl">
+<span>Turn the picture plane</span><input type="range" id="sTh" min="-60" max="40" step="0.5" value="0"><span id="vTh">0&deg;</span>
+<span>Slide the picture plane</span><input type="range" id="sC" min="1.2" max="3.4" step="0.01" value="2.74"><span id="vC">2.74</span>
+</div>
+<div class="bt"><button id="bPu">Lay the trace on the purple line</button><button id="bPr">Reset the picture plane</button></div>
+<table class="ledger" id="led"></table>
+</div>
+
+<p class="note">The view is a parallel projection, not a perspective, and nothing hides anything else: a line behind a plane is drawn the same as a line in front of it. Judge depth from the solid and dotted grey edges and from the drop lines under the corners.</p>
+
+<h3>How to read it</h3>
+<dl>
+<dt>Eye point, E</dt>
+<dd>A single point outside the tetrahedron. Everything is seen from it.</dd>
+
+<dt>Opposite edges</dt>
+<dd>Two edges of the tetrahedron that share no corner. There are three such pairs: AR with BS, AB with RS, AS with RB. As lines in space, the two lines of a pair never meet.</dd>
+
+<dt><span class="sw" style="border-color:var(--orange)"></span>Sight line</dt>
+<dd>From E there is exactly one line that touches both lines of an opposite pair. Reason: E and the first line lie in one plane, E and the second line lie in another plane, and two planes meet in one line. That line passes through E, lies in the first plane and so meets the first line, lies in the second plane and so meets the second line. The two solid orange lines are the sight lines for the pairs AR, BS and AB, RS.</dd>
+
+<dt>Sight plane (pale orange rectangle)</dt>
+<dd>The two solid sight lines meet at E, so they lie in one plane. That plane is the sight plane. The Flat view looks straight down on it.</dd>
+
+<dt>T1 to T6 (orange dots)</dt>
+<dd>The six points where the six edge lines pierce the sight plane. Switch on <em>Edge lines</em> to see which is which: T1 is on AR, T2 on BS, T3 on AB, T4 on RS, T5 on AS, T6 on RB. Opposite edges give the pairs T1 with T2, T3 with T4, T5 with T6.</dd>
+
+<dt>The section (grey shaded region, heavy outline)</dt>
+<dd>The cut through the body of the solid made by the sight plane. Its corners are T5, T4, T6, T3, the four piercing points that fall on actual edges. T1 and T2 fall on edges extended.</dd>
+
+<dt><span class="sw" style="border-color:var(--teal)"></span>Face lines</dt>
+<dd>Each face of the tetrahedron is a plane, and it meets the sight plane in one line. Four faces give four lines. Each face line carries three T points, one for each edge of that face. Switch on <em>Faces</em> and tap a face label to thicken its line.</dd>
+
+<dt><span class="sw" style="border-color:var(--ink2)"></span>Tetrahedron edges (grey)</dt>
+<dd>Solid where the edge is on the side of the sight plane that holds A and R, dotted where it is on the side that holds B and S. The change happens at the T point.</dd>
+
+<dt>Corners (hollow squares)</dt>
+<dd>The four corners of the tetrahedron. The thin dashed line under each one drops to the sight plane. The number is the corner's distance from the sight plane, plus on the side of A and R, minus on the other side, in the unit the solid was built in (edge AB is about 4). Tap a corner label: a dashed triangle joins the three T points of that corner's three edges. A face shows in the section as a line of three T points. A corner shows as a triangle of three T points.</dd>
+
+<dt><span class="sw" style="border-color:var(--purple)"></span>Purple line, J and K</dt>
+<dd>The line through T5 and T6. It crosses the sight line through T1, T2 at J and the sight line through T3, T4 at K. It does not pass through E.</dd>
+
+<dt><span class="sw" style="border-color:var(--blue)"></span>Picture plane (blue rectangle) and its trace (heavy blue line)</dt>
+<dd>A plane standing across the sight plane, on which the eye's picture is drawn. The trace is the line where the picture plane meets the sight plane. The two sliders turn and slide the picture plane. Its position is a free choice.</dd>
+
+<dt>O, W, Q, U, N (blue dots)</dt>
+<dd>Where sight lines pierce the picture plane. O and W are on the two solid sight lines. Q and U are on the dotted sight lines to T5 and T6. All four lie on the trace. N is on the third sight line (long dashes), the one that touches AS and RB. That line leaves the sight plane, so N lies off the trace.</dd>
+
+<dt>The eye's picture (thin blue lines on the blue rectangle)</dt>
+<dd>The picture of the six edges, as seen from E. It is a four-corner figure. In the Flat view the picture plane is seen edge-on and the figure collapses onto the trace.</dd>
+</dl>
+
+<h2>2. The argument</h2>
+
+<h3>Step 1. One sight line for each opposite pair</h3>
+<p>This is the entry <em>Sight line</em> above. For the eye at E, the two points where a sight line touches its two edge lines stand one behind the other. In the eye's picture they land on one spot. That is why two opposite edges, which never meet, appear to cross. O, W and N are the three apparent crossings.</p>
+
+<h3>Step 2. The section is four lines on a page</h3>
+<p>The sight plane cuts the four faces in four lines, and the six edges in six points, three on each line. That is the arrangement of four lines in a plane, with its six crossing points. Here it is not assumed. It is what a plane does to a tetrahedron.</p>
+
+<h3>Step 3. The harmonic relation on the purple line, by definition</h3>
+<p>The definition used on this page: two points are <em>harmonic partners</em> with respect to two others when some four-corner figure produces them, in this way. Take four points, no three on a line, and the six lines joining them. The six lines fall into three pairs of opposite sides. Two of the pairs each meet in a point. Join those two points. The third pair of sides cuts that join in the two partners.</p>
+<p>Take T1, T2, T3, T4 as the four corners. Their six joining lines are already in the drawing: the four face lines and the two solid sight lines.</p>
+<ul>
+<li>The lines of faces ARS and ABS (T1 to T4, and T2 to T3) meet at T5.</li>
+<li>The lines of faces ABR and BRS (T1 to T3, and T2 to T4) meet at T6.</li>
+<li>The third pair is the two sight lines. They cut the line through T5 and T6, the purple line, at J and K.</li>
+</ul>
+<p>So J and K are harmonic partners with respect to T5 and T6. Nothing was computed.</p>
+
+<h3>Step 4. The picture carries it, for every picture plane</h3>
+<p>This is the step that was owed. Switch on the picture layer and use the Tilted view.</p>
+<p>The eye's picture of the tetrahedron is a four-corner figure on the picture plane. Follow where its six sides meet the trace.</p>
+<ul>
+<li>The picture of line AR lies in the plane of E and AR. That plane meets the sight plane in the sight line through T1 and T2. So the picture of AR passes through O. The picture of BS passes through O for the same reason.</li>
+<li>Likewise the pictures of AB and RS pass through W.</li>
+<li>The plane of E and AS meets the sight plane in the dotted line from E to T5. So the picture of AS passes through Q. The picture of RB passes through U.</li>
+</ul>
+<p>Two pairs of opposite sides meet at O and at W. The third pair cuts the line through O and W at Q and U. By the definition, Q and U are harmonic partners with respect to O and W.</p>
+<p>The position of the picture plane played no part in that. Move the two sliders: the four blue points move along the four sight lines, the blue figure changes shape, and the ledger row for (O, W; Q, U) stays at &minus;1.</p>
+<p>Now press <em>Lay the trace on the purple line</em>. O lands on J, W on K, Q on T5, U on T6. So the four points of Step 3 and the four points of the picture are joined by the same four sight lines, and each set is harmonic for its own reason: one by a four-corner figure lying in the sight plane, the other by a four-corner figure standing on the picture plane.</p>
+<p>Every line of the sight plane that misses E is the trace of some picture plane. So the four sight lines cut every such line in a harmonic set. That is what it means to say the four sight lines themselves are in the harmonic relation.</p>
+
+<h3>A remark on the two witnesses</h3>
+<p>With the trace on the purple line there are two four-corner figures for the same four points, and they use the pairs differently. In Step 3, T5 and T6 are where opposite sides meet, and J, K are cut out by the third pair. In Step 4, J and K (as O and W) are where opposite sides meet, and T5, T6 (as Q and U) are cut out. So here the relation is seen to hold both ways round. That it always holds both ways round is a theorem, and this page does not show it.</p>
+
+<h3>Step 5. The eye and its partner on a sight line</h3>
+<p>Go back to the Flat view. So far the harmonic relation has been read on the purple line and on the trace. It can also be read on a sight line itself.</p>
+<p>Take T3, T4, T5, T6 as the four corners. Their six joining lines are again already in the drawing.</p>
+<ul>
+<li>The lines of faces ABR and ARS (T3 to T6, and T4 to T5) meet at T1.</li>
+<li>The lines of faces ABS and BRS (T3 to T5, and T4 to T6) meet at T2.</li>
+<li>The third pair is the sight line through T3 and T4, and the purple line. They cut the line through T1 and T2 at E and at J.</li>
+</ul>
+<p>So E and J are harmonic partners with respect to T1 and T2. In the same way, with T1, T2, T5, T6 as corners, E and K are harmonic partners with respect to T3 and T4.</p>
+<p>Read on the sight line alone, this says: the sight line from E touches its two edge lines at T1 and T2, and J is the partner of E between those two touch points. The purple line is how the tetrahedron finds J.</p>
+<p>One item is on trust, and it is the same item as before: that the partner depends only on E, T1 and T2, and not on which tetrahedron found it. Section 4 puts that to a test.</p>
+
+<h2>3. The seven-point plane</h2>
+
+<p>The purple line misses E. Equivalently, N lies off the trace. Could it be otherwise? In ordinary geometry it cannot, but that is a separate starting fact, named for Fano. It cannot be derived from incidence, because there is a geometry that obeys every incidence rule and breaks it.</p>
+
+<div class="card ui">
+<div class="chips" id="lch"></div>
+<svg id="lk" viewBox="0 0 550 596" role="img" aria-label="Two linked drawings with the same seven labels: the seven-point plane above, the instrument's flat section below."></svg>
+<p class="note" id="lnote" style="margin:4px 0 6px"></p>
+</div>
+
+<p>The smallest geometry that obeys the incidence rules has seven points and seven lines, three points on each line and three lines through each point. Any two points lie on exactly one line, and any two lines share exactly one point.</p>
+<p>The card holds two drawings with the same seven labels. The upper one is the seven-point plane. The lower one is the instrument's section, in its Flat view. Tap a line's name and it is picked out in both.</p>
+<p>A warning about the upper drawing. In the seven-point plane a line is only a set of three points. The straight strokes and the circle are a way of showing which three belong together. The circle is a line like the other six. It is drawn bent because seven such lines cannot all be drawn straight on a page. Places where strokes cross without a dot are not points.</p>
+
+<h3>Read as the section</h3>
+<p>Label the centre E and the other six points T1 to T6. Then the seven lines are exactly the seven lines of the instrument's section: four face lines, the two solid sight lines, and the line through T5 and T6. Six of the seven carry the same three points in both drawings. The one difference is the line through T5 and T6. In the seven-point plane it passes through E. In the section it misses E.</p>
+<p>So the section in the instrument is the seven-point plane pulled open at one point. In ordinary geometry the three lines T1 T2, T3 T4 and T5 T6 do not pass through one point. They form a triangle with corners E, J and K, shaded in the lower drawing. In the seven-point plane that triangle shrinks to the single point E. Then J and K are one point, and by Step 5 the eye would be its own harmonic partner.</p>
+
+<h3>Read as the eye's picture</h3>
+<div class="card ui">
+<svg id="fano" viewBox="0 0 550 380" role="img" aria-label="The seven-point plane labelled as the eye's picture: corners A, B, R, S and apparent crossings O, W, N."></svg>
+<div class="chips" id="fch"></div>
+<p class="note" id="fnote" style="margin:4px 0 6px"></p>
+</div>
+<p>Label the three outer points A, B, R and the centre S. The other three are then O, W and N, the apparent crossings. They lie on one line, the circle. In ordinary geometry N lies off the line through O and W. Here it lies on it, and Q and U both fall on N.</p>
+<p>The two readings are one fact seen two ways. The first is about four lines and their six crossing points. The second is about four points and their six joining lines.</p>
+
+<h3>In number terms</h3>
+<p>The seven-point plane has an arithmetic with only 0 and 1, in which 1 + 1 = 0. So &minus;1 and 1 are the same number, which is the number version of a point being its own partner. Fano's fact fails in every geometry whose arithmetic has 1 + 1 = 0. The seven-point plane is the smallest of them.</p>
+
+<h3>In space</h3>
+<p>The smallest space that obeys the incidence rules of space has fifteen points. A tetrahedron in it uses up fourteen of them on its faces, which leaves exactly one possible eye point. From that eye point all three sight lines lie in one plane, and that plane, with the eye and the six piercing points, is the seven-point plane above.</p>
+
+<h2>4. On a two-slit rig</h2>
+
+<p>A two-slit camera sends each point of space along the one line that touches both slits. That line is the sight line of Step 1, under another name: here it is called the <em>ray</em> of the point. So the camera is already in the figure. Take any tetrahedron with two corners on one slit and two on the other. The slits are one of its three pairs of opposite edges. Each of its other four edges joins a point of one slit to a point of the other, so each is a ray of the camera.</p>
+
+<p>The rig used here is the book's: depths are measured from the glass, the upright slit stands at depth 150, the level slit lies at depth 250, and the glass is the picture plane at depth 0. If that is not the rig, this section needs its numbers changed and nothing else.</p>
+
+<dl>
+<dt>Slit partner</dt>
+<dd>For a point X off the slits: go along the ray of X to the two points where it touches the slits. The slit partner of X is the harmonic partner of X with respect to those two touch points. By Step 5, any tetrahedron seated on the slits finds it with ruled lines: it is J, when the eye is at X.</dd>
+</dl>
+
+<div class="card ui">
+<div class="tg">
+<label><input type="checkbox" data-r="rT" checked> Tetrahedron</label>
+<label><input type="checkbox" data-r="rS" checked> Second sight line, T3 to T6, purple line</label>
+</div>
+<div class="bt"><button id="rSide">Side view</button><button id="rFront">Front view</button><button id="rTilt">Tilted view</button><span>Drag the drawing to turn the view.</span></div>
+<svg id="rg" viewBox="0 0 550 430" role="img" aria-label="A two-slit rig with the glass, the two slits, the neutral plane, a movable eye point and a tetrahedron seated on the slits."></svg>
+<div class="sl">
+<span>Eye across</span><input type="range" id="eX" min="-150" max="150" step="1" value="60"><span id="vX">60</span>
+<span>Eye up</span><input type="range" id="eY" min="-110" max="110" step="1" value="40"><span id="vY">40</span>
+<span>Eye depth</span><input type="range" id="eZ" min="-120" max="140" step="1" value="0"><span id="vZ">0</span>
+</div>
+<div class="bt"><button id="rGlass">Put the eye on the glass</button><button id="rTet">Another tetrahedron</button><span id="rTetN"></span></div>
+<table class="ledger" id="rled"></table>
+</div>
+
+<h3>What the instrument shows</h3>
+<p>Start in the Side view. The glass and the neutral plane are seen edge-on, as two upright lines at depths 0 and 187.5. The level slit is seen end-on, so B, S and T2 fall on one spot. The orange line is the ray of the eye. It touches the slits at T1 and T2. The gold ring is J, found by the tetrahedron: it is where the purple line through T5 and T6 crosses the ray.</p>
+<ul>
+<li><strong>Move the eye across and up, keeping it on the glass.</strong> J moves, and stays on the neutral plane.</li>
+<li><strong>Press <em>Another tetrahedron</em>.</strong> T3 to T6 and the purple line jump. J does not move.</li>
+<li><strong>Move the eye in depth.</strong> J leaves the neutral plane. Its depth is the harmonic partner of the eye's depth with respect to 150 and 250.</li>
+</ul>
+<p>One caution. If the ray happens to pass exactly through a corner of the tetrahedron, the eye lies in one of its face planes and that tetrahedron cannot find J. The first row of the table says so. Move the eye one step, or change the tetrahedron.</p>
+<p>So the neutral plane, at the harmonic mean of the two slit depths, is the glass with every point sent to its slit partner. Two more partners fall out of the same rule. A point very far away is sent to depth 200, the arithmetic mean. A point at the geometric mean, 193.65, is sent to minus 193.65, the same distance in front of the glass.</p>
+
+<h3>Why depth can stand in for position along the ray</h3>
+<p>This is a step on the second rung, not the first. Along any straight line that is not level with the glass, depth runs in equal steps: equal stretches of the line cover equal changes of depth. That is a fact about parallels, since the planes of constant depth are parallel. Because of it, four points of a ray are in the harmonic relation exactly when their four depths are. On every ray the touch points have depths 150 and 250, so one rule on depths serves all rays.</p>
+
+<h2>5. Ledger</h2>
+
+<ul class="led ui">
+<li><span class="price">Shown here</span>From an eye point there is one sight line touching both lines of an opposite pair. By incidence in space.</li>
+<li><span class="price">Shown here</span>A plane cuts a tetrahedron in four lines and six points, three on each line. By incidence in space.</li>
+<li><span class="price">Shown here</span>J and K are harmonic partners with respect to T5 and T6. By the definition, using corners T1, T2, T3, T4.</li>
+<li><span class="price">Shown here</span>Q and U are harmonic partners with respect to O and W, for every position of the picture plane. By the definition, using the eye's picture.</li>
+<li><span class="price">Starting fact</span>The incidence rules of space. Taken, not derived.</li>
+<li><span class="price">Starting fact</span>Fano's fact: the third apparent crossing is off the line through the first two. Taken, not derived. Section 3 shows why it cannot be derived.</li>
+<li><span class="price">On trust</span>That the harmonic partner does not depend on which four-corner figure is used. It follows from incidence in space, by comparing two figures on two planes hinged along their common line. Not drawn on this page.</li>
+<li><span class="price">On trust</span>That the harmonic relation always holds both ways round between the two pairs. Seen in one case in Step 4. Not shown in general.</li>
+<li><span class="price">On trust</span>That the figure-first build-up delivers ordinary numbers, with &minus;1 as the name of the harmonic partner of 1. Needs the sum and product constructions and the fact named for Pappus. Not on this page.</li>
+<li><span class="price">Shown here</span>E and J are harmonic partners with respect to T1 and T2, and E and K with respect to T3 and T4. By the definition, Step 5.</li>
+<li><span class="price">Shown here</span>The sight line of Step 1 is the ray of a two-slit camera whose slits are the two edge lines. A tetrahedron seated on two slits has four rays as its other edges. By incidence.</li>
+<li><span class="price">Checked by arithmetic</span>On the rig: J is the same point for every tetrahedron tried; with the eye on the glass J lies on the neutral plane at depth 187.5; at other depths J's depth is the harmonic partner of the eye's depth with respect to 150 and 250. Not shown figure-first. It rests on the item above marked on trust, that the partner does not depend on the figure used.</li>
+<li><span class="price">Assumed</span>The rig: depths from the glass, upright slit at 150, level slit at 250. Taken from the book's rig vocabulary.</li>
+<li><span class="price">Name</span>The rule that sends every point to its slit partner is, as far as I know, what is classically called a biaxial involution, with the two slits as its axes. The name is given from memory and has not been checked against a reference.</li>
+<li><span class="price">Not tested</span>Whether the book's product relation, VM times VI equals VP squared, sits in this figure. It is a different kind of relation.</li>
+<li><span class="price">Checked by arithmetic</span>Every row of the live tables under the two instruments, the seven-point plane's incidences, and the fifteen-point statement. The check file is <code>check-the-sight-plane-v2.js</code>. Arithmetic is a check on the figure-first argument, not a part of it.</li>
+<li><span class="price">Observation</span>Read as cameras, a tetrahedron is three slit pairs at once, and O, W, N are the three images of one point. Each camera's slits are rays of the other two. Noticed, and true by incidence, but not yet put to any use.</li>
+</ul>
+
+<footer>
+The sight plane, v2. Single file, no outside resources. The numbers in the first instrument are computed in the page from five points: the four corners and the eye. The numbers in the rig instrument are computed from the two slit depths, the eye, and the four corner positions. Companion check: check-the-sight-plane-v2.js, which reads this file and must sit beside it.
+</footer>
+</main>
+
+<script>
+/*CORE-START*/
+var CORE=(function(){
+function sub(a,b){return[a[0]-b[0],a[1]-b[1],a[2]-b[2]];}
+function add(a,b){return[a[0]+b[0],a[1]+b[1],a[2]+b[2]];}
+function mul(a,s){return[a[0]*s,a[1]*s,a[2]*s];}
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function len(a){return Math.sqrt(dot(a,a));}
+function unit(a){return mul(a,1/len(a));}
+/* point where line p+t*d1 meets line q+s*d2 (lines assumed to meet) */
+function lineMeet(p,d1,q,d2){var c=cross(d1,d2);var t=dot(cross(sub(q,p),d2),c)/dot(c,c);return add(p,mul(d1,t));}
+/* the one line through E touching line P1P2 and line P3P4: returns the two touch points */
+function sightLine(E,P1,P2,P3,P4){var n=cross(sub(P1,E),sub(P2,E)),d=sub(P4,P3);var t=dot(sub(E,P3),n)/dot(d,n);var b=add(P3,mul(d,t));var a=lineMeet(P1,sub(P2,P1),E,sub(b,E));return[a,b];}
+var W3={A:[0,0,0],B:[4,0.5,0],S:[1.5,3.5,0],R:[2,1.3,3.2],E:[0.90390361,6.86346583,0.57672055]};
+function build(){
+  var A=W3.A,B=W3.B,S=W3.S,R=W3.R,E=W3.E;
+  var s1=sightLine(E,A,R,B,S),s2=sightLine(E,A,B,R,S),s3=sightLine(E,A,S,R,B);
+  var T1=s1[0],T2=s1[1],T3=s2[0],T4=s2[1],T7=s3[0],T8=s3[1];
+  var n=cross(sub(T1,E),sub(T3,E)),nn=unit(n),e1=unit(sub(T3,E)),e2=cross(nn,e1);
+  function pierce(P,Q){var d=sub(Q,P);var t=dot(sub(E,P),n)/dot(d,n);return add(P,mul(d,t));}
+  var T5=pierce(A,S),T6=pierce(R,B);
+  var J=lineMeet(T1,sub(T2,T1),T5,sub(T6,T5)),K=lineMeet(T3,sub(T4,T3),T5,sub(T6,T5));
+  function F(v){var w=sub(v,E);return[dot(w,e1),dot(w,e2),dot(w,nn)];}
+  var raw={E:E,A:A,B:B,R:R,S:S,T1:T1,T2:T2,T3:T3,T4:T4,T5:T5,T6:T6,T7:T7,T8:T8,J:J,K:K},P={};
+  for(var k in raw)P[k]=F(raw[k]);
+  return P;
+}
+/* picture plane: all points x of the frame with m.x = c, m = (cos th, sin th, 0). Projection from E, the origin. */
+function picture(P,th,c){
+  var m=[Math.cos(th),Math.sin(th),0];
+  function pj(p){return mul(p,c/dot(m,p));}
+  return{O:pj(P.T1),W:pj(P.T3),Q:pj(P.T5),U:pj(P.T6),N:pj(P.T7),pA:pj(P.A),pB:pj(P.B),pR:pj(P.R),pS:pj(P.S),m:m,tau:[-m[1],m[0],0]};
+}
+function purplePlane(P){var d=sub(P.T6,P.T5),L=Math.sqrt(d[0]*d[0]+d[1]*d[1]);var m=[d[1]/L,-d[0]/L,0],c=dot(m,P.T5);if(c<0){m=mul(m,-1);c=-c;}return{th:Math.atan2(m[1],m[0]),c:c};}
+/* distance of point x from the line through a and b */
+function offLine(x,a,b){return len(cross(sub(x,a),sub(b,a)))/len(sub(b,a));}
+/* cross-ratio (a,b;c,d) of four points on one line */
+function cr(a,b,c,d){var u=unit(sub(b,a));function t(x){return dot(sub(x,a),u);}var ta=0,tb=t(b),tc=t(c),td=t(d);return((tc-ta)/(tc-tb))/((td-ta)/(td-tb));}
+var FACES={ARS:['T1','T4','T5'],ABR:['T1','T3','T6'],ABS:['T2','T3','T5'],BRS:['T2','T4','T6']};
+var CORNERS={A:['T1','T3','T5'],B:['T2','T3','T6'],R:['T1','T4','T6'],S:['T2','T4','T5']};
+/* seven-point plane: positions 0 top, 1 lower left, 2 lower right, 3 left middle, 4 right middle, 5 bottom middle, 6 centre */
+var FANO={lines:[[0,3,1],[0,4,2],[1,5,2],[0,6,5],[1,6,4],[2,6,3],[3,4,5]],
+  section:{pts:['T1','T3','T5','T6','T4','T2','E'],names:['face ABR','face ARS','face ABS','sight line T1, T2','sight line T3, T4','line T5, T6','face BRS']},
+  picture:{pts:['R','A','B','O','N','W','S'],names:['line AR','line RB','line AB','line RS','line AS','line BS','line O, W, N']}};
+/* the two-slit rig: depths from the glass (z = 0). Upright slit: x = 0, z = Z1. Level slit: y = 0, z = Z2. */
+var RIG={Z1:150,Z2:250,tets:[[-150,110,120,-190],[160,-60,208,-68],[200,-40,240,-62],[-90,170,-150,90],[130,-170,60,-230]]};
+/* tetrahedron t = [y of A, y of R, x of B, x of S]; A, R on the upright slit, B, S on the level slit */
+function rig(E,t){
+  var A=[0,t[0],RIG.Z1],R=[0,t[1],RIG.Z1],B=[t[2],0,RIG.Z2],S=[t[3],0,RIG.Z2];
+  var s1=sightLine(E,A,R,B,S),s2=sightLine(E,A,B,R,S),T1=s1[0],T2=s1[1],T3=s2[0],T4=s2[1];
+  var n=cross(sub(T1,E),sub(T3,E));
+  function pierce(P,Q){var d=sub(Q,P);var u=dot(sub(E,P),n)/dot(d,n);return add(P,mul(d,u));}
+  var T5=pierce(A,S),T6=pierce(R,B);
+  var J=lineMeet(T1,sub(T2,T1),T5,sub(T6,T5)),K=lineMeet(T3,sub(T4,T3),T5,sub(T6,T5));
+  /* if the ray passes through a corner, the eye lies in a face plane and the figure is not defined */
+  var clear=Math.min(len(sub(T1,A)),len(sub(T1,R)),len(sub(T2,B)),len(sub(T2,S)))>1e-6;
+  return{E:E,A:A,R:R,B:B,S:S,T1:T1,T2:T2,T3:T3,T4:T4,T5:T5,T6:T6,J:J,K:K,clear:clear};
+}
+/* slit partner of X, found without any tetrahedron: harmonic partner of X between the two touch points of its ray */
+function slitPartner(X){
+  var s=sightLine(X,[0,0,RIG.Z1],[0,1,RIG.Z1],[0,0,RIG.Z2],[1,0,RIG.Z2]),a=s[0],b=s[1],d=sub(b,a);
+  var te=dot(sub(X,a),d)/dot(d,d),tj=te/(2*te-1);
+  return{a:a,b:b,J:add(a,mul(d,tj))};
+}
+/* harmonic partner of depth z with respect to the two slit depths */
+function partnerDepth(z){var a=RIG.Z1,b=RIG.Z2;return((a+b)*z-2*a*b)/(2*z-(a+b));}
+return{sub:sub,add:add,mul:mul,dot:dot,cross:cross,len:len,unit:unit,lineMeet:lineMeet,sightLine:sightLine,W3:W3,build:build,picture:picture,purplePlane:purplePlane,offLine:offLine,cr:cr,FACES:FACES,CORNERS:CORNERS,FANO:FANO,RIG:RIG,rig:rig,slitPartner:slitPartner,partnerDepth:partnerDepth};
+})();
+/*CORE-END*/
+</script>
+
+<script>
+(function(){
+var P=CORE.build(),NS='http://www.w3.org/2000/svg',svg=document.getElementById('st');
+['A','B','R','S'].forEach(function(k){P['f'+k]=[P[k][0],P[k][1],0];});
+P.s1=[-0.4,-3.9,0];P.s2=[7.9,-3.9,0];P.s3=[7.9,2.1,0];P.s4=[-0.4,2.1,0];
+P.lBRS=[3.774,0.677,0];P.lABS=[5.194,-0.71,0];P.lARS=[4.387,-1.871,0];P.lABR=[5.645,-1.387,0];
+var th=0,cc=2.742,pic=null;
+function setPicture(){
+  pic=CORE.picture(P,th,cc);
+  ['O','W','Q','U','N','pA','pB','pR','pS'].forEach(function(k){P[k]=pic[k];});
+  var lo=1e9,hi=-1e9,hl=1e9,hh=-1e9;
+  ['O','W','Q','U','N','pA','pB','pR','pS'].forEach(function(k){var s=CORE.dot(P[k],pic.tau),h=P[k][2];if(s<lo)lo=s;if(s>hi)hi=s;if(h<hl)hl=h;if(h>hh)hh=h;});
+  lo-=0.4;hi+=0.4;hl-=0.4;hh+=0.4;
+  function pt(s,h){return[cc*pic.m[0]+s*pic.tau[0],cc*pic.m[1]+s*pic.tau[1],h];}
+  P.v1=pt(lo,hl);P.v2=pt(hi,hl);P.v3=pt(hi,hh);P.v4=pt(lo,hh);P.vt1=pt(lo,0);P.vt2=pt(hi,0);
+}
+setPicture();
+var C=[4.2,-0.8,0.3],SC=56,CX=268,CY=212,Rm=[1,0,0,0,1,0,0,0,1],items=[];
+function mm(a,b){var r=[],i,j;for(i=0;i<3;i++)for(j=0;j<3;j++)r[i*3+j]=a[i*3]*b[j]+a[i*3+1]*b[3+j]+a[i*3+2]*b[6+j];return r;}
+function rx(t){var c=Math.cos(t),s=Math.sin(t);return[1,0,0,0,c,-s,0,s,c];}
+function ry(t){var c=Math.cos(t),s=Math.sin(t);return[c,0,s,0,1,0,-s,0,c];}
+function pr(k){var p=P[k],x=p[0]-C[0],y=p[1]-C[1],z=p[2]-C[2];return[CX+SC*(Rm[0]*x+Rm[1]*y+Rm[2]*z),CY-SC*(Rm[3]*x+Rm[4]*y+Rm[5]*z)];}
+function el(tag,at,g){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);(g||svg).appendChild(e);return e;}
+var G={};['base','gT','gV','dots','gC','gP','gE','gF'].forEach(function(n){G[n]=el('g',{});});
+function line(g,a,b,at){at.fill='none';var e=el('line',at,G[g]);items.push(function(){var p=pr(a),q=pr(b);e.setAttribute('x1',p[0]);e.setAttribute('y1',p[1]);e.setAttribute('x2',q[0]);e.setAttribute('y2',q[1]);});return e;}
+function poly(g,ks,at){var e=el('polygon',at,G[g]);items.push(function(){e.setAttribute('points',ks.map(function(k){return pr(k).join(',');}).join(' '));});return e;}
+function dot(g,k,r,at){at.r=r;var e=el('circle',at,G[g]);items.push(function(){var p=pr(k);e.setAttribute('cx',p[0]);e.setAttribute('cy',p[1]);});return e;}
+function sq(g,k,at){at.width=8;at.height=8;var e=el('rect',at,G[g]);items.push(function(){var p=pr(k);e.setAttribute('x',p[0]-4);e.setAttribute('y',p[1]-4);});return e;}
+function txt(g,k,s,dx,dy,fill){var e=el('text',{fill:fill},G[g]);e.textContent=s;items.push(function(){var p=pr(k);e.setAttribute('x',p[0]+dx);e.setAttribute('y',p[1]+dy);});return e;}
+var OR='var(--orange)',TE='var(--teal)',PU='var(--purple)',AM='var(--amber)',BL='var(--blue)',GY='var(--ink2)',IK='var(--ink)';
+poly('base',['s1','s2','s3','s4'],{fill:OR,'fill-opacity':0.06,stroke:OR,'stroke-width':0.5});
+poly('base',['T5','T4','T6','T3'],{fill:GY,'fill-opacity':0.14,stroke:'none'});
+var tri=el('polygon',{points:'',fill:'#EF9F27','fill-opacity':0.25,stroke:AM,'stroke-width':1,'stroke-dasharray':'4 3'},G.base),triK=null;
+items.push(function(){tri.setAttribute('points',triK?triK.map(function(k){return pr(k).join(',');}).join(' '):'');});
+var FL={};[['ARS','T4','T1'],['ABR','T6','T1'],['ABS','T2','T3'],['BRS','T2','T6']].forEach(function(f){FL[f[0]]=line('base',f[1],f[2],{stroke:TE,'stroke-width':1});});
+line('base','E','T1',{stroke:OR,'stroke-width':1.5});line('base','E','T3',{stroke:OR,'stroke-width':1.5});
+line('base','E','T5',{stroke:OR,'stroke-width':1,'stroke-dasharray':'2 3'});line('base','E','T6',{stroke:OR,'stroke-width':1,'stroke-dasharray':'2 3'});
+line('base','T6','J',{stroke:PU,'stroke-width':1.5});
+[['T5','T4'],['T4','T6'],['T6','T3'],['T3','T5']].forEach(function(s){line('base',s[0],s[1],{stroke:IK,'stroke-width':2,'stroke-linecap':'round'});});
+[['A','T3'],['A','R'],['A','T5'],['R','T6'],['R','T4']].forEach(function(s){line('gT',s[0],s[1],{stroke:GY,'stroke-width':2,'stroke-linecap':'round'});});
+[['T3','B'],['T5','S'],['T6','B'],['T4','S'],['B','S']].forEach(function(s){line('gT',s[0],s[1],{stroke:GY,'stroke-width':2,'stroke-linecap':'round','stroke-dasharray':'1 5'});});
+poly('gV',['v1','v2','v3','v4'],{fill:BL,'fill-opacity':0.08,stroke:BL,'stroke-width':0.5});
+line('gV','vt1','vt2',{stroke:BL,'stroke-width':1.5});
+line('gV','E','T8',{stroke:OR,'stroke-width':1,'stroke-dasharray':'6 3'});
+[['pA','pB'],['pA','pR'],['pA','pS'],['pB','pR'],['pB','pS'],['pR','pS']].forEach(function(s){line('gV',s[0],s[1],{stroke:BL,'stroke-width':1});});
+['O','W','Q','U','N'].forEach(function(k){dot('gV',k,4,{fill:BL});});
+dot('gV','T7',3,{fill:OR});dot('gV','T8',3,{fill:OR});
+var BT='var(--bluetx)';
+txt('gV','U','U',-16,-3,BT);txt('gV','W','W',-18,-4,BT);txt('gV','Q','Q',-16,-6,BT);txt('gV','O','O',-16,17,BT);txt('gV','N','N',8,5,BT);
+(function(){var e=el('text',{fill:BT},G.gV);e.textContent='picture plane';items.push(function(){var a=pr('v3'),b=pr('v4'),p=(a[1]<b[1])?a:b;e.setAttribute('x',Math.max(4,Math.min(p[0]+6,468)));e.setAttribute('y',Math.max(14,p[1]-4));});})();
+dot('dots','E',4,{fill:IK});['T1','T2','T3','T4','T5','T6'].forEach(function(k){dot('dots',k,4,{fill:OR});});dot('dots','J',4,{fill:PU});dot('dots','K',4,{fill:PU});
+txt('dots','E','E',-16,-6,GY);
+['A','B','R','S'].forEach(function(k){line('gC',k,'f'+k,{stroke:AM,'stroke-width':0.75,'stroke-dasharray':'3 3'});});
+function sgn(h){return(h<0?'−':'+')+Math.abs(h).toFixed(2);}
+var CO={A:[-32,24],B:[10,-2],R:[-26,-12],S:[-58,34]};
+['A','B','R','S'].forEach(function(k){sq('gC',k,{fill:'var(--card)',stroke:AM,'stroke-width':1.5});var t=txt('gC',k,k+' '+sgn(P[k][2]),CO[k][0],CO[k][1],'var(--ambertx)');t.style.cursor='pointer';t.addEventListener('click',function(){triK=(triK===CORE.CORNERS[k])?null:CORE.CORNERS[k];draw();});});
+var PL={T1:[12,-5],T2:[-21,21],T3:[13,6],T4:[-16,-14],T5:[-23,22],T6:[-22,-7],K:[6,16],J:[-5,21]};
+Object.keys(PL).forEach(function(k){txt('gP',k,k,PL[k][0],PL[k][1],GY);});
+var EL={T1:['AR',12,9],T2:['BS',-21,35],T3:['AB',13,20],T4:['RS',-16,-28],T5:['AS',-23,36],T6:['RB',-22,-21]};
+Object.keys(EL).forEach(function(k){txt('gE',k,EL[k][0],EL[k][1],EL[k][2],'var(--browntx)');});
+['BRS','ABS','ARS','ABR'].forEach(function(f){var t=txt('gF','l'+f,'face '+f,0,0,'var(--tealtx)');t.style.cursor='pointer';t.addEventListener('click',function(){var on=FL[f].getAttribute('stroke-width')=='3';for(var q in FL)FL[q].setAttribute('stroke-width',1);if(!on)FL[f].setAttribute('stroke-width',3);});});
+
+var led=document.getElementById('led'),rows=[];
+function row(label,fn){var tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td');b.className='v';a.textContent=label;tr.appendChild(a);tr.appendChild(b);led.appendChild(tr);rows.push(function(){var r=fn();b.textContent=r[0];b.className='v '+(r[1]?'ok':'no');});}
+function small(x){return x<1e-9;}
+row('E lies on the line T1 T2 and on the line T3 T4. Largest miss:',function(){var d=Math.max(CORE.offLine(P.E,P.T1,P.T2),CORE.offLine(P.E,P.T3,P.T4));return[d.toExponential(1),small(d)];});
+row('Each face line carries its three T points. Largest miss:',function(){var d=0;for(var f in CORE.FACES){var t=CORE.FACES[f];d=Math.max(d,CORE.offLine(P[t[1]],P[t[0]],P[t[2]]));}return[d.toExponential(1),small(d)];});
+row('The line T5 T6 misses E by (a starting fact says this is not 0):',function(){var d=CORE.offLine(P.E,P.T5,P.T6);return[d.toFixed(3),d>1e-6];});
+row('Cross-ratio (T5, T6; J, K) on the purple line:',function(){var v=CORE.cr(P.T5,P.T6,P.J,P.K);return[v.toFixed(6),Math.abs(v+1)<1e-9];});
+row('Cross-ratio (O, W; Q, U) on the trace, at this picture plane:',function(){var v=CORE.cr(P.O,P.W,P.Q,P.U);return[v.toFixed(6),Math.abs(v+1)<1e-9];});
+row('Pictures of AR and BS pass through O, of AB and RS through W, of AS through Q, of RB through U. Largest miss:',function(){var d=Math.max(CORE.offLine(P.O,P.pA,P.pR),CORE.offLine(P.O,P.pB,P.pS),CORE.offLine(P.W,P.pA,P.pB),CORE.offLine(P.W,P.pR,P.pS),CORE.offLine(P.Q,P.pA,P.pS),CORE.offLine(P.U,P.pR,P.pB));return[d.toExponential(1),small(d)];});
+row('On the sight lines: cross-ratio (T1, T2; E, J), and (T3, T4; E, K):',function(){var a=CORE.cr(P.T1,P.T2,P.E,P.J),b=CORE.cr(P.T3,P.T4,P.E,P.K);return[a.toFixed(6)+', '+b.toFixed(6),Math.abs(a+1)<1e-9&&Math.abs(b+1)<1e-9];});
+row('N stands off the trace by:',function(){var d=Math.abs(P.N[2]);return[d.toFixed(3),d>1e-6];});
+row('O to J, W to K, Q to T5, U to T6. Largest gap (0 when the trace lies on the purple line):',function(){var d=Math.max(CORE.len(CORE.sub(P.O,P.J)),CORE.len(CORE.sub(P.W,P.K)),CORE.len(CORE.sub(P.Q,P.T5)),CORE.len(CORE.sub(P.U,P.T6)));return[d.toFixed(3),true];});
+
+function draw(){for(var i=0;i<items.length;i++)items[i]();for(var j=0;j<rows.length;j++)rows[j]();}
+document.querySelectorAll('.tg input[data-g]').forEach(function(c){var g=G[c.getAttribute('data-g')];function u(){g.style.display=c.checked?'':'none';}c.addEventListener('change',u);u();});
+document.getElementById('bF').addEventListener('click',function(){Rm=[1,0,0,0,1,0,0,0,1];draw();});
+document.getElementById('bS').addEventListener('click',function(){Rm=mm(rx(-1.05),ry(0.45));draw();});
+var sTh=document.getElementById('sTh'),sC=document.getElementById('sC'),vTh=document.getElementById('vTh'),vC=document.getElementById('vC');
+function showPic(){vTh.textContent=(th*180/Math.PI).toFixed(1)+'°';vC.textContent=cc.toFixed(2);setPicture();draw();}
+function needPic(){var c=document.getElementById('cV');if(!c.checked){c.checked=true;G.gV.style.display='';}}
+sTh.addEventListener('input',function(){th=parseFloat(sTh.value)*Math.PI/180;needPic();showPic();});
+sC.addEventListener('input',function(){cc=parseFloat(sC.value);needPic();showPic();});
+document.getElementById('bPu').addEventListener('click',function(){var q=CORE.purplePlane(P);th=q.th;cc=q.c;sTh.value=(th*180/Math.PI).toFixed(1);sC.value=cc.toFixed(2);needPic();showPic();});
+document.getElementById('bPr').addEventListener('click',function(){th=0;cc=2.742;sTh.value=0;sC.value=2.74;showPic();});
+var pid=null,lx=0,ly=0;
+svg.addEventListener('pointerdown',function(e){pid=e.pointerId;lx=e.clientX;ly=e.clientY;});
+window.addEventListener('pointermove',function(e){if(e.pointerId!==pid)return;var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;Rm=mm(mm(rx(dy*0.01),ry(dx*0.01)),Rm);draw();});
+function up(e){if(e.pointerId===pid)pid=null;}
+window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+showPic();
+
+/* the seven-point plane */
+var fs=document.getElementById('fano'),FP=[[275,50],[115,327],[435,327],[195,188.5],[355,188.5],[275,327],[275,234.7]],FLB=[[10,-2],[-22,16],[10,16],[-24,-2],[12,-2],[-6,22],[10,24]];
+var fl=[],fd=[],ft=[],mode='picture',hot=6;
+function fe(tag,at){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);fs.appendChild(e);return e;}
+CORE.FANO.lines.forEach(function(L,i){
+  if(i===6){fl.push(fe('circle',{cx:275,cy:234.7,r:92.3,fill:'none',stroke:IK,'stroke-width':1.5}));}
+  else{var ends=(i<3)?[L[0],L[2]]:[L[0],L[2]];fl.push(fe('line',{x1:FP[ends[0]][0],y1:FP[ends[0]][1],x2:FP[ends[1]][0],y2:FP[ends[1]][1],stroke:IK,'stroke-width':1.5,fill:'none'}));}
+});
+FP.forEach(function(p,i){fd.push(fe('circle',{cx:p[0],cy:p[1],r:5,fill:IK}));var t=fe('text',{x:p[0]+FLB[i][0],y:p[1]+FLB[i][1],fill:GY});ft.push(t);});
+var fch=document.getElementById('fch'),fnote=document.getElementById('fnote'),chips=[];
+CORE.FANO.lines.forEach(function(L,i){var b=document.createElement('button');b.addEventListener('click',function(){hot=(hot===i)?-1:i;fdraw();});fch.appendChild(b);chips.push(b);});
+function fdraw(){
+  var R=CORE.FANO[mode];
+  ft.forEach(function(t,i){t.textContent=R.pts[i];});
+  chips.forEach(function(b,i){b.textContent=R.names[i];b.className=(i===hot)?'on':'';});
+  fl.forEach(function(l,i){var special=(i===6);l.setAttribute('stroke',special?OR:IK);l.setAttribute('stroke-width',i===hot?4:1.5);});
+  fd.forEach(function(d,i){var on=hot>=0&&CORE.FANO.lines[hot].indexOf(i)>=0;d.setAttribute('r',on?8:5);d.setAttribute('fill',on?OR:IK);});
+  fnote.textContent='The orange circle is the line O, W, N. Here N lies on the line through O and W. In the instrument it does not.';
+}
+fdraw();
+
+/* the seven-point plane linked to the section */
+(function(){
+var s=document.getElementById('lk'),ch=document.getElementById('lch'),nt=document.getElementById('lnote');
+function le(tag,at){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);s.appendChild(e);return e;}
+var names=CORE.FANO.section.pts,FPs=[[275,36],[165,226.5],[385,226.5],[220,131.25],[330,131.25],[275,226.5],[275,163]],F={};
+names.forEach(function(k,i){F[k]=FPs[i];});
+var S={};['E','T1','T2','T3','T4','T5','T6','J','K'].forEach(function(k){S[k]=[110+46.5*P[k][0],407.4-46.5*P[k][1]];});
+function d2(a,b){return(a[0]-b[0])*(a[0]-b[0])+(a[1]-b[1])*(a[1]-b[1]);}
+var L=CORE.FANO.lines.map(function(ix,i){var p=ix.map(function(j){return names[j];}),miss=(i===5),q=miss?['T6','J']:null;
+  if(!q){var best=-1;for(var a=0;a<3;a++)for(var b=a+1;b<3;b++){var d=d2(S[p[a]],S[p[b]]);if(d>best){best=d;q=[p[a],p[b]];}}}
+  return{n:CORE.FANO.section.names[i],p:p,i:i,s:q,miss:miss};});
+le('polygon',{points:[S.E,S.J,S.K].map(function(p){return p.join(',');}).join(' '),fill:OR,'fill-opacity':0.18,stroke:'none'});
+var a0=le('text',{x:40,y:30,fill:GY});a0.textContent='seven-point plane';var a1=le('text',{x:40,y:330,fill:GY});a1.textContent='the section, Flat view';
+L.forEach(function(l){var ix=CORE.FANO.lines[l.i];
+  l.fe=(l.i===6)?le('circle',{cx:275,cy:163,r:63.5,fill:'none'}):le('line',{x1:FPs[ix[0]][0],y1:FPs[ix[0]][1],x2:FPs[ix[2]][0],y2:FPs[ix[2]][1],fill:'none'});
+  l.se=le('line',{x1:S[l.s[0]][0],y1:S[l.s[0]][1],x2:S[l.s[1]][0],y2:S[l.s[1]][1],fill:'none'});});
+var fdot={},sdot={},FO={T1:[10,-2],T3:[-24,16],T5:[10,16],T6:[-26,-2],T4:[12,-2],T2:[-6,22],E:[10,22]},SO={E:[-16,-6],T1:[8,4],T2:[-16,18],T3:[9,5],T4:[-14,-10],T5:[-12,20],T6:[8,-2],J:[-5,18],K:[-14,-8]};
+Object.keys(F).forEach(function(k){fdot[k]=le('circle',{cx:F[k][0],cy:F[k][1],r:5});var t=le('text',{x:F[k][0]+FO[k][0],y:F[k][1]+FO[k][1],fill:GY});t.textContent=k;});
+Object.keys(S).forEach(function(k){sdot[k]=le('circle',{cx:S[k][0],cy:S[k][1],r:5});var t=le('text',{x:S[k][0]+SO[k][0],y:S[k][1]+SO[k][1],fill:GY});t.textContent=k;});
+var ring=le('circle',{cx:S.E[0],cy:S.E[1],r:10,fill:'none',stroke:OR,'stroke-width':1.5,'stroke-dasharray':'3 3'});
+var sel=5,bs=[];
+L.forEach(function(l,i){var b=document.createElement('button');b.textContent=l.n;b.addEventListener('click',function(){sel=i;ld();});ch.appendChild(b);bs.push(b);});
+function ld(){
+  L.forEach(function(l,i){var on=i===sel;[l.fe,l.se].forEach(function(e){e.setAttribute('stroke',on?OR:IK);e.setAttribute('stroke-width',on?3.5:1.2);});bs[i].className=on?'on':'';});
+  var h=L[sel];
+  Object.keys(fdot).forEach(function(k){var on=h.p.indexOf(k)>=0;fdot[k].setAttribute('fill',on?OR:IK);fdot[k].setAttribute('r',on?7:5);});
+  Object.keys(sdot).forEach(function(k){var on=h.p.indexOf(k)>=0&&!(h.miss&&k==='E'),jk=(k==='J'||k==='K');sdot[k].setAttribute('fill',on?OR:(jk?GY:IK));sdot[k].setAttribute('r',on?7:(jk?3.5:5));});
+  ring.style.display=h.miss?'':'none';
+  nt.textContent=h.miss?'Above, this line carries T5, E and T6. Below, it carries T5 and T6 and misses E. The dashed ring marks the missed point, and the shaded triangle E, J, K is the gap.':'This line carries the same three points in both drawings.';
+}
+ld();
+})();
+
+/* the two-slit rig */
+(function(){
+var svg2=document.getElementById('rg'),Z1=CORE.RIG.Z1,Z2=CORE.RIG.Z2,ZN=CORE.partnerDepth(0);
+var Q={g1:[-170,-130,0],g2:[170,-130,0],g3:[170,130,0],g4:[-170,130,0],n1:[-170,-130,ZN],n2:[170,-130,ZN],n3:[170,130,ZN],n4:[-170,130,ZN],
+  u1:[0,-200,Z1],u2:[0,200,Z1],l1:[-260,0,Z2],l2:[260,0,Z2],x1:[0,0,-130],x2:[0,0,290],F1:[0,0,Z1],F2:[0,0,Z2]};
+var Cw=[0,0,110],CX2=275,CY2=215,R2=[1,0,0,0,1,0,0,0,1],it=[],eye=[60,40,0],ti=0,G2={};
+function p2(k){var p=Q[k],x=p[0]-Cw[0],y=p[1]-Cw[1],z=p[2]-Cw[2];return[CX2+(R2[0]*x+R2[1]*y+R2[2]*z),CY2-(R2[3]*x+R2[4]*y+R2[5]*z)];}
+function e2(tag,at,g){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);(g||svg2).appendChild(e);return e;}
+['back','rS','rT','front'].forEach(function(n){G2[n]=e2('g',{});});
+function ln(g,a,b,at){at.fill='none';var e=e2('line',at,G2[g]);it.push(function(){var p=p2(a),q=p2(b);e.setAttribute('x1',p[0]);e.setAttribute('y1',p[1]);e.setAttribute('x2',q[0]);e.setAttribute('y2',q[1]);});}
+function pg(g,ks,at){var e=e2('polygon',at,G2[g]);it.push(function(){e.setAttribute('points',ks.map(function(k){return p2(k).join(',');}).join(' '));});}
+function dt(g,k,r,at){at.r=r;var e=e2('circle',at,G2[g]);it.push(function(){var p=p2(k);e.setAttribute('cx',p[0]);e.setAttribute('cy',p[1]);});}
+function sq2(g,k,at){at.width=8;at.height=8;var e=e2('rect',at,G2[g]);it.push(function(){var p=p2(k);e.setAttribute('x',p[0]-4);e.setAttribute('y',p[1]-4);});}
+function tx(g,k,str,dx,dy,fill){var e=e2('text',{fill:fill},G2[g]);e.textContent=str;it.push(function(){var p=p2(k);e.setAttribute('x',p[0]+dx);e.setAttribute('y',p[1]+dy);});}
+var GO='#BA7517';
+pg('back',['g1','g2','g3','g4'],{fill:BL,'fill-opacity':0.08,stroke:BL,'stroke-width':1});
+pg('back',['n1','n2','n3','n4'],{fill:GO,'fill-opacity':0.10,stroke:GO,'stroke-width':1});
+ln('back','x1','x2',{stroke:GY,'stroke-width':0.75,'stroke-dasharray':'5 4'});
+ln('back','u1','u2',{stroke:IK,'stroke-width':3,'stroke-linecap':'round'});ln('back','l1','l2',{stroke:IK,'stroke-width':3,'stroke-linecap':'round'});
+tx('back','g4','glass, depth 0',4,-6,BT);tx('back','n1','neutral plane, depth '+ZN,4,16,GO);
+tx('back','u2','upright slit, depth '+Z1,8,4,GY);tx('back','l2','level slit, depth '+Z2,10,30,GY);
+pg('rS',['E','T5','T6'],{fill:OR,'fill-opacity':0.07,stroke:'none'});
+ln('rS','E','T3',{stroke:OR,'stroke-width':1});ln('rS','E','T4',{stroke:OR,'stroke-width':1});
+ln('rS','T5','T6',{stroke:PU,'stroke-width':1.5});ln('rS','T5','J',{stroke:PU,'stroke-width':1.5});ln('rS','T6','J',{stroke:PU,'stroke-width':1.5});
+['T3','T4'].forEach(function(k){dt('rS',k,3.5,{fill:OR});tx('rS',k,k,7,-6,GY);});
+['T5','T6'].forEach(function(k){dt('rS',k,3.5,{fill:PU});tx('rS',k,k,7,-6,GY);});
+[['A','B'],['A','S'],['R','B'],['R','S']].forEach(function(s){ln('rT',s[0],s[1],{stroke:GY,'stroke-width':1.5});});
+['A','R','B','S'].forEach(function(k){sq2('rT',k,{fill:'var(--card)',stroke:AM,'stroke-width':1.5});tx('rT',k,k,8,-6,'var(--ambertx)');});
+ln('front','E','Rend',{stroke:OR,'stroke-width':2});
+dt('front','T1',4,{fill:OR});dt('front','T2',4,{fill:OR});tx('front','T1','T1',7,14,GY);tx('front','T2','T2',7,14,GY);
+dt('front','J',7,{fill:'none',stroke:GO,'stroke-width':2.5});dt('front','J',2.5,{fill:GO});tx('front','J','J',9,-8,GO);
+dt('front','E',5,{fill:IK});tx('front','E','E',-16,-7,GY);
+var rled=document.getElementById('rled'),rr=[],cur=null;
+function rrow(label,fn){var tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td');a.textContent=label;tr.appendChild(a);tr.appendChild(b);rled.appendChild(tr);rr.push(function(){var r=fn();b.textContent=r[0];b.className='v '+(r[1]?'ok':'no');});}
+rrow('The eye is clear of the four face planes of this tetrahedron (if not, move the eye one step):',function(){return[cur.clear?'yes':'no',cur.clear];});
+rrow('The ray touches the slits at depths:',function(){return[cur.T1[2].toFixed(3)+' and '+cur.T2[2].toFixed(3),Math.abs(cur.T1[2]-Z1)<1e-6&&Math.abs(cur.T2[2]-Z2)<1e-6];});
+rrow('Cross-ratio (T1, T2; E, J) on the ray:',function(){if(!cur.clear)return['not defined here',false];var v=CORE.cr(cur.T1,cur.T2,cur.E,cur.J);return[v.toFixed(6),Math.abs(v+1)<1e-7];});
+rrow('Depth of J, found by this tetrahedron:',function(){if(!cur.clear)return['not defined here',false];return[cur.J[2].toFixed(3),true];});
+rrow('Depth of J, by the partner rule on depths:',function(){var v=CORE.partnerDepth(cur.E[2]);return[v.toFixed(3),!cur.clear||Math.abs(v-cur.J[2])<1e-6];});
+rrow('J found by this tetrahedron, against J found with no tetrahedron. Gap:',function(){if(!cur.clear)return['not defined here',false];var d=CORE.len(CORE.sub(cur.J,CORE.slitPartner(cur.E).J));return[d.toExponential(1),d<1e-6];});
+rrow('J stands off the neutral plane by (0 when the eye is on the glass):',function(){var d=Math.abs(cur.J[2]-ZN);return[d.toFixed(3),true];});
+function upd(){
+  cur=CORE.rig(eye,CORE.RIG.tets[ti]);
+  ['E','A','R','B','S','T1','T2','T3','T4','T5','T6','J'].forEach(function(k){Q[k]=cur[k];});
+  var d=CORE.sub(cur.T2,cur.T1);Q.Rend=CORE.add(cur.T2,CORE.mul(d,0.35));
+  document.getElementById('vX').textContent=eye[0];document.getElementById('vY').textContent=eye[1];document.getElementById('vZ').textContent=eye[2];
+  document.getElementById('rTetN').textContent='tetrahedron '+(ti+1)+' of '+CORE.RIG.tets.length;
+  dr();
+}
+function dr(){for(var i=0;i<it.length;i++)it[i]();for(var j=0;j<rr.length;j++)rr[j]();}
+document.querySelectorAll('input[data-r]').forEach(function(c){var g=G2[c.getAttribute('data-r')];function u(){g.style.display=c.checked?'':'none';}c.addEventListener('change',u);u();});
+var VS={rSide:[0,0,1,0,1,0,-1,0,0],rFront:[1,0,0,0,1,0,0,0,1]};
+document.getElementById('rSide').addEventListener('click',function(){R2=VS.rSide.slice();dr();});
+document.getElementById('rFront').addEventListener('click',function(){R2=VS.rFront.slice();dr();});
+document.getElementById('rTilt').addEventListener('click',function(){R2=mm(rx(-0.32),ry(1.0));dr();});
+[['eX',0],['eY',1],['eZ',2]].forEach(function(q){var sl=document.getElementById(q[0]);sl.addEventListener('input',function(){eye=eye.slice();eye[q[1]]=parseFloat(sl.value);upd();});});
+document.getElementById('rGlass').addEventListener('click',function(){eye=[eye[0],eye[1],0];document.getElementById('eZ').value=0;upd();});
+document.getElementById('rTet').addEventListener('click',function(){ti=(ti+1)%CORE.RIG.tets.length;upd();});
+var pid2=null,ax=0,ay=0;
+svg2.addEventListener('pointerdown',function(e){pid2=e.pointerId;ax=e.clientX;ay=e.clientY;});
+window.addEventListener('pointermove',function(e){if(e.pointerId!==pid2)return;var dx=e.clientX-ax,dy=e.clientY-ay;ax=e.clientX;ay=e.clientY;R2=mm(mm(rx(dy*0.01),ry(dx*0.01)),R2);dr();});
+function up2(e){if(e.pointerId===pid2)pid2=null;}
+window.addEventListener('pointerup',up2);window.addEventListener('pointercancel',up2);
+R2=VS.rSide.slice();upd();
+})();
+})();
+</script>
+</body>
+</html>
