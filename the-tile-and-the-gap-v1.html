@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tile and the gap</title>
+<style>
+:root{
+  --bg:#faf9f5; --panel:#f0eee6; --ink:#1f1e1d; --ink2:#5e5d59; --rule:#d8d5ca;
+  --coral:#c8562f; --coral-wash:rgba(216,90,48,.16); --tile:rgba(120,118,110,.20); --handle:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1f1e1d; --panel:#2b2a27; --ink:#eeece4; --ink2:#a9a69c; --rule:#45433e;
+    --coral:#e0714a; --coral-wash:rgba(224,113,74,.22); --tile:rgba(200,198,190,.16); --handle:#1f1e1d;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+h1{font-size:30px;line-height:1.2;font-weight:600;margin:0 0 6px}
+h2{font-size:21px;line-height:1.3;font-weight:600;margin:44px 0 10px}
+p{margin:0 0 14px}
+.lede{color:var(--ink2);margin-bottom:26px}
+.fig{background:var(--panel);border-radius:12px;padding:16px}
+.ctrl{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.ctrl label{font-size:15px;color:var(--ink2);white-space:nowrap}
+.ctrl input{flex:1;min-width:0;accent-color:var(--coral)}
+.reads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 8px}
+.read{background:var(--bg);border-radius:8px;padding:10px 12px}
+.read .k{font-size:13px;color:var(--ink2)}
+.read .v{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;height:auto;touch-action:none;-webkit-user-select:none;user-select:none}
+svg text{font-family:inherit}
+.cap{font-size:14px;color:var(--ink2);margin:10px 0 0}
+ol,ul{margin:0 0 14px;padding-left:24px}
+li{margin:0 0 6px}
+dl{margin:0}
+dt{font-weight:600;margin-top:14px}
+dd{margin:2px 0 0;color:var(--ink)}
+table{border-collapse:collapse;width:100%;margin:0 0 14px;font-size:16px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--ink2);font-size:14px}
+.note{font-size:15px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<main>
+
+<h1>The tile and the gap</h1>
+<p class="lede">A line carrying four harmonic points is opened out into a tile drawn in perspective. The opened figure has nine points. The seven-point plane has seven. The two extra points are the subject of this page.</p>
+
+<h2>1. The instrument</h2>
+<p>The heavy line is given. Its four points T2, T4, M and T6 never move. Drag T1 with a finger. Use the slider to move E.</p>
+
+<div class="fig">
+  <div class="ctrl">
+    <label for="sl">Move E toward T2</label>
+    <input type="range" id="sl" min="0" max="100" step="1" value="0">
+  </div>
+  <div class="reads">
+    <div class="read"><div class="k">Cross-ratio (T2, T1; E, J)</div><div class="v" id="cr">−1.00</div></div>
+    <div class="read"><div class="k">K off line T1, M by</div><div class="v" id="off">0.0</div></div>
+  </div>
+  <svg id="sv" viewBox="0 0 550 480" role="img" aria-label="A fixed line carrying T2, T4, M and T6, with a draggable point T1 and the tile and triangle built from it">
+    <polygon id="tile" fill="var(--tile)"/>
+    <polygon id="tri" fill="var(--coral-wash)"/>
+    <line x1="118" y1="432" x2="352" y2="18" stroke="var(--ink)" stroke-width="1.8"/>
+    <line id="hz" stroke="var(--ink2)" stroke-width="1"/>
+    <line id="a6" stroke="var(--ink2)" stroke-width="1"/>
+    <line id="a4" stroke="var(--ink2)" stroke-width="1"/>
+    <line id="am" stroke="var(--ink2)" stroke-width="1" stroke-dasharray="4 4"/>
+    <line id="b3" stroke="var(--ink2)" stroke-width="1"/>
+    <line id="d1" stroke="var(--coral)" stroke-width="2"/>
+    <line id="d4" stroke="var(--coral)" stroke-width="2"/>
+    <circle cx="170" cy="340" r="4" fill="var(--ink)"/>
+    <circle cx="235" cy="225" r="4" fill="var(--ink)"/>
+    <circle cx="326" cy="64" r="4" fill="var(--ink)"/>
+    <circle cx="261.76" cy="177.65" r="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+    <circle id="q3" r="4" fill="var(--ink)"/>
+    <circle id="q5" r="4" fill="var(--ink)"/>
+    <circle id="qE" r="5" fill="var(--coral)"/>
+    <circle id="qJ" r="5" fill="var(--coral)"/>
+    <circle id="qK" r="5" fill="var(--coral)"/>
+    <text x="158" y="336" text-anchor="end" font-size="13" fill="var(--ink2)">T2</text>
+    <text x="223" y="221" text-anchor="end" font-size="13" fill="var(--ink2)">T4</text>
+    <text x="250" y="174" text-anchor="end" font-size="13" fill="var(--ink2)">M</text>
+    <text x="314" y="60" text-anchor="end" font-size="13" fill="var(--ink2)">T6</text>
+    <text id="s3" font-size="13" fill="var(--ink2)">T3</text>
+    <text id="s5" font-size="13" fill="var(--ink2)">T5</text>
+    <text id="sE" text-anchor="end" font-size="15" fill="var(--ink)">E</text>
+    <text id="sJ" font-size="15" fill="var(--ink)">J</text>
+    <text id="sK" font-size="15" fill="var(--ink)">K</text>
+    <circle id="h1" r="9" fill="var(--handle)" stroke="var(--ink)" stroke-width="2"/>
+    <text id="s1" font-size="13" fill="var(--ink2)">T1 (drag)</text>
+    <circle id="hit" r="30" fill="transparent" style="cursor:grab"/>
+  </svg>
+  <p class="cap">Heavy line: the given line. Hollow circle: M. Dashed line: from T1 to M. Gray quadrilateral: the tile T4, T5, T3, T6. Shaded triangle: E, J, K.</p>
+</div>
+
+<h2>2. The construction</h2>
+<p>Given: a line carrying four points T2, T4, M, T6 with cross-ratio (T4, T6; M, T2) = −1. Only a straightedge is used.</p>
+<ol>
+  <li>Choose T1 anywhere off the given line. This is the first free choice.</li>
+  <li>Draw the line through T2 and T1. This is the horizon.</li>
+  <li>Choose E on the horizon, anywhere except at T2 or T1. This is the second free choice.</li>
+  <li>Draw line E, T4 and line T1, T6. Where they cross is T3.</li>
+  <li>Draw line T2, T3 and line T1, T4. Where they cross is T5.</li>
+  <li>Draw line T5, T6. Where it crosses the horizon is J.</li>
+  <li>Where line E, T4 crosses line J, T6 is K.</li>
+</ol>
+<p>Nothing after step 3 is a choice.</p>
+
+<h2>3. Two facts that are forced</h2>
+<ul>
+  <li>J is the harmonic conjugate of E with respect to T2 and T1. The first readout shows the cross-ratio (T2, T1; E, J). It stays at −1.00.</li>
+  <li>K lies on the line from T1 to M. The second readout shows how far K is from that line, in the drawing's units. It stays at 0.0.</li>
+</ul>
+<p>M is not used in any of the seven steps. It is on the drawing only so that the second fact can be checked. Read the other way round, the seven steps find M: build the figure from T2, T4 and T6 alone, draw the line from T1 through K, and the point where it crosses the given line is M. This is the classical straightedge construction of a fourth harmonic point, and the result does not depend on where T1 and E were placed.</p>
+
+<h2>4. The figure read as a perspective drawing</h2>
+<table>
+  <tr><th>In the figure</th><th>In a perspective drawing</th></tr>
+  <tr><td>Line T2, T1</td><td>Horizon</td></tr>
+  <tr><td>T2</td><td>VP L, where sides T4–T6 and T5–T3 meet</td></tr>
+  <tr><td>T1</td><td>VP R, where sides T4–T5 and T6–T3 meet</td></tr>
+  <tr><td>E</td><td>Vanishing point of diagonal T4–T3</td></tr>
+  <tr><td>J</td><td>Vanishing point of diagonal T5–T6</td></tr>
+  <tr><td>K</td><td>Center of the tile, where the two diagonals cross</td></tr>
+  <tr><td>M</td><td>Perspective midpoint of side T4–T6</td></tr>
+</table>
+
+<h2>5. Nine points against seven</h2>
+<p>The figure has seven lines: the horizon, the four sides of the tile, and the two diagonals. It has nine points: T1 to T6, and E, J, K.</p>
+<p>The seven-point plane has the same seven lines and only seven points. In it E, J and K are one point. In perspective terms that asks for two things:</p>
+<ul>
+  <li>E = J: both diagonals of the tile vanish at the same point, so the diagonals are parallel.</li>
+  <li>K on the horizon: the diagonals never cross, so the tile has no center.</li>
+</ul>
+<p>With real numbers a square has diagonals in two different directions, and they cross at its center. In the arithmetic of the seven-point plane, where 1 + 1 = 0, the square with corners (0,0), (1,0), (0,1), (1,1) has one diagonal in direction (1, 1) and the other in direction (−1, 1). Since −1 = 1 there, these are the same direction. The center would be at ½, ½, and there is no ½ when 2 = 0.</p>
+<p>So the two extra points record two facts about a real square: its diagonals differ in direction, and they cross.</p>
+
+<h2>6. Closing the gap</h2>
+<p>Run the slider to the right. E and J approach each other, and both approach T2. Two harmonic conjugates can coincide only at one of their two base points. On the way the tile thins, and at the limit it is the single segment T4, T6. K arrives at M.</p>
+<p>At the limit E and J have merged at T2, and K is at M, a different point. Even the collapsed figure does not give E = J = K. With real numbers there is either a tile or a closed gap, never both.</p>
+<p class="note">The slider stops just short of E = T2. At exact coincidence the two diagonals are the same line, so their crossing K is not a defined point; M is its limiting position.</p>
+
+<h2>7. Terms</h2>
+<dl>
+  <dt>Cross-ratio</dt>
+  <dd>For four points A, B, C, D on one line, the number (AC ÷ BC) ÷ (AD ÷ BD), with distances taken as signed lengths along the line. Written (A, B; C, D).</dd>
+  <dt>Harmonic set</dt>
+  <dd>Four points on one line whose cross-ratio (A, B; C, D) is −1. C and D are then called harmonic conjugates with respect to A and B. In distances: C divides segment A, B from inside in the same ratio that D divides it from outside.</dd>
+  <dt>Tile</dt>
+  <dd>The four-sided figure T4, T5, T3, T6. Its opposite sides meet on the horizon.</dd>
+  <dt>Horizon</dt>
+  <dd>The line through T2 and T1. On this page it is a line of the figure and nothing more; no eye height is implied.</dd>
+  <dt>Gap triangle</dt>
+  <dd>The triangle E, J, K. Its three sides lie on the horizon and on the two diagonals of the tile. In the seven-point plane these three lines pass through one point.</dd>
+  <dt>Seven-point plane</dt>
+  <dd>The projective plane whose coordinates are the numbers 0 and 1 with 1 + 1 = 0. It has seven points and seven lines, three points on each line. Also called the Fano plane.</dd>
+  <dt>Units</dt>
+  <dd>Distances in the readouts are in the drawing's own units. The drawing is 550 units wide.</dd>
+</dl>
+
+<p class="note" style="margin-top:36px">Built-in limits of the instrument: T1 cannot be dragged closer than 25 units to the given line. At the slider's left end, E is 130 units from T2 along the horizon, on the side away from T1. Both are choices of the drawing, not of the geometry.</p>
+
+</main>
+<script>
+(function(){
+  var T2=[170,340],T4=[235,225],T6=[326,64];
+  var M=[170+65*(4.8/3.4),340-115*(4.8/3.4)];
+  var T1=[510,340];
+  var sv=document.getElementById('sv');
+  function g(i){return document.getElementById(i);}
+  function X(a,b,c,d){
+    var x1=a[0],y1=a[1],x2=b[0],y2=b[1],x3=c[0],y3=c[1],x4=d[0],y4=d[1];
+    var den=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4);
+    var p=x1*y2-y1*x2,q=x3*y4-y3*x4;
+    return [(p*(x3-x4)-(x1-x2)*q)/den,(p*(y3-y4)-(y1-y2)*q)/den];
+  }
+  function L(el,a,b){el.setAttribute('x1',a[0].toFixed(1));el.setAttribute('y1',a[1].toFixed(1));el.setAttribute('x2',b[0].toFixed(1));el.setAttribute('y2',b[1].toFixed(1));}
+  function C(el,p){el.setAttribute('cx',p[0].toFixed(1));el.setAttribute('cy',p[1].toFixed(1));}
+  function T(el,p,dx,dy){el.setAttribute('x',(p[0]+dx).toFixed(1));el.setAttribute('y',(p[1]+dy).toFixed(1));}
+  function P(a){return a.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ');}
+  function distToGiven(p){
+    var dx=T6[0]-T2[0],dy=T6[1]-T2[1];
+    return Math.abs(dx*(p[1]-T2[1])-dy*(p[0]-T2[0]))/Math.sqrt(dx*dx+dy*dy);
+  }
+  function draw(){
+    var s=+g('sl').value;
+    var hx=T1[0]-T2[0],hy=T1[1]-T2[1],hl=Math.sqrt(hx*hx+hy*hy);
+    var ux=hx/hl,uy=hy/hl;
+    var d=130*(1-0.995*s/100);
+    var E=[T2[0]-d*ux,T2[1]-d*uy];
+    var T3=X(E,T4,T1,T6);
+    var T5=X(T2,T3,T1,T4);
+    var J=X(T5,T6,T2,T1);
+    var K=X(E,T4,J,T6);
+    g('tile').setAttribute('points',P([T4,T5,T3,T6]));
+    g('tri').setAttribute('points',P([E,J,K]));
+    L(g('hz'),[T2[0]-ux*900,T2[1]-uy*900],[T2[0]+ux*900,T2[1]+uy*900]);
+    L(g('a6'),T1,T6);L(g('a4'),T1,T4);L(g('am'),T1,M);
+    L(g('b3'),T2,T3);L(g('d1'),E,T3);L(g('d4'),J,T6);
+    C(g('q3'),T3);C(g('q5'),T5);C(g('qE'),E);C(g('qJ'),J);C(g('qK'),K);
+    C(g('h1'),T1);C(g('hit'),T1);
+    T(g('s3'),T3,10,2);T(g('s5'),T5,6,26);T(g('sE'),E,-8,22);T(g('sJ'),J,8,22);T(g('sK'),K,11,10);T(g('s1'),T1,-22,-16);
+    var e=-d,j=(J[0]-T2[0])*ux+(J[1]-T2[1])*uy;
+    var cr=(e/(e-hl))/(j/(j-hl));
+    g('cr').textContent=cr.toFixed(2).replace('-','−');
+    var mx=M[0]-T1[0],my=M[1]-T1[1],ml=Math.sqrt(mx*mx+my*my);
+    var off=Math.abs(mx*(K[1]-T1[1])-my*(K[0]-T1[0]))/ml;
+    g('off').textContent=off.toFixed(1);
+  }
+  var drag=false,hit=g('hit');
+  function pt(ev){
+    var m=sv.getScreenCTM().inverse();
+    return [ev.clientX*m.a+ev.clientY*m.c+m.e,ev.clientX*m.b+ev.clientY*m.d+m.f];
+  }
+  hit.addEventListener('pointerdown',function(ev){drag=true;hit.setPointerCapture(ev.pointerId);ev.preventDefault();});
+  hit.addEventListener('pointermove',function(ev){
+    if(!drag)return;
+    var p=pt(ev);
+    p[0]=Math.max(20,Math.min(530,p[0]));
+    p[1]=Math.max(20,Math.min(460,p[1]));
+    if(distToGiven(p)<25)return;
+    T1=p;draw();
+  });
+  function end(){drag=false;}
+  hit.addEventListener('pointerup',end);
+  hit.addEventListener('pointercancel',end);
+  g('sl').addEventListener('input',draw);
+  draw();
+})();
+</script>
+</body>
+</html>
