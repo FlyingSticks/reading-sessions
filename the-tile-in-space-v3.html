@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tile in space</title>
+<style>
+:root{
+  --bg:#faf9f5; --panel:#f0eee6; --ink:#1f1e1d; --ink2:#5e5d59; --rule:#d8d5ca;
+  --coral:#c8562f; --green:#2f8f4e; --blue:#2c6fbb; --purple:#7a54c4;
+  --glass:rgba(90,140,200,.10); --tile:rgba(120,118,110,.22); --faint:rgba(94,93,89,.45); --path:#9a6a00;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1f1e1d; --panel:#2b2a27; --ink:#eeece4; --ink2:#a9a69c; --rule:#45433e;
+    --coral:#e0714a; --green:#5fc27e; --blue:#6aa6ee; --purple:#a98bea;
+    --glass:rgba(120,170,230,.12); --tile:rgba(200,198,190,.18); --faint:rgba(169,166,156,.5); --path:#f0b429;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+h1{font-size:30px;line-height:1.2;font-weight:600;margin:0 0 6px}
+h2{font-size:21px;line-height:1.3;font-weight:600;margin:44px 0 10px}
+h3{font-size:15px;font-weight:600;color:var(--ink2);margin:14px 0 6px}
+p{margin:0 0 14px}
+.lede{color:var(--ink2);margin-bottom:26px}
+.fig{background:var(--panel);border-radius:12px;padding:16px}
+.ctrl{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.ctrl label{font-size:15px;color:var(--ink2);white-space:nowrap;min-width:104px}
+.ctrl input[type=range]{flex:1;min-width:0;accent-color:var(--coral)}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0 10px;font-size:15px}
+.checks label{display:flex;align-items:center;gap:7px}
+.checks input{width:18px;height:18px;accent-color:var(--coral)}
+svg{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none}
+#v3{touch-action:none;cursor:grab}
+svg text{font-family:inherit}
+.count{font-size:20px;font-weight:600;margin:8px 0 2px}
+.cap{font-size:14px;color:var(--ink2);margin:6px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--ink2);margin:8px 0 0}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+ul{margin:0 0 14px;padding-left:24px}
+li{margin:0 0 6px}
+table{border-collapse:collapse;width:100%;margin:0 0 14px;font-size:16px}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--ink2);font-size:14px}
+dl{margin:0}
+dt{font-weight:600;margin-top:14px}
+dd{margin:2px 0 0}
+.note{font-size:15px;color:var(--ink2)}
+
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.seg button{font:inherit;font-size:15px;padding:8px 14px;border-radius:8px;border:1px solid var(--ink2);background:transparent;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chips button{font:inherit;font-size:14px;padding:6px 10px;min-width:40px;border-radius:8px;border:1px solid var(--ink2);background:transparent;color:var(--ink);cursor:pointer}
+.chips button.on{background:var(--path);border-color:var(--path);color:var(--bg)}
+.chiplabel{font-size:15px;color:var(--ink2);margin:6px 0 6px}
+.trip{font-size:15px;line-height:1.5;margin:0 0 10px;min-height:24px}
+.trip b{font-weight:600}
+.rule{font-size:14px;color:var(--ink2);min-height:24px;margin:0 0 4px}
+.groups{font-size:15px;color:var(--ink2);margin:0}
+</style>
+</head>
+<body>
+<main>
+
+<h1>The tile in space</h1>
+<p class="lede">A square tile lies on a floor. An eye looks at it through a pane of glass. The drawing on the glass has thirteen points and nine lines, and every line carries four of the points in a harmonic set.</p>
+
+<h2>1. The instrument</h2>
+<p>Drag the upper drawing with a finger to turn the whole scene. The lower drawing shows the glass seen straight on. To see what the triple of a point says, press the point's name under "Show the triple of one point". Section 6 explains triples.</p>
+
+<div class="fig">
+  <div class="ctrl"><label for="ang">Turn the tile</label><input type="range" id="ang" min="10" max="35" step="0.5" value="22.5"></div>
+  <div class="ctrl"><label for="eh">Eye height</label><input type="range" id="eh" min="1" max="3" step="0.05" value="2.6"></div>
+  <div class="checks">
+    <label><input type="checkbox" id="cs" checked>Sight lines to the tile</label>
+    <label><input type="checkbox" id="cv" checked>Rays to the vanishing points</label>
+    <label><input type="checkbox" id="cm">Show what merges when 1 + 1 = 0</label>
+  </div>
+  <div class="chiplabel">Show the triple of one point</div>
+  <div class="chips" id="chips"></div>
+  <p class="trip" id="trip"></p>
+
+  <h3>The scene in space</h3>
+  <svg id="v3" viewBox="0 0 550 380" role="img" aria-label="A tile on a floor, an eye, and a pane of glass between them, seen from outside"></svg>
+
+  <h3>The glass seen straight on</h3>
+  <svg id="v2" viewBox="0 0 550 200" role="img" aria-label="The perspective drawing on the glass, with all thirteen points labelled"></svg>
+
+  <div class="count" id="count">13 points, 9 lines</div>
+  <div class="key" id="key"></div>
+  <p class="cap">Dragging the scene changes only the direction you view it from. The two sliders change the scene itself.</p>
+</div>
+
+<h2>2. Where the thirteen points come from</h2>
+<p>Nine of the points are on the tile. Four are not on the tile at all.</p>
+<table>
+  <tr><th>On the glass</th><th>In space</th></tr>
+  <tr><td>T4, T5, T3, T6</td><td>The four corners of the tile</td></tr>
+  <tr><td>M, L, Q, N</td><td>The midpoints of the four sides. M is on side T4–T6, L on side T5–T3, Q on side T4–T5, N on side T6–T3</td></tr>
+  <tr><td>K</td><td>The center of the tile</td></tr>
+  <tr><td>T2</td><td>Not a point of the tile. The ray from the eye parallel to sides T4–T6 and T5–T3 meets the glass here</td></tr>
+  <tr><td>T1</td><td>Not a point of the tile. The ray from the eye parallel to sides T4–T5 and T6–T3 meets the glass here</td></tr>
+  <tr><td>E</td><td>Not a point of the tile. The ray from the eye parallel to diagonal T4–T3 meets the glass here</td></tr>
+  <tr><td>J</td><td>Not a point of the tile. The ray from the eye parallel to diagonal T5–T6 meets the glass here</td></tr>
+</table>
+<p>The four rays are level, because the tile's sides and diagonals are level. So T2, T1, E and J all lie on one level line across the glass at the height of the eye. That line is the horizon.</p>
+<p class="note">Here the tile is on the floor, below the eye, so its image is below the horizon. In a drawing where the image is above the horizon, the tile is overhead. The relations among the thirteen points are the same either way.</p>
+
+<h2>3. The nine lines</h2>
+<p>Each line on the glass carries four of the thirteen points. Eight of the nine follow one rule: two ends of a segment, the midpoint of that segment, and the vanishing point of its line.</p>
+<table>
+  <tr><th>Line</th><th>Ends</th><th>Midpoint</th><th>Vanishing point</th></tr>
+  <tr><td>Side</td><td>T4, T6</td><td>M</td><td>T2</td></tr>
+  <tr><td>Side</td><td>T5, T3</td><td>L</td><td>T2</td></tr>
+  <tr><td>Side</td><td>T4, T5</td><td>Q</td><td>T1</td></tr>
+  <tr><td>Side</td><td>T6, T3</td><td>N</td><td>T1</td></tr>
+  <tr><td>Diagonal</td><td>T4, T3</td><td>K</td><td>E</td></tr>
+  <tr><td>Diagonal</td><td>T5, T6</td><td>K</td><td>J</td></tr>
+  <tr><td>Midline</td><td>M, L</td><td>K</td><td>T1</td></tr>
+  <tr><td>Midline</td><td>Q, N</td><td>K</td><td>T2</td></tr>
+</table>
+<p>On each of these, the cross-ratio (end, end; midpoint, vanishing point) is −1.</p>
+<p>The ninth line is the horizon. It carries T2, T1, E and J, with (T2, T1; E, J) = −1. It has no segment and no midpoint. All four of its points are vanishing points.</p>
+
+<h2>4. Thirteen down to seven</h2>
+<p>Tick the third box. The colors show which points become one point in the seven-point plane, where 1 + 1 = 0.</p>
+<ul>
+  <li>K, E and J become one point.</li>
+  <li>M, L and T2 become one point.</li>
+  <li>Q, N and T1 become one point.</li>
+  <li>The four corners stay four points.</li>
+</ul>
+<p>That is 4 + 3 = 7 points. Both midlines fall onto the horizon, so 9 lines become 7. Each line keeps three points where it had four.</p>
+<p>The rule is the same on every line: the midpoint and the vanishing point become one point. In coordinates the midpoint of a segment is the sum of its two ends and the vanishing point is their difference, and when 1 + 1 = 0 a sum and a difference are equal.</p>
+<p>The instrument shows why this cannot happen with real numbers. A midpoint is a point of the tile, on the floor. A vanishing point is where a level ray from the eye meets the glass, and that ray never reaches the floor. On the glass, every midpoint is below the horizon and every vanishing point is on it.</p>
+
+
+<h2>5. The arithmetic of 0 and 1</h2>
+<p>The seven-point plane uses only two numbers, 0 and 1. Read 0 as "even" and 1 as "odd". Then even + even = even, even + odd = odd, and odd + odd = even. That last one is 1 + 1 = 0.</p>
+<div class="fig">
+<svg viewBox="0 0 550 290" role="img" aria-label="A dial with two positions, 0 and 1, and the addition and multiplication tables for 0 and 1">
+  <path d="M156.2 85.1 A70 70 0 0 1 156.2 214.9" fill="none" stroke="var(--coral)" stroke-width="1.6"/>
+  <path d="M165.1 216.2 L156.2 214.9 L161.7 207.8" fill="none" stroke="var(--coral)" stroke-width="1.6"/>
+  <path d="M103.8 214.9 A70 70 0 0 1 103.8 85.1" fill="none" stroke="var(--coral)" stroke-width="1.6"/>
+  <path d="M94.9 83.9 L103.8 85.1 L98.3 92.2" fill="none" stroke="var(--coral)" stroke-width="1.6"/>
+  <circle cx="130" cy="80" r="18" fill="var(--bg)" stroke="var(--ink2)" stroke-width="1"/>
+  <circle cx="130" cy="220" r="18" fill="var(--bg)" stroke="var(--ink2)" stroke-width="1"/>
+  <text x="130" y="85" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">0</text>
+  <text x="130" y="225" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">1</text>
+  <text x="212" y="155" font-size="14" fill="var(--ink)">+1</text>
+  <text x="48" y="155" text-anchor="end" font-size="14" fill="var(--ink)">+1</text>
+  <text x="130" y="268" text-anchor="middle" font-size="13" fill="var(--ink2)">a dial with two positions</text>
+  <text x="334" y="62" text-anchor="middle" font-size="13" fill="var(--ink2)">addition</text>
+  <text x="458" y="62" text-anchor="middle" font-size="13" fill="var(--ink2)">multiplication</text>
+  <g fill="none" stroke="var(--ink2)" stroke-width="1">
+    <rect x="280" y="76" width="108" height="108"/><line x1="316" y1="76" x2="316" y2="184"/><line x1="352" y1="76" x2="352" y2="184"/><line x1="280" y1="112" x2="388" y2="112"/><line x1="280" y1="148" x2="388" y2="148"/>
+    <rect x="404" y="76" width="108" height="108"/><line x1="440" y1="76" x2="440" y2="184"/><line x1="476" y1="76" x2="476" y2="184"/><line x1="404" y1="112" x2="512" y2="112"/><line x1="404" y1="148" x2="512" y2="148"/>
+  </g>
+  <rect x="352" y="148" width="36" height="36" fill="var(--coral)" fill-opacity="0.25" stroke="var(--coral)" stroke-width="1.5"/>
+  <g font-size="15" text-anchor="middle" fill="var(--ink)">
+    <g font-weight="600"><text x="298" y="99">+</text><text x="334" y="99">0</text><text x="370" y="99">1</text><text x="298" y="135">0</text><text x="298" y="171">1</text>
+    <text x="422" y="99">×</text><text x="458" y="99">0</text><text x="494" y="99">1</text><text x="422" y="135">0</text><text x="422" y="171">1</text></g>
+    <text x="334" y="135">0</text><text x="370" y="135">1</text><text x="334" y="171">1</text><text x="370" y="171">0</text>
+    <text x="458" y="135">0</text><text x="494" y="135">0</text><text x="458" y="171">0</text><text x="494" y="171">1</text>
+  </g>
+  <text x="396" y="212" text-anchor="middle" font-size="13" fill="var(--ink2)">highlighted: 1 + 1 = 0</text>
+</svg>
+<p class="cap">On the dial, adding 1 is one step to the other position. Two steps return to the start.</p>
+</div>
+<p style="margin-top:14px">Seven of the eight table entries agree with ordinary arithmetic. The highlighted entry is the only difference. Three things follow from it.</p>
+<ul>
+  <li><b>−1 = 1.</b> −1 means the number that, added to 1, gives 0. The table says that number is 1. On the dial, one step backward lands where one step forward lands.</li>
+  <li><b>A sum equals a difference.</b> Subtracting 1 is adding −1, which is adding 1. So a − b and a + b are always the same.</li>
+  <li><b>There is no ½.</b> ½ means the number that, multiplied by 2, gives 1. But 2 is 1 + 1, which is 0, and 0 times anything is 0.</li>
+</ul>
+
+<h2>6. Why a point is a triple</h2>
+<p>A plane needs three numbers for each point. Two numbers (x, y) can name any place on the floor, but they cannot name a vanishing point, because a vanishing point is not a place on the floor. The third number works as a switch.</p>
+<ul>
+  <li>Third number 1: a place on the floor. The first two numbers say where.</li>
+  <li>Third number 0: a direction on the floor. The first two numbers say which way.</li>
+</ul>
+<p>Multiplying all three numbers of a triple by the same nonzero number gives the same point. So (1, 1, 2) is the same point as (½, ½, 1), which is the place (½, ½). The triple (0, 0, 0) is left out: it is neither a place nor a direction.</p>
+<p>In the instrument of section 1, a point on the glass is a sight line through the eye. A line through the eye is fixed by a direction in space, and a direction in space takes three numbers. Doubling all three gives the same sight line. The triple is the sight line.</p>
+<p>The instrument of section 1 draws this for each of the thirteen points. Press a name there. For a place, the heavy path starts at the eye and has up to three legs: the third number takes it to corner T3, the first number takes it along the side toward T6, and the second number takes it parallel to the side toward T5. The path ends at the point on the tile, and the dotted sight line to that point passes through its image on the glass. For a direction, the third number is 0, so there is no leg to the tile: the heavy stroke stays level at the eye, and the dashed stroke on the floor shows the direction it is parallel to.</p>
+<p class="note">Pairs of numbers, with the same scaling rule, give the points of a single line. Quadruples give the points of space.</p>
+
+<h2>7. The thirteen triples, read three ways</h2>
+<p>The square is the tile seen from directly above, one unit on a side, with T3 at the place (0, 0) and T4 at the place (1, 1). The four arrows are the four directions. The buttons do not move anything. They rewrite the thirteen triples using only the numbers allowed. Points whose triples come out equal take the same color.</p>
+<div class="fig">
+  <div class="seg"><button id="nb0" data-n="0">Ordinary numbers</button><button id="nb3" data-n="3">Only 0, 1, 2</button><button id="nb2" data-n="2">Only 0, 1</button></div>
+  <div class="rule" id="nrule"></div>
+  <svg viewBox="0 0 550 440" role="img" aria-label="The tile seen from above with the triple of each of its nine places, and four arrows for the four directions with their triples">
+    <text x="40" y="20" font-size="13" fill="var(--ink2)">Places on the tile (in the drawing, third number not 0)</text>
+    <rect x="130" y="70" width="180" height="180" fill="var(--tile)" stroke="var(--ink2)" stroke-width="1"/>
+    <g id="npts"></g>
+    <text x="40" y="332" font-size="13" fill="var(--ink2)">Directions (in the drawing, third number 0)</text>
+    <g stroke="var(--ink2)" stroke-width="1.5" fill="none">
+      <line x1="75" y1="372" x2="113" y2="372"/><path d="M107 367L113 372L107 377"/>
+      <line x1="215" y1="391" x2="215" y2="353"/><path d="M210 359L215 353L220 359"/>
+      <line x1="320" y1="387" x2="350" y2="357"/><path d="M342 357L350 357L350 365"/>
+      <line x1="440" y1="357" x2="470" y2="387"/><path d="M462 387L470 387L470 379"/>
+    </g>
+    <g id="ndirs"></g>
+  </svg>
+  <div class="count" id="ncnt">13 different triples, so 13 points</div>
+  <p class="groups" id="ngrp"></p>
+</div>
+<p style="margin-top:14px">With only 0 and 1, look at K. Its triple is (1, 1, 2), and 2 becomes 0. A triple ending in 0 is a direction, so the center of the tile is read as a direction, the same one as E. The same happens to the four side midpoints. Every midpoint has a 2 in its triple, because a midpoint is the sum of two corners.</p>
+<p class="note">Under "Only 0, 1, 2", multiplying a triple by 2 gives the same point, by the scaling rule. The count of thirteen allows for that.</p>
+
+<h2>8. Other supplies of numbers</h2>
+<p>The same recipe works with any set of numbers in which one can add, subtract, multiply, and divide by anything except 0. Each set gives its own plane.</p>
+<table>
+  <tr><th>Numbers</th><th>Rule</th><th>Points</th><th>Points on each line</th></tr>
+  <tr><td>0, 1</td><td>1 + 1 = 0</td><td>7</td><td>3</td></tr>
+  <tr><td>0, 1, 2</td><td>1 + 1 + 1 = 0</td><td>13</td><td>4</td></tr>
+  <tr><td>0, 1, 2, 3, 4</td><td>five 1s add to 0</td><td>31</td><td>6</td></tr>
+  <tr><td>ordinary numbers</td><td>none</td><td>without limit</td><td>without limit</td></tr>
+</table>
+<p>With n numbers there are n² + n + 1 points, and n + 1 points on each line. The drawing on the glass has thirteen marked points and nine lines. The plane of the numbers 0, 1, 2 has thirteen points and thirteen lines; nine of its lines are the nine of the drawing.</p>
+
+<h2>9. Terms</h2>
+<dl>
+  <dt>Glass</dt>
+  <dd>The upright plane between the eye and the tile, on which the drawing is made. Also called the picture plane.</dd>
+  <dt>Sight line</dt>
+  <dd>A straight line from the eye to a point of the tile. The image of that point is where its sight line passes through the glass.</dd>
+  <dt>Vanishing point</dt>
+  <dd>For a line on the floor: the point where the ray from the eye parallel to that line meets the glass. Parallel lines share one vanishing point.</dd>
+  <dt>Horizon</dt>
+  <dd>The level line across the glass at the height of the eye.</dd>
+  <dt>Midline</dt>
+  <dd>A line joining the midpoints of two opposite sides of the tile.</dd>
+  <dt>Harmonic set</dt>
+  <dd>Four points A, B, C, D on one line whose cross-ratio (A, B; C, D) is −1. The cross-ratio is (AC ÷ BC) ÷ (AD ÷ BD), with distances taken as signed lengths along the line.</dd>
+  <dt>Triple</dt>
+  <dd>Three numbers (x, y, z), not all 0, naming one point of a plane. Triples that differ by a nonzero factor name the same point. Third number 0: a direction. Third number not 0: a place.</dd>
+  <dt>Seven-point plane</dt>
+  <dd>The projective plane whose coordinates are the numbers 0 and 1 with 1 + 1 = 0. Seven points, seven lines, three points on each line. Also called the Fano plane.</dd>
+</dl>
+
+<p class="note" style="margin-top:36px">Built-in limits of the instrument: the eye is 2 units in front of the glass. The tile is 3.2 units on a side, with its center 2.4 units behind the glass. The tile turns between 10 and 35 degrees, which keeps all four vanishing points on the same side of the eye's forward direction as drawn. When a vanishing point lies beyond the edge of the glass it is drawn where it falls, outside the pane, or cut off at the edge of the drawing.</p>
+
+</main>
+<script>
+(function(){
+  var D=2, C=[0,2.4,0], R=1.6;
+  var yaw=-1.15, pitch=0.36;
+  var v3=document.getElementById('v3'), v2=document.getElementById('v2');
+  function g(i){return document.getElementById(i);}
+  var NAMES_TILE=['T4','T5','T3','T6','M','L','Q','N','K'];
+  var NAMES_VP=['T2','T1','E','J'];
+  var TR={T3:[0,0,1],T6:[1,0,1],T5:[0,1,1],T4:[1,1,1],N:[1,0,2],Q:[1,2,2],L:[0,1,2],M:[2,1,2],K:[1,1,2],T1:[1,0,0],T2:[0,1,0],E:[1,1,0],J:[1,-1,0]};
+  var ORDER=['T3','T6','T5','T4','N','Q','L','M','K','T1','T2','E','J'];
+  var sel=null,PC='var(--path)';
+  function vadd(a,b){return [a[0]+b[0],a[1]+b[1],a[2]+b[2]];}
+  function vsub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];}
+  function vmul(a,k){return [a[0]*k,a[1]*k,a[2]*k];}
+  function vmid(a,b){return [(a[0]+b[0])/2,(a[1]+b[1])/2];}
+  function fr(v){return v===0.5?'\u00bd':String(v).replace('-','\u2212');}
+  function ft(t){return '('+t.map(fr).join(', ')+')';}
+  function amt(v){return v===0.5?'half a side-length':'one side-length';}
+  function ring(p){return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="8" fill="none" stroke="'+PC+'" stroke-width="2"/>';}
+  function describe(n){
+    var t=TR[n];
+    if(t[2]!==0){
+      var x=t[0]/t[2],y=t[1]/t[2];
+      var s=n+' = '+ft(t)+(t[2]!==1?', the same point as '+ft([x,y,1])+'. Reading the second form':'')+'. ';
+      if(t[2]!==1)s=s.replace('Reading the second form. ','Reading the second form: ');
+      s+='Third number 1: from the eye, go to corner T3. ';
+      s+='First number '+fr(x)+': '+(x?'then go '+amt(x)+' along the side toward T6. ':'no step toward T6. ');
+      s+='Second number '+fr(y)+': '+(y?'then go '+amt(y)+' parallel to the side toward T5. ':'no step toward T5. ');
+      s+='The path ends at '+n+' on the tile.';
+      return s;
+    }
+    var s2=n+' = '+ft(t)+'. Third number 0: do not go to the tile. Stay level at the eye. ';
+    var parts=[];
+    if(t[0])parts.push('one side-length in the direction from T3 to T6');
+    if(t[1]>0)parts.push('one side-length in the direction from T3 to T5');
+    if(t[1]<0)parts.push('one side-length in the opposite direction, from T5 to T3');
+    s2+='The first two numbers give a direction on the floor: '+parts.join(', then ')+'. ';
+    s2+='The level line through the eye in that direction meets the glass at '+n+'. A line through the eye runs both ways, so the short heavy stroke may point away from the glass.';
+    return s2;
+  }
+
+  function color(n,merge){
+    if(merge){
+      if(n==='E'||n==='J'||n==='K')return 'var(--coral)';
+      if(n==='T2'||n==='M'||n==='L')return 'var(--blue)';
+      if(n==='T1'||n==='Q'||n==='N')return 'var(--purple)';
+      return 'var(--ink)';
+    }
+    if(n==='E'||n==='J'||n==='K')return 'var(--coral)';
+    if(n==='M'||n==='L'||n==='Q'||n==='N')return 'var(--green)';
+    return 'var(--ink)';
+  }
+
+  function build(){
+    var a=+g('ang').value*Math.PI/180, h=+g('eh').value;
+    var u=[Math.cos(a),Math.sin(a)], v=[-Math.sin(a),Math.cos(a)];
+    function P(i,j){return [C[0]+R*(i*u[0]+j*v[0]),C[1]+R*(i*u[1]+j*v[1]),0];}
+    var S={T4:P(1,-1),T5:P(-1,-1),T6:P(1,1),T3:P(-1,1),Q:P(0,-1),N:P(0,1),M:P(1,0),L:P(-1,0),K:P(0,0)};
+    var eye=[0,-D,h];
+    function img(p){var s=D/(p[1]+D);return [eye[0]+s*(p[0]-eye[0]),0,eye[2]+s*(p[2]-eye[2])];}
+    function vp(dx,dy){if(Math.abs(dy)<0.02)return null;var t=D/dy;return [t*dx,0,h];}
+    var V={T1:vp(u[0],u[1]),T2:vp(v[0],v[1]),E:vp(v[0]-u[0],v[1]-u[1]),J:vp(u[0]+v[0],u[1]+v[1])};
+    var I={};NAMES_TILE.forEach(function(n){I[n]=img(S[n]);});
+    var lines=[
+      ['T5','T4','T1'],['T3','T6','T1'],['T4','T6','T2'],['T5','T3','T2'],
+      ['T4','T3','E'],['T5','T6','J'],['L','M','T1'],['Q','N','T2']
+    ];
+    return {h:h,S:S,I:I,V:V,eye:eye,lines:lines};
+  }
+
+  var W3=550,H3=380,SC=40,CX=0,CY=1.5,CZ=1.1;
+  function p3(p){
+    var x=p[0]-CX,y=p[1]-CY,z=p[2]-CZ;
+    var cy=Math.cos(yaw),sy=Math.sin(yaw);
+    var x1=x*cy-y*sy,y1=x*sy+y*cy;
+    return [W3/2+SC*x1,H3/2-SC*(z*Math.cos(pitch)+y1*Math.sin(pitch))];
+  }
+  function p2(p){return [275+48*p[0],182-48*p[2]];}
+  function f(n){return n.toFixed(1);}
+  function ln(a,b,stroke,w,dash){
+    return '<line x1="'+f(a[0])+'" y1="'+f(a[1])+'" x2="'+f(b[0])+'" y2="'+f(b[1])+'" stroke="'+stroke+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+  }
+  function poly(pts,fill,stroke){
+    return '<polygon points="'+pts.map(function(p){return f(p[0])+','+f(p[1]);}).join(' ')+'" fill="'+fill+'" stroke="'+(stroke||'none')+'" stroke-width="1"/>';
+  }
+  function dot(p,r,fill){return '<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="'+r+'" fill="'+fill+'"/>';}
+  function txt(p,s,size,fill,anchor){
+    return '<text x="'+f(p[0])+'" y="'+f(p[1])+'" font-size="'+size+'" fill="'+fill+'" text-anchor="'+(anchor||'middle')+'" stroke="var(--panel)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">'+s+'</text>';
+  }
+
+  function draw(){
+    var sc=build(), merge=g('cm').checked, showS=g('cs').checked, showV=g('cv').checked;
+    var S=sc.S,I=sc.I,V=sc.V,eye=sc.eye,h=sc.h;
+    var top=Math.max(3.4,h+0.4);
+    var o='';
+
+    o+=poly([p3([-5.6,-2.6,0]),p3([5.6,-2.6,0]),p3([5.6,5.2,0]),p3([-5.6,5.2,0])],'none','var(--rule)');
+    o+=poly([p3(S.T4),p3(S.T6),p3(S.T3),p3(S.T5)],'var(--tile)','var(--ink2)');
+    o+=ln(p3(S.T4),p3(S.T3),'var(--ink2)',1)+ln(p3(S.T5),p3(S.T6),'var(--ink2)',1);
+    o+=ln(p3(S.L),p3(S.M),'var(--ink2)',1)+ln(p3(S.Q),p3(S.N),'var(--ink2)',1);
+    if(showS){NAMES_TILE.forEach(function(n){o+=ln(p3(eye),p3(S[n]),'var(--faint)',0.7);});}
+    o+=poly([p3([-5.6,0,0]),p3([5.6,0,0]),p3([5.6,0,top]),p3([-5.6,0,top])],'var(--glass)','var(--ink2)');
+    o+=ln(p3([-5.6,0,h]),p3([5.6,0,h]),'var(--ink)',1.2);
+    sc.lines.forEach(function(L){var vpt=V[L[2]];o+=ln(p3(I[L[0]]),p3(vpt?vpt:I[L[1]]),'var(--ink2)',0.9);});
+    if(showV){NAMES_VP.forEach(function(n){if(V[n])o+=ln(p3(eye),p3(V[n]),color(n,merge),1.1,'5 4');});}
+    NAMES_TILE.forEach(function(n){o+=dot(p3(S[n]),3.2,color(n,merge));});
+    NAMES_TILE.forEach(function(n){o+=dot(p3(I[n]),2.6,color(n,merge));});
+    NAMES_VP.forEach(function(n){if(V[n])o+=dot(p3(V[n]),3.4,color(n,merge));});
+    if(sel){
+      var t=TR[sel],A=vsub(S.T6,S.T3),B=vsub(S.T5,S.T3);
+      if(t[2]!==0){
+        var x=t[0]/t[2],y=t[1]/t[2];
+        var q1=vadd(S.T3,vmul(A,x)),q2=vadd(q1,vmul(B,y));
+        o+=ln(p3(eye),p3(S[sel]),PC,1.3,'2 3');
+        o+=ln(p3(eye),p3(S.T3),PC,2.6);
+        if(x)o+=ln(p3(S.T3),p3(q1),PC,2.6);
+        if(y)o+=ln(p3(q1),p3(q2),PC,2.6);
+        o+=dot(p3(S.T3),3.4,PC);
+        o+=ring(p3(S[sel]))+ring(p3(I[sel]));
+        o+=txt(vmid(p3(eye),p3(S.T3)),'third',12,PC);
+        if(x)o+=txt(vmid(p3(S.T3),p3(q1)),'first',12,PC);
+        if(y)o+=txt(vmid(p3(q1),p3(q2)),'second',12,PC);
+      }else{
+        var d=vadd(vmul(A,t[0]),vmul(B,t[1]));
+        var dl=Math.sqrt(d[0]*d[0]+d[1]*d[1]),dn=vmul(d,1.8/dl);
+        o+=ln(p3(S.T3),p3(vadd(S.T3,d)),PC,1.6,'5 4');
+        if(V[sel]){o+=ln(p3(eye),p3(V[sel]),PC,1.3,'2 3');o+=ring(p3(V[sel]));}
+        o+=ln(p3(eye),p3(vadd(eye,dn)),PC,2.6);
+        o+=dot(p3(vadd(eye,dn)),3.4,PC);
+      }
+    }
+    var e3=p3(eye);
+    o+='<circle cx="'+f(e3[0])+'" cy="'+f(e3[1])+'" r="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>';
+    o+=txt([e3[0],e3[1]+20],'eye',13,'var(--ink)');
+    var gl=p3([-5.6,0,top]);o+=txt([gl[0],gl[1]-8],'glass',13,'var(--ink2)');
+    var hz=p3([-5.6,0,h]);o+=txt([hz[0]-6,hz[1]+4],'horizon',13,'var(--ink2)','end');
+    var tl=p3([C[0],C[1]+R*1.9,0]);o+=txt([tl[0]+8,tl[1]+4],'tile',13,'var(--ink2)','start');
+    v3.innerHTML=o;
+
+    var q='';
+    q+='<rect x="6" y="'+f(182-48*top)+'" width="538" height="'+f(48*top)+'" fill="var(--glass)" stroke="var(--ink2)" stroke-width="1"/>';
+    q+=ln(p2([-5.6,0,h]),p2([5.6,0,h]),'var(--ink)',1.2);
+    q+=poly([p2(I.T4),p2(I.T6),p2(I.T3),p2(I.T5)],'var(--tile)','none');
+    sc.lines.forEach(function(L){var vpt=V[L[2]];q+=ln(p2(I[L[0]]),p2(vpt?vpt:I[L[1]]),'var(--ink2)',0.9);});
+    var k2=p2(I.K);
+    NAMES_TILE.forEach(function(n){
+      var p=p2(I[n]);q+=dot(p,3.6,color(n,merge));
+      if(n==='K'){q+=txt([p[0]+9,p[1]-6],n,12,'var(--ink)','start');}
+      else{
+        var dx=p[0]-k2[0],dy=p[1]-k2[1],d=Math.sqrt(dx*dx+dy*dy)||1;
+        q+=txt([p[0]+13*dx/d,p[1]+13*dy/d+4],n,12,'var(--ink)');
+      }
+    });
+    NAMES_VP.forEach(function(n){
+      if(!V[n])return;var p=p2(V[n]);
+      q+=dot(p,4.2,color(n,merge));
+      q+=txt([p[0],p[1]-9],n,12,'var(--ink)');
+    });
+    if(sel){var sp=(TR[sel][2]!==0)?I[sel]:V[sel];if(sp)q+=ring(p2(sp));}
+    v2.innerHTML=q;
+    g('trip').textContent=sel?describe(sel):'No point chosen.';
+
+    g('count').textContent=merge?'4 corners + 3 merged groups = 7 points, 7 lines':'13 points, 9 lines';
+    function k(c,s){return '<span><i class="dot" style="background:var(--'+c+')"></i>'+s+'</span>';}
+    g('key').innerHTML=merge
+      ? k('coral','K, E, J become one point')+k('blue','M, L, T2 become one point')+k('purple','Q, N, T1 become one point')+k('ink','corners stay separate')
+      : k('ink','corners, and vanishing points of the sides')+k('green','midpoints of the sides')+k('coral','center, and vanishing points of the diagonals');
+  }
+
+  var drag=false,lx=0,ly=0;
+  v3.addEventListener('pointerdown',function(ev){drag=true;lx=ev.clientX;ly=ev.clientY;v3.setPointerCapture(ev.pointerId);ev.preventDefault();});
+  v3.addEventListener('pointermove',function(ev){
+    if(!drag)return;
+    yaw+=(ev.clientX-lx)*0.008;
+    pitch=Math.max(0.08,Math.min(1.35,pitch+(ev.clientY-ly)*0.006));
+    lx=ev.clientX;ly=ev.clientY;draw();
+  });
+  function end(){drag=false;}
+  v3.addEventListener('pointerup',end);
+  v3.addEventListener('pointercancel',end);
+  (function(){
+    var box=g('chips');
+    ['none'].concat(ORDER).forEach(function(n){
+      var b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('data-n',n);
+      if(n==='none')b.className='on';
+      b.addEventListener('click',function(){
+        sel=(n==='none')?null:n;
+        Array.prototype.forEach.call(box.children,function(c){c.className=(c.getAttribute('data-n')===n)?'on':'';});
+        draw();
+      });
+      box.appendChild(b);
+    });
+  })();
+  ['ang','eh'].forEach(function(i){g(i).addEventListener('input',draw);});
+  ['cs','cv','cm'].forEach(function(i){g(i).addEventListener('change',draw);});
+  draw();
+})();
+</script>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var P=[
+    ['T3',[0,0,1],130,250,0,20],['T6',[1,0,1],310,250,0,20],['T5',[0,1,1],130,70,0,-12],['T4',[1,1,1],310,70,0,-12],
+    ['N',[1,0,2],220,250,0,36],['Q',[1,2,2],220,70,0,-28],['L',[0,1,2],130,160,-12,4],['M',[2,1,2],310,160,12,4],['K',[1,1,2],220,160,0,22],
+    ['T1',[1,0,0],94,372,0,44],['T2',[0,1,0],215,372,0,44],['E',[1,1,0],335,372,0,44],['J',[1,-1,0],455,372,0,44]
+  ];
+  var COL=['var(--coral)','var(--blue)','var(--purple)'];
+  var mode=0;
+  function g(i){return document.getElementById(i);}
+  function red(t,n){if(!n)return t.slice();return t.map(function(v){return ((v%n)+n)%n;});}
+  function key(t,n){
+    var r=red(t,n),i=0;while(r[i]===0)i++;
+    if(n===2)return r.join(',');
+    if(n===3){var inv=r[i]===2?2:1;return r.map(function(v){return (v*inv)%3;}).join(',');}
+    return r.map(function(v){return (v/r[i]).toFixed(4);}).join(',');
+  }
+  function fmt(t){return '('+t.map(function(v){return String(v).replace('-','−');}).join(', ')+')';}
+  function el(tag,at,txt){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(txt!==undefined)e.textContent=txt;return e;}
+  function draw(){
+    var gp=g('npts'),gd=g('ndirs');gp.textContent='';gd.textContent='';
+    var groups={};
+    P.forEach(function(p){var k=key(p[1],mode);(groups[k]=groups[k]||[]).push(p[0]);});
+    var colOf={},ci=0,lines=[];
+    Object.keys(groups).forEach(function(k){
+      if(groups[k].length>1){var m=groups[k];colOf[k]=m.indexOf('K')>=0?COL[0]:(m.indexOf('M')>=0?COL[1]:(m.indexOf('Q')>=0?COL[2]:COL[ci%3]));ci++;lines.push(groups[k].join(', ')+' are all '+fmt(k.split(',').map(Number)));}
+    });
+    P.forEach(function(p,i){
+      var c=colOf[key(p[1],mode)]||'var(--ink)';
+      var grp=i<9?gp:gd;
+      if(i<9)grp.appendChild(el('circle',{cx:p[2],cy:p[3],r:5,fill:c}));
+      var anchor=p[4]<0?'end':(p[4]>0?'start':'middle');
+      grp.appendChild(el('text',{x:p[2]+p[4],y:p[3]+p[5],'font-size':13,'text-anchor':anchor,fill:c},p[0]+' '+fmt(red(p[1],mode))));
+    });
+    var n=Object.keys(groups).length;
+    g('ncnt').textContent=n+' different triples, so '+n+' points';
+    g('ngrp').textContent=lines.length?lines.join('.  ')+'.':'No two triples are equal.';
+    g('nrule').textContent=mode===2?'Rule: an even number becomes 0, an odd number becomes 1.':(mode===3?'Rule: divide by 3 and keep the remainder. So −1 becomes 2, and 2 stays 2.':'The triples as used in the drawing.');
+    ['nb0','nb3','nb2'].forEach(function(id){var b=g(id);b.className=((+b.getAttribute('data-n'))===mode)?'on':'';});
+  }
+  ['nb0','nb3','nb2'].forEach(function(id){g(id).addEventListener('click',function(){mode=+this.getAttribute('data-n');draw();});});
+  draw();
+})();
+</script>
+</body>
+</html>
