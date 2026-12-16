@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drawing and arithmetic</title>
+<meta name="claude:search" content="A study plate working through one example in which a drawing and the arithmetic of a finite supply of numbers disagree: the pairs (1, 2) and (2, 1) look like two directions on paper and are one ratio in the supply of 3. It defines reduce and wrap, shows the example three ways, and states a habit for reading such drawings. A reading page with drawings and tables; a companion to The supply and its line.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* plan: a drafting plate. cool paper, blue-black ink, teal = named ratios, vermilion = the run-0 ratio. one reading column, figures inset on panels. */
+:root{--paper:#f3f5f7;--panel:#ffffff;--ink:#18222d;--muted:#566473;--rule:#cfd6dd;--named:#0e7a6b;--named-f:#d5efe9;--run0:#b8431f;--run0-f:#f8ddd2;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#12181e;--panel:#1a222a;--ink:#e6ebf0;--muted:#9aa8b5;--rule:#33404c;--named:#5fd0bd;--named-f:#143b35;--run0:#f08a66;--run0-f:#4a2217}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#12181e;--panel:#1a222a;--ink:#e6ebf0;--muted:#9aa8b5;--rule:#33404c;--named:#5fd0bd;--named-f:#143b35;--run0:#f08a66;--run0-f:#4a2217}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body)}
+main{max-width:42rem;margin:0 auto;padding:28px 18px 80px;display:flex;flex-direction:column;gap:14px}
+h1{font:600 30px/1.15 var(--body);margin:0;text-wrap:balance}h2{font:600 21px/1.25 var(--body);margin:34px 0 0;padding-top:18px;border-top:1px solid var(--rule);text-wrap:balance}h3{font:600 17px/1.3 var(--body);margin:10px 0 0}
+h2 .n{font:500 14px var(--mono);color:var(--muted);display:block;margin-bottom:4px}
+p,ul,ol,dl,figure{margin:0}ul,ol{padding-left:1.25em;display:flex;flex-direction:column;gap:4px}
+.m,.chip,td,.lab,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+.lede{color:var(--muted);font-size:18px}.quote{border-left:3px solid var(--named);padding:2px 0 2px 14px;font-size:19px;line-height:1.45}
+figure{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px;overflow-x:auto}
+figure svg{width:100%;height:auto;display:block}figcaption{font-size:15px;color:var(--muted)}figcaption b{color:var(--ink);font-weight:600}
+.caution{font-size:15px;border:1px dashed var(--run0);border-radius:6px;padding:8px 12px}.caution b{color:var(--run0)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}th{font:600 13px var(--body);color:var(--muted)}
+.nums td,.nums th{text-align:right}
+.chip{display:inline-block;padding:1px 7px;border-radius:4px;background:var(--named-f);border:1px solid var(--named);font-size:14px;margin:1px 2px 1px 0}.chip.r0{background:var(--run0-f);border-color:var(--run0);border-radius:0}
+.work{font-family:var(--mono);font-size:15px;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:10px 14px;display:flex;flex-direction:column;gap:3px;overflow-x:auto;white-space:nowrap}
+.lab{font-size:12px;fill:var(--ink)}.sub{font:12px var(--body);fill:var(--muted)}.num{font-size:14px;font-weight:500;fill:var(--ink)}
+.dn{fill:var(--named-f);stroke:var(--named);stroke-width:1.2}.dr{fill:var(--run0-f);stroke:var(--run0);stroke-width:1.2}.dg{fill:var(--paper);stroke:var(--muted);stroke-width:1.2}
+.ghost{fill:none;stroke:var(--named);stroke-width:1.2;stroke-dasharray:3 3}.tiny{fill:var(--rule)}
+.ln{stroke:var(--named);stroke-width:1.8}.lr{stroke:var(--run0);stroke-width:1.8}.thin{stroke-width:1.1}.dash{stroke-dasharray:5 4}
+.ar{stroke:var(--muted);stroke-width:1.2}.ah{fill:var(--muted)}
+.nest{border:1.5px solid var(--muted);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}.nest .in{border:1.5px solid var(--named);background:var(--named-f);border-radius:8px;padding:12px}
+.nest small,.card small{display:block;color:var(--muted);font-size:14px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.card{border:1px solid var(--named);background:var(--named-f);border-radius:6px;padding:8px 4px;text-align:center;font:500 16px var(--mono);min-width:0}
+.card.r0{border-color:var(--run0);background:var(--run0-f);border-radius:0}.card.out{border-color:var(--rule);background:transparent;color:var(--muted)}.card small{font:13px var(--body)}
+.mid{text-align:center;font-size:15px;color:var(--muted)}.mid b{color:var(--ink)}
+dl{display:grid;gap:10px}dt{font-weight:600}dd{margin:0;color:var(--ink)}dd+dt{margin-top:4px}
+.toc{font-size:15px;columns:2;column-gap:24px;padding-left:1.4em;display:block}.toc a{color:var(--named)}
+.foot{font-size:13.5px;line-height:1.5;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px;margin-top:30px;display:flex;flex-direction:column;gap:8px}.foot b{font-weight:600}
+</style>
+<style>
+.ahn{fill:var(--named)}.frame{fill:none;stroke:var(--rule);stroke-width:1.2;stroke-dasharray:4 4}
+.cmp td,.cmp th{white-space:normal;font-family:var(--body);font-size:15px;padding:8px 8px;vertical-align:top}.cmp td.m{font-family:var(--mono)}.cmp .m{white-space:nowrap}.cmp td:first-child{white-space:nowrap}
+.habit{border:1.5px solid var(--named);background:var(--named-f);border-radius:6px;padding:14px 16px;font-size:18px;line-height:1.5}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;padding-left:2em;position:relative}.steps li::before{content:counter(s);position:absolute;left:0;top:0;font:500 14px var(--mono);color:var(--named);border:1px solid var(--named);border-radius:50%;width:1.5em;height:1.5em;display:grid;place-items:center}
+</style>
+<h1>Drawing and arithmetic</h1>
+<p class="lede">One example in which the drawing says one thing and the arithmetic says another, and how to read the disagreement.</p>
+<p>This page is a companion to <i>The supply and its line</i> and <i>Supply and surplus</i>. It takes a single case and works it all the way through.</p>
+<ol class="toc"><li><a href="#q">The question</a></li><li><a href="#paper">What the drawing says</a></li><li><a href="#arith">What the arithmetic says</a></li><li><a href="#both">Both are right</a></li><li><a href="#wrap">Reduce and wrap</a></li><li><a href="#surplus">What is surplus here</a></li><li><a href="#habit">The habit</a></li><li><a href="#more">Three more cases</a></li><li><a href="#glossary">Glossary</a></li></ol>
+<h2 id="q"><span class="n">1</span>The question</h2>
+<p>In the supply of 3, take the pairs <span class="m">(1, 2)</span> and <span class="m">(2, 1)</span>. Are they the same ratio?</p>
+<p>"Same ratio" has an exact meaning: one pair is a non-zero multiple of the other. There are three ways to test it, and a drawing. They do not all appear to agree.</p>
+<h2 id="paper"><span class="n">2</span>What the drawing says</h2>
+<figure><svg viewBox="0 0 330 290" role="img" aria-label="The pairs (1, 2) and (2, 1) drawn as two arrows from the corner" style="max-width:412px"><defs><marker id="n1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9z" class="ahn"/></marker></defs><circle cx="70" cy="170" r="2.5" class="tiny"/><circle cx="70" cy="90" r="2.5" class="tiny"/><circle cx="150" cy="250" r="2.5" class="tiny"/><circle cx="150" cy="170" r="2.5" class="tiny"/><circle cx="230" cy="250" r="2.5" class="tiny"/><circle cx="230" cy="90" r="2.5" class="tiny"/><line x1="74" y1="241" x2="144" y2="102" class="ln" marker-end="url(#n1)"/><line x1="79" y1="246" x2="218" y2="176" class="ln" marker-end="url(#n1)"/><circle cx="70" cy="250" r="8" class="dg"/><circle cx="150" cy="90" r="8" class="dn"/><circle cx="230" cy="170" r="8" class="dn"/><text x="58" y="272" class="lab" text-anchor="end">(0, 0)</text><text x="136" y="84" class="lab" text-anchor="end">(1, 2)</text><text x="242" y="192" class="lab" text-anchor="start">(2, 1)</text></svg><figcaption><b>The two pairs as arrows from the corner.</b> One is steep, one is shallow. There is a clear angle between them.</figcaption></figure>
+<p>The eye's verdict: two different directions. As a statement about the paper, this is correct.</p>
+<h2 id="arith"><span class="n">3</span>What the arithmetic says</h2>
+<h3>Test 1: the bracket</h3>
+<p>Multiply slot 1 of the first pair by slot 2 of the second; multiply slot 2 of the first by slot 1 of the second; subtract. The bracket is 0 exactly when the pairs are the same ratio.</p>
+<div class="work"><span>first product: &nbsp;1 × 1 = 1</span><span>second product: 2 × 2 = 4</span><span>bracket: 1 − 4 = −3</span><span>reduce: −3 → 0 &nbsp;(add 3)</span></div>
+<p>The bracket is 0. Same ratio.</p>
+<h3>Test 2: the slopes</h3>
+<div class="work"><span>(1, 2): rise ÷ run = 2 ÷ 1 = 2</span><span>(2, 1): rise ÷ run = 1 ÷ 2 = 2 &nbsp;(because 2 × 2 = 4 → 1)</span></div>
+<p>Both have the name 2. Same ratio.</p>
+<h3>Test 3: the multiples</h3>
+<div class="work"><span>2 × (1, 2) = (2, 4)</span><span>reduce: (2, 4) → (2, 1)</span></div>
+<p>The second pair is the double of the first. Same ratio.</p>
+<p>Three tests, one verdict, and it is the opposite of the eye's.</p>
+<h2 id="both"><span class="n">4</span>Both are right</h2>
+<p>The drawing and the arithmetic are not in conflict. They are reporting on two different number systems.</p>
+<div class="scroll"><table class="cmp"><thead><tr><th></th><th>Ordinary numbers<br>(what the paper shows)</th><th>Supply of 3</th></tr></thead><tbody>
+<tr><td>Bracket</td><td class="m">−3</td><td class="m">−3 → 0</td></tr>
+<tr><td>Slope of (1, 2)</td><td class="m">2</td><td class="m">2</td></tr>
+<tr><td>Slope of (2, 1)</td><td class="m">one half</td><td class="m">2</td></tr>
+<tr><td>Double of (1, 2)</td><td class="m">(2, 4)</td><td class="m">(2, 4) → (2, 1)</td></tr>
+<tr><td><b>Verdict</b></td><td><b>different</b></td><td><b>same</b></td></tr>
+</tbody></table></div>
+<p>Every line of the left column is true of ordinary numbers. Every line of the right column is true of the supply of 3. The paper can only draw the left column.</p>
+<h2 id="wrap"><span class="n">5</span>Reduce and wrap</h2>
+<p>Two words for one event, and they should be kept apart.</p>
+<dl><dt>Reduce</dt><dd>An arithmetic word. When a result falls outside the supply, subtract the size (or add it, below 0) until it is in the supply. In the supply of 3: <span class="m">4 → 1</span>, <span class="m">−3 → 0</span>.</dd>
+<dt>Wrap</dt><dd>A drawing word. It is what reducing looks like on paper: a step leaves the grid on one side and comes back in on the opposite side.</dd></dl>
+<p>In the supply itself nothing travels anywhere. 2 × 2 simply is 1. "Wrap" describes the detour the paper has to take to show it.</p>
+<figure><svg viewBox="0 0 420 420" role="img" aria-label="The steep arrow continued one step to (2, 4), which reduces to (2, 1)" style="max-width:525px"><defs><marker id="n2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9z" class="ahn"/></marker></defs><circle cx="70" cy="300" r="2.5" class="tiny"/><circle cx="70" cy="220" r="2.5" class="tiny"/><circle cx="150" cy="380" r="2.5" class="tiny"/><circle cx="150" cy="300" r="2.5" class="tiny"/><circle cx="230" cy="380" r="2.5" class="tiny"/><circle cx="230" cy="220" r="2.5" class="tiny"/><line x1="74" y1="371" x2="144" y2="232" class="ln" marker-end="url(#n2)"/><line x1="79" y1="376" x2="218" y2="306" class="ln" marker-end="url(#n2)"/><line x1="154" y1="211" x2="226" y2="69" class="ln dash"/><path d="M242 64 C292 120 292 240 245 292" class="ln thin dash" fill="none" marker-end="url(#n2)"/><circle cx="230" cy="60" r="8" class="ghost"/><circle cx="70" cy="380" r="8" class="dg"/><circle cx="150" cy="220" r="8" class="dn"/><circle cx="230" cy="300" r="8" class="dn"/><text x="58" y="402" class="lab" text-anchor="end">(0, 0)</text><text x="136" y="214" class="lab" text-anchor="end">(1, 2)</text><text x="242" y="324" class="lab" text-anchor="start">(2, 1)</text><text x="230" y="44" class="lab" text-anchor="middle">(2, 4)</text><text x="296" y="190" class="sub" text-anchor="start">4 counts as 1,</text><text x="296" y="206" class="sub" text-anchor="start">so (2, 4) is (2, 1)</text></svg><figcaption><b>The wrap, drawn.</b> The steep arrow continued one more step reaches (2, 4), above the grid. The dashed circle marks that spot on paper. Reducing 4 to 1 carries it to (2, 1), the head of the shallow arrow.</figcaption></figure><figure><svg viewBox="0 0 390 440" role="img" aria-label="The 3 by 3 grid drawn twice, one copy above the other, with a straight line from the corner through (1, 2) to the upper copy" style="max-width:487px"><rect x="90" y="258" width="152" height="152" class="frame"/><rect x="90" y="90" width="152" height="152" class="frame"/><line x1="110" y1="390" x2="222" y2="166" class="ln"/><circle cx="110" cy="390" r="7" class="dg"/><circle cx="110" cy="334" r="2.5" class="tiny"/><circle cx="110" cy="278" r="2.5" class="tiny"/><circle cx="110" cy="222" r="2.5" class="tiny"/><circle cx="110" cy="166" r="2.5" class="tiny"/><circle cx="110" cy="110" r="2.5" class="tiny"/><circle cx="166" cy="390" r="2.5" class="tiny"/><circle cx="166" cy="334" r="2.5" class="tiny"/><circle cx="166" cy="278" r="7" class="dn"/><circle cx="166" cy="222" r="2.5" class="tiny"/><circle cx="166" cy="166" r="2.5" class="tiny"/><circle cx="166" cy="110" r="2.5" class="tiny"/><circle cx="222" cy="390" r="2.5" class="tiny"/><circle cx="222" cy="334" r="7" class="dn"/><circle cx="222" cy="278" r="2.5" class="tiny"/><circle cx="222" cy="222" r="2.5" class="tiny"/><circle cx="222" cy="166" r="7" class="dn"/><circle cx="222" cy="110" r="2.5" class="tiny"/><text x="30" y="74" class="sub" text-anchor="middle">paper</text><text x="74" y="74" class="sub" text-anchor="middle">supply</text><text x="30" y="394" class="sub" text-anchor="middle">0</text><text x="74" y="394" class="num" text-anchor="middle">0</text><text x="30" y="338" class="sub" text-anchor="middle">1</text><text x="74" y="338" class="num" text-anchor="middle">1</text><text x="30" y="282" class="sub" text-anchor="middle">2</text><text x="74" y="282" class="num" text-anchor="middle">2</text><text x="30" y="226" class="sub" text-anchor="middle">3</text><text x="74" y="226" class="num" text-anchor="middle">0</text><text x="30" y="170" class="sub" text-anchor="middle">4</text><text x="74" y="170" class="num" text-anchor="middle">1</text><text x="30" y="114" class="sub" text-anchor="middle">5</text><text x="74" y="114" class="num" text-anchor="middle">2</text><text x="110" y="428" class="num" text-anchor="middle">0</text><text x="166" y="428" class="num" text-anchor="middle">1</text><text x="222" y="428" class="num" text-anchor="middle">2</text><text x="254" y="330" class="sub" text-anchor="start">the grid</text><text x="254" y="150" class="sub" text-anchor="start">the same grid,</text><text x="254" y="166" class="sub" text-anchor="start">drawn a second time</text></svg><figcaption><b>The same thing without a curved arrow.</b> The grid is drawn twice, one copy above the other. The column headed "paper" counts rows as the paper does, 0 to 5. The column headed "supply" gives each row its number in the supply. A straight line from the corner through (1, 2) meets the upper copy at paper row 4, which is supply row 1. In both copies that dot is (2, 1).</figcaption></figure>
+<p class="caution"><b>Reading these pictures.</b> Real: 2 × (1, 2) = (2, 1). The paper's only: the dashed circle, the curved arrow, the second copy of the grid, and the idea that anything went round.</p>
+<h2 id="surplus"><span class="n">6</span>What is surplus here</h2>
+<ul><li><b>The angle between the two arrows.</b> The supply has no angles.</li>
+<li><b>Direction as a straight line.</b> On paper, staying on a direction means staying on one straight line. In the supply, staying on a ratio means taking multiples and reducing them.</li>
+<li><b>−3 as "three away from zero."</b> On paper it is. In the supply of 3 it is 0.</li>
+<li><b>One half as different from 2.</b> As ordinary numbers they differ. In the supply of 3, 1 ÷ 2 is 2.</li></ul>
+<h2 id="habit"><span class="n">7</span>The habit</h2>
+<p class="habit">When the drawing and the arithmetic disagree, the arithmetic is speaking for the supply and the drawing is speaking for the paper.</p>
+<p>As a procedure:</p>
+<ol class="steps"><li>Compute in ordinary numbers, as the paper would.</li>
+<li>Reduce the result.</li>
+<li>Take the reduced result as the fact about the supply.</li>
+<li>If the drawing disagrees, look for the wrap the paper could not show.</li></ol>
+<p>The eye is not wrong in step 4. It was right about the paper all along.</p>
+<h2 id="more"><span class="n">8</span>Three more cases</h2>
+<p>The drawing and the arithmetic do not always disagree. Here are the three possibilities side by side.</p>
+<div class="scroll"><table class="cmp"><thead><tr><th>Supply and pairs</th><th>Bracket, then reduced</th><th>On paper</th><th>In the supply</th></tr></thead><tbody>
+<tr><td>Supply of 3<br><span class="m">(1, 1), (2, 2)</span></td><td class="m">1 × 2 − 1 × 2<br>= 0</td><td>same</td><td>same</td></tr>
+<tr><td>Supply of 3<br><span class="m">(1, 2), (2, 2)</span></td><td class="m">1 × 2 − 2 × 2<br>= −2 → 1</td><td>different</td><td>different</td></tr>
+<tr><td>Supply of 5<br><span class="m">(1, 4), (4, 1)</span></td><td class="m">1 × 1 − 4 × 4<br>= −15 → 0</td><td>different</td><td><b>same</b></td></tr>
+</tbody></table></div>
+<p>In the first two rows the paper happens to be a good guide. In the third it is not: (1, 4) and (4, 1) look like a steep arrow and a shallow one, and 4 × (1, 4) = (4, 16) → (4, 1).</p>
+<p>The paper and the supply disagree exactly when the ordinary bracket is a non-zero multiple of the size: −3 in the supply of 3, −15 in the supply of 5.</p>
+<h2 id="glossary"><span class="n">9</span>Glossary</h2>
+<dl>
+<dt>Pair</dt><dd>Two numbers from the supply in two slots, written (run, rise).</dd>
+<dt>Ratio</dt><dd>All the non-zero multiples of one pair, taken as a single thing.</dd>
+<dt>Direction</dt><dd>How a ratio looks when the pairs are placed as dots on paper. A drawing word.</dd>
+<dt>Bracket</dt><dd>For two pairs: slot 1 of the first × slot 2 of the second, minus slot 2 of the first × slot 1 of the second. It is 0 exactly when the two pairs are the same ratio.</dd>
+<dt>Reduce</dt><dd>Bring a result back into the supply by subtracting or adding the size. An arithmetic word.</dd>
+<dt>Wrap</dt><dd>What reducing looks like on a drawing. A drawing word.</dd>
+</dl>
+<div class="foot"><p><b>Notes.</b> Worked out in conversation with Claude (Anthropic), December 2026, as a companion to <i>The supply and its line</i> and <i>Supply and surplus</i>. No outside text was consulted. Every computation on this page was checked by program. Under their usual names: the bracket is a <i>2 × 2 determinant</i>; reducing is working <i>modulo</i> the size; the grid drawn in repeated copies is the picture of a <i>torus</i> unrolled.</p></div>
+</main></body></html>
