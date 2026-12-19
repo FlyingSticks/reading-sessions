@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cross-ratios over 5 and 7</title>
+<meta name="claude:search" content="A study plate that computes cross-ratios on the lines over the supplies of 5 and 7. It shows how the order of four points changes the value, the three swap rules that move one value to another, and the two kinds of four-point set that first appear over the supply of 7. A reading page with worked computations, tables and drawings; a companion to The supply and its line.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* plan: a drafting plate. cool paper, blue-black ink, teal = named ratios, vermilion = the run-0 ratio. one reading column, figures inset on panels. */
+:root{--paper:#f3f5f7;--panel:#ffffff;--ink:#18222d;--muted:#566473;--rule:#cfd6dd;--named:#0e7a6b;--named-f:#d5efe9;--run0:#b8431f;--run0-f:#f8ddd2;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#12181e;--panel:#1a222a;--ink:#e6ebf0;--muted:#9aa8b5;--rule:#33404c;--named:#5fd0bd;--named-f:#143b35;--run0:#f08a66;--run0-f:#4a2217}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#12181e;--panel:#1a222a;--ink:#e6ebf0;--muted:#9aa8b5;--rule:#33404c;--named:#5fd0bd;--named-f:#143b35;--run0:#f08a66;--run0-f:#4a2217}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body)}
+main{max-width:42rem;margin:0 auto;padding:28px 18px 80px;display:flex;flex-direction:column;gap:14px}
+h1{font:600 30px/1.15 var(--body);margin:0;text-wrap:balance}h2{font:600 21px/1.25 var(--body);margin:34px 0 0;padding-top:18px;border-top:1px solid var(--rule);text-wrap:balance}h3{font:600 17px/1.3 var(--body);margin:10px 0 0}
+h2 .n{font:500 14px var(--mono);color:var(--muted);display:block;margin-bottom:4px}
+p,ul,ol,dl,figure{margin:0}ul,ol{padding-left:1.25em;display:flex;flex-direction:column;gap:4px}
+.m,.chip,td,.lab,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+.lede{color:var(--muted);font-size:18px}.quote{border-left:3px solid var(--named);padding:2px 0 2px 14px;font-size:19px;line-height:1.45}
+figure{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px;overflow-x:auto}
+figure svg{width:100%;height:auto;display:block}figcaption{font-size:15px;color:var(--muted)}figcaption b{color:var(--ink);font-weight:600}
+.caution{font-size:15px;border:1px dashed var(--run0);border-radius:6px;padding:8px 12px}.caution b{color:var(--run0)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}th{font:600 13px var(--body);color:var(--muted)}
+.nums td,.nums th{text-align:right}
+.chip{display:inline-block;padding:1px 7px;border-radius:4px;background:var(--named-f);border:1px solid var(--named);font-size:14px;margin:1px 2px 1px 0}.chip.r0{background:var(--run0-f);border-color:var(--run0);border-radius:0}
+.why{display:grid;gap:6px}.why>div{display:grid;grid-template-columns:2.6em 1fr;align-items:center;gap:8px}.why b{font:500 16px var(--mono);border:1px solid var(--muted);border-radius:50%;width:2em;height:2em;display:grid;place-items:center}.why i{font-style:normal;font-size:13px;color:var(--muted);text-align:center}.why small{color:var(--muted);font-size:13px;margin-left:4px}.chip.std{border-width:2px;font-weight:600}
+.work{font-family:var(--mono);font-size:15px;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:10px 14px;display:flex;flex-direction:column;gap:3px;overflow-x:auto;white-space:nowrap}
+.lab{font-size:12px;fill:var(--ink)}.sub{font:12px var(--body);fill:var(--muted)}.num{font-size:14px;font-weight:500;fill:var(--ink)}
+.dn{fill:var(--named-f);stroke:var(--named);stroke-width:1.2}.dr{fill:var(--run0-f);stroke:var(--run0);stroke-width:1.2}.dg{fill:var(--paper);stroke:var(--muted);stroke-width:1.2}
+.ghost{fill:none;stroke:var(--named);stroke-width:1.2;stroke-dasharray:3 3}.tiny{fill:var(--rule)}
+.ln{stroke:var(--named);stroke-width:1.8}.lr{stroke:var(--run0);stroke-width:1.8}.thin{stroke-width:1.1}.dash{stroke-dasharray:5 4}
+.ar{stroke:var(--muted);stroke-width:1.2}.ah{fill:var(--muted)}.ahn{fill:var(--named)}.ahr{fill:var(--run0)}
+.nest{border:1.5px solid var(--muted);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}.nest .in{border:1.5px solid var(--named);background:var(--named-f);border-radius:8px;padding:12px}
+.nest small,.card small{display:block;color:var(--muted);font-size:14px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.card{border:1px solid var(--named);background:var(--named-f);border-radius:6px;padding:8px 4px;text-align:center;font:500 16px var(--mono);min-width:0}
+.card.r0{border-color:var(--run0);background:var(--run0-f);border-radius:0}.card.out{border-color:var(--rule);background:transparent;color:var(--muted)}.card small{font:13px var(--body)}
+.mid{text-align:center;font-size:15px;color:var(--muted)}.mid b{color:var(--ink)}
+dl{display:grid;gap:10px}dt{font-weight:600}dd{margin:0;color:var(--ink)}dd+dt{margin-top:4px}
+.toc{font-size:15px;columns:2;column-gap:24px;padding-left:1.4em;display:block}.toc a{color:var(--named)}
+.foot{font-size:13.5px;line-height:1.5;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px;margin-top:30px;display:flex;flex-direction:column;gap:8px}.foot b{font-weight:600}
+</style>
+<style>
+.habit{border:1.5px solid var(--named);background:var(--named-f);border-radius:6px;padding:14px 16px;font-size:18px;line-height:1.5}
+.sw td,.sw th{text-align:center;font:500 15px var(--mono);padding:7px 8px;white-space:nowrap}.sw th{font:600 13px var(--body);color:var(--muted);white-space:normal}
+.sw td.same{color:var(--muted)}.edge{stroke:var(--named);stroke-width:1.6}.edge2{stroke:var(--run0);stroke-width:1.6}
+.idx{list-style:none;padding:0;display:grid;gap:12px}.idx li{border:1px solid var(--rule);background:var(--panel);border-radius:6px;padding:12px 14px}.idx a{font-weight:600;font-size:19px;color:var(--named);text-decoration:none}.idx small{display:block;color:var(--muted);font-size:15px;margin-top:2px}.idx .k{font:500 13px var(--mono);color:var(--muted)}
+</style>
+<h1>Cross-ratios over 5 and 7</h1>
+<p class="lede">What the cross-ratio does once the supply is large enough to give it room.</p>
+<p>This page continues <i>The supply and its line</i>. There, over the supply of 3, the cross-ratio of the line's four points was 2 in every order, because 2 was the only value available. Here more values are available, and the order of the four points begins to matter.</p>
+<ol class="toc"><li><a href="#recipe">The recipe again</a></li><li><a href="#five">The supply of 5</a></li><li><a href="#orders">One set, three orders</a></li><li><a href="#swaps5">The three swaps</a></li><li><a href="#seven">The supply of 7</a></li><li><a href="#kinds">Two kinds of four points</a></li><li><a href="#three">The three supplies together</a></li><li><a href="#glossary">Glossary</a></li></ol>
+
+<h2 id="recipe"><span class="n">1</span>The recipe again</h2>
+<p>For four points A, B, C, D, each given by a pair:</p>
+<div class="work"><span>rise = [A, C] × [B, D]</span><span>run &nbsp;= [A, D] × [B, C]</span><span>value = rise ÷ run</span></div>
+<p>The bracket [P, Q] is slot 1 of P × slot 2 of Q, minus slot 2 of P × slot 1 of Q, reduced. The value is a number of the supply. It can never be 0 or 1, and the run can never be 0, as long as the four points are different.</p>
+
+<h2 id="five"><span class="n">2</span>The supply of 5</h2>
+<p>Numbers 0, 1, 2, 3, 4. Reduce by subtracting or adding 5s.</p>
+<div class="work"><span>below zero: &nbsp;−1 → 4, &nbsp;−2 → 3, &nbsp;−3 → 2, &nbsp;−4 → 1</span><span>1 ÷ 2 = 3 &nbsp;(because 3 × 2 = 6 → 1)</span><span>1 ÷ 3 = 2 &nbsp;(because 2 × 3 = 6 → 1)</span><span>1 ÷ 4 = 4 &nbsp;(because 4 × 4 = 16 → 1)</span></div>
+<p>The line has six points. One pair for each: (1, 0), (1, 1), (1, 2), (1, 3), (1, 4), named 0 to 4 by rise ÷ run, and (0, 1), which that rule leaves unnamed. A cross-ratio uses four of the six. With 0, 1 and "no value" ruled out, three values are available: <b>2, 3 and 4</b>.</p>
+
+<h2 id="orders"><span class="n">3</span>One set, three orders</h2>
+<p>Take the points named 0, 1, 2 and the unnamed point, and compute their cross-ratio in three different orders.</p>
+<h3>Order 1: A = 0, B = 1, C = 2, D = unnamed</h3>
+<div class="work"><span>A = (1, 0) &nbsp;B = (1, 1) &nbsp;C = (1, 2) &nbsp;D = (0, 1)</span><span>[A, C] = 1 × 2 − 0 × 1 = 2</span><span>[B, D] = 1 × 1 − 1 × 0 = 1</span><span>[A, D] = 1 × 1 − 0 × 0 = 1</span><span>[B, C] = 1 × 2 − 1 × 1 = 1</span><span>rise = 2 × 1 = 2 &nbsp;&nbsp;run = 1 × 1 = 1</span><span>value: 2 ÷ 1 = <b>2</b></span></div>
+<h3>Order 2: B and C exchanged</h3>
+<div class="work"><span>A = (1, 0) &nbsp;B = (1, 2) &nbsp;C = (1, 1) &nbsp;D = (0, 1)</span><span>[A, C] = 1 × 1 − 0 × 1 = 1</span><span>[B, D] = 1 × 1 − 2 × 0 = 1</span><span>[A, D] = 1 × 1 − 0 × 0 = 1</span><span>[B, C] = 1 × 1 − 2 × 1 = −1 → 4</span><span>rise = 1 × 1 = 1 &nbsp;&nbsp;run = 1 × 4 = 4</span><span>value: 1 ÷ 4 = <b>4</b> &nbsp;(because 4 × 4 = 16 → 1)</span></div>
+<h3>Order 3: A and B exchanged</h3>
+<div class="work"><span>A = (1, 1) &nbsp;B = (1, 0) &nbsp;C = (1, 2) &nbsp;D = (0, 1)</span><span>[A, C] = 1 × 2 − 1 × 1 = 1</span><span>[B, D] = 1 × 1 − 0 × 0 = 1</span><span>[A, D] = 1 × 1 − 1 × 0 = 1</span><span>[B, C] = 1 × 2 − 0 × 1 = 2</span><span>rise = 1 × 1 = 1 &nbsp;&nbsp;run = 1 × 2 = 2</span><span>value: 1 ÷ 2 = <b>3</b> &nbsp;(because 3 × 2 = 6 → 1)</span></div>
+<p>The same four points gave 2, then 4, then 3. Over the supply of 3 the order could not matter. Here it chooses among three values. <b>The order of the four points is a real input to the cross-ratio. Their names are not.</b></p>
+<p>Checked by program: four points can be ordered in 24 ways, and for these four, 8 orders give 2, 8 give 3 and 8 give 4. The same is true of every one of the 15 sets of four points on this line.</p>
+<p>Since −1 describes the number 4 in this supply (4 + 1 = 5 → 0), every four points on the line over the supply of 5 are harmonic when taken in a suitable order.</p>
+
+<h2 id="swaps5"><span class="n">4</span>The three swaps</h2>
+<p>Exchanging two of the four points changes the value by a fixed rule. There are three rules.</p>
+<ul><li><b>Swap A and B: new value = 1 ÷ old.</b> The rise and the run trade places.</li>
+<li><b>Swap B and C: new value = 1 − old.</b> This follows from the identity rise − run = [A, B] × [C, D].</li>
+<li><b>Swap A and C: new value = old ÷ (old − 1).</b></li></ul>
+<p>Swapping C and D acts like swapping A and B; swapping A and D like B and C; swapping B and D like A and C.</p>
+<div class="scroll"><table class="sw"><thead><tr><th>Value before</th><th>Swap A and B<br>1 ÷ value</th><th>Swap B and C<br>1 − value</th><th>Swap A and C<br>value ÷ (value − 1)</th></tr></thead><tbody><tr><td><b>2</b></td><td class="">3</td><td class="">4</td><td class="same">2</td></tr><tr><td><b>3</b></td><td class="">2</td><td class="same">3</td><td class="">4</td></tr><tr><td><b>4</b></td><td class="same">4</td><td class="">2</td><td class="">3</td></tr></tbody></table></div><figure><svg viewBox="0 0 360 274" role="img" aria-label="Cross-ratio values in the supply of 5 and the swaps that exchange them" style="max-width:450px"><line x1="139" y1="71" x2="71" y2="199" class="edge"/><line x1="161" y1="71" x2="229" y2="199" class="edge"/><line x1="84" y1="220" x2="216" y2="220" class="edge"/><circle cx="150" cy="50" r="22" class="dn"/><text x="150" y="55" class="num" text-anchor="middle">2</text><circle cx="60" cy="220" r="22" class="dn"/><text x="60" y="225" class="num" text-anchor="middle">3</text><circle cx="240" cy="220" r="22" class="dn"/><text x="240" y="225" class="num" text-anchor="middle">4</text><text x="94" y="132" class="sub" text-anchor="end">swap A, B</text><text x="206" y="132" class="sub" text-anchor="start">swap B, C</text><text x="150" y="244" class="sub" text-anchor="middle">swap A, C</text><text x="240" y="262" class="sub" text-anchor="middle">4, described by −1: harmonic</text></svg><figcaption><b>Three values, three swaps.</b> Each line joins the two values a swap exchanges. The value at the opposite corner is left unchanged by that swap. Only which value is joined to which is meant; the triangle's shape is the paper's.</figcaption></figure>
+<p>A check by hand on the third rule, which says 2 is unchanged when A and C are exchanged:</p>
+<div class="work"><span>A = (1, 2) &nbsp;B = (1, 1) &nbsp;C = (1, 0) &nbsp;D = (0, 1)</span><span>[A, C] = 1 × 0 − 2 × 1 = −2 → 3</span><span>[B, D] = 1 × 1 − 1 × 0 = 1</span><span>[A, D] = 1 × 1 − 2 × 0 = 1</span><span>[B, C] = 1 × 0 − 1 × 1 = −1 → 4</span><span>rise = 3 × 1 = 3 &nbsp;&nbsp;run = 1 × 4 = 4</span><span>value: 3 ÷ 4 = <b>2</b> &nbsp;(because 2 × 4 = 8 → 3)</span></div>
+<p>Three values, and three swaps each exchanging two and leaving the third alone. Combining swaps gives all six ways of rearranging three things. This is the six-fold pattern of the cross-ratio in ordinary geometry. There it acts on six different values; here on three, because the supply of 5 has only three to offer.</p>
+
+<h2 id="seven"><span class="n">5</span>The supply of 7</h2>
+<p>Numbers 0 to 6. Reduce by 7s.</p>
+<div class="work"><span>below zero: &nbsp;−1 → 6, &nbsp;−2 → 5, &nbsp;−3 → 4</span><span>1 ÷ 2 = 4 &nbsp;(because 4 × 2 = 8 → 1)</span><span>1 ÷ 3 = 5 &nbsp;(because 5 × 3 = 15 → 1)</span><span>1 ÷ 4 = 2 &nbsp;(because 2 × 4 = 8 → 1)</span><span>1 ÷ 5 = 3 &nbsp;(because 3 × 5 = 15 → 1)</span><span>1 ÷ 6 = 6 &nbsp;(because 6 × 6 = 36 → 1)</span></div>
+<p>The line has eight points: named 0 through 6, and one unnamed. Five values are available: <b>2, 3, 4, 5, 6</b>. The same three swap rules apply.</p>
+<div class="scroll"><table class="sw"><thead><tr><th>Value before</th><th>Swap A and B<br>1 ÷ value</th><th>Swap B and C<br>1 − value</th><th>Swap A and C<br>value ÷ (value − 1)</th></tr></thead><tbody><tr><td><b>2</b></td><td class="">4</td><td class="">6</td><td class="same">2</td></tr><tr><td><b>3</b></td><td class="">5</td><td class="">5</td><td class="">5</td></tr><tr><td><b>4</b></td><td class="">2</td><td class="same">4</td><td class="">6</td></tr><tr><td><b>5</b></td><td class="">3</td><td class="">3</td><td class="">3</td></tr><tr><td><b>6</b></td><td class="same">6</td><td class="">2</td><td class="">4</td></tr></tbody></table></div><figure><svg viewBox="0 0 400 274" role="img" aria-label="Cross-ratio values in the supply of 7 and the swaps that exchange them" style="max-width:500px"><line x1="139" y1="71" x2="71" y2="199" class="edge"/><line x1="161" y1="71" x2="229" y2="199" class="edge"/><line x1="84" y1="220" x2="216" y2="220" class="edge"/><circle cx="150" cy="50" r="22" class="dn"/><text x="150" y="55" class="num" text-anchor="middle">2</text><circle cx="60" cy="220" r="22" class="dn"/><text x="60" y="225" class="num" text-anchor="middle">4</text><circle cx="240" cy="220" r="22" class="dn"/><text x="240" y="225" class="num" text-anchor="middle">6</text><text x="94" y="132" class="sub" text-anchor="end">swap A, B</text><text x="206" y="132" class="sub" text-anchor="start">swap B, C</text><text x="150" y="244" class="sub" text-anchor="middle">swap A, C</text><text x="240" y="262" class="sub" text-anchor="middle">6, described by −1: harmonic</text><line x1="340" y1="96" x2="340" y2="176" class="edge2"/><rect x="318" y="52" width="44" height="44" class="dr"/><text x="340" y="79" class="num" text-anchor="middle">3</text><rect x="318" y="176" width="44" height="44" class="dr"/><text x="340" y="203" class="num" text-anchor="middle">5</text><text x="348" y="140" class="sub" text-anchor="start">every</text><text x="348" y="154" class="sub" text-anchor="start">swap</text></svg><figcaption><b>Five values in two groups that never mix.</b> Round marks: 2, 4 and 6, exchanged in twos as before. Square marks: 3 and 5, which every one of the three swaps exchanges.</figcaption></figure>
+
+<h2 id="kinds"><span class="n">6</span>Two kinds of four points</h2>
+<ul><li><b>First kind: values 2, 4, 6.</b> This group contains 6, the number that −1 describes here (6 + 1 = 7 → 0). Four points with these values are <b>harmonic</b>.</li>
+<li><b>Second kind: values 3 and 5.</b> No swap leaves either alone, and neither is the number −1 describes. Four points with these values are never harmonic, in any order. The usual name is <i>equianharmonic</i>.</li></ul>
+<p>What singles out 3 and 5: for them, two of the rules give the same answer. For 3: 1 ÷ 3 = 5, and 1 − 3 = −2 → 5.</p>
+<p>Checked by program: the eight points give 70 sets of four. <b>42 are of the first kind and 28 of the second.</b></p>
+<h3>One of each, by hand</h3>
+<p>Keep A = 0, B = 1, D = unnamed, and change only C. With C = 2 the brackets come out as in section 3 and the value is 2: first kind. With C = 3:</p>
+<div class="work"><span>A = (1, 0) &nbsp;B = (1, 1) &nbsp;C = (1, 3) &nbsp;D = (0, 1)</span><span>[A, C] = 1 × 3 − 0 × 1 = 3</span><span>[B, D] = 1 × 1 − 1 × 0 = 1</span><span>[A, D] = 1 × 1 − 0 × 0 = 1</span><span>[B, C] = 1 × 3 − 1 × 1 = 2</span><span>rise = 3 × 1 = 3 &nbsp;&nbsp;run = 1 × 2 = 2</span><span>value: 3 ÷ 2 = <b>5</b> &nbsp;(because 5 × 2 = 10 → 3)</span></div>
+<p>Second kind. Going through all five choices of C: with C = 2, 4 or 6 the four points are of the first kind; with C = 3 or 5, of the second. For the set 0, 1, 3 and the unnamed point, the 24 orders split evenly: 12 give 3 and 12 give 5.</p>
+
+<h2 id="three"><span class="n">7</span>The three supplies together</h2>
+<div class="scroll"><table class="nums"><thead><tr><th>Supply</th><th>Points on the line</th><th>Values available</th><th>Kinds of four points</th></tr></thead><tbody>
+<tr><td>3</td><td>4</td><td>2</td><td>1</td></tr><tr><td>5</td><td>6</td><td>2, 3, 4</td><td>1</td></tr><tr><td>7</td><td>8</td><td>2, 3, 4, 5, 6</td><td>2</td></tr></tbody></table></div>
+<ul><li><b>Supply of 3.</b> Every four points harmonic, in every order.</li>
+<li><b>Supply of 5.</b> Every four points harmonic, in a suitable order.</li>
+<li><b>Supply of 7.</b> Some sets of four are harmonic and some are not.</li></ul>
+<p class="habit">The supply of 7 is the smallest in which "these four points are harmonic" says something that could have been otherwise.</p>
+
+<h2 id="glossary"><span class="n">8</span>Glossary</h2>
+<dl><dt>Value of a cross-ratio</dt><dd>The number rise ÷ run. A number of the supply, never 0 or 1 for four different points.</dd>
+<dt>Order</dt><dd>Which of the four points is taken as A, which as B, C and D. A real input: changing it can change the value.</dd>
+<dt>Swap</dt><dd>Exchanging two of A, B, C, D.</dd>
+<dt>Description</dt><dd>A piece of arithmetic that has a number as its result, such as 2 + 2, 0 − 1 or −1. One number has many descriptions. In a supply, −1 is a description and not a further number: it describes the number that, added to 1, gives 0.</dd>
+<dt>Harmonic</dt><dd>Four points whose cross-ratio, in some order, is the number described by −1. In the supply of 3 that number is 2; in the supply of 5, 4; in the supply of 7, 6.</dd>
+<dt>Equianharmonic</dt><dd>Four points whose cross-ratio takes only two values, exchanged by every swap. They first occur over the supply of 7, with values 3 and 5.</dd></dl>
+<div class="foot"><p><b>Notes.</b> Worked out in conversation with Claude (Anthropic), December 2026, as a companion to <i>The supply and its line</i>. No outside text was consulted. Every computation and every count on this page was produced and checked by program. Under their usual names: the six-fold pattern of the swaps is the action of the <i>symmetric group on three things</i> on the cross-ratio; the two kinds of four points are the <i>harmonic</i> and <i>equianharmonic</i> tetrads.</p></div>
+</main></body></html>

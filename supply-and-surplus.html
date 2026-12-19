@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supply and surplus</title>
+<meta name="claude:search" content="A study plate on the difference between what a finite supply of numbers has in itself and what any drawing, table or description of it adds. It shows one supply drawn three ways and described three ways, gives a test for telling the two apart, and sets the idea beside Klein and Goedel. A reading page with drawings, tables and a ledger; a companion to The supply and its line.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* plan: a drafting plate. cool paper, blue-black ink, teal = named ratios, vermilion = the run-0 ratio. one reading column, figures inset on panels. */
+:root{--paper:#f3f5f7;--panel:#ffffff;--ink:#18222d;--muted:#566473;--rule:#cfd6dd;--named:#0e7a6b;--named-f:#d5efe9;--run0:#b8431f;--run0-f:#f8ddd2;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#12181e;--panel:#1a222a;--ink:#e6ebf0;--muted:#9aa8b5;--rule:#33404c;--named:#5fd0bd;--named-f:#143b35;--run0:#f08a66;--run0-f:#4a2217}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#12181e;--panel:#1a222a;--ink:#e6ebf0;--muted:#9aa8b5;--rule:#33404c;--named:#5fd0bd;--named-f:#143b35;--run0:#f08a66;--run0-f:#4a2217}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body)}
+main{max-width:42rem;margin:0 auto;padding:28px 18px 80px;display:flex;flex-direction:column;gap:14px}
+h1{font:600 30px/1.15 var(--body);margin:0;text-wrap:balance}h2{font:600 21px/1.25 var(--body);margin:34px 0 0;padding-top:18px;border-top:1px solid var(--rule);text-wrap:balance}h3{font:600 17px/1.3 var(--body);margin:10px 0 0}
+h2 .n{font:500 14px var(--mono);color:var(--muted);display:block;margin-bottom:4px}
+p,ul,ol,dl,figure{margin:0}ul,ol{padding-left:1.25em;display:flex;flex-direction:column;gap:4px}
+.m,.chip,td,.lab,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+.lede{color:var(--muted);font-size:18px}.quote{border-left:3px solid var(--named);padding:2px 0 2px 14px;font-size:19px;line-height:1.45}
+figure{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px;overflow-x:auto}
+figure svg{width:100%;height:auto;display:block}figcaption{font-size:15px;color:var(--muted)}figcaption b{color:var(--ink);font-weight:600}
+.caution{font-size:15px;border:1px dashed var(--run0);border-radius:6px;padding:8px 12px}.caution b{color:var(--run0)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}th{font:600 13px var(--body);color:var(--muted)}
+.nums td,.nums th{text-align:right}
+.chip{display:inline-block;padding:1px 7px;border-radius:4px;background:var(--named-f);border:1px solid var(--named);font-size:14px;margin:1px 2px 1px 0}.chip.r0{background:var(--run0-f);border-color:var(--run0);border-radius:0}
+.why{display:grid;gap:6px}.why>div{display:grid;grid-template-columns:2.6em 1fr;align-items:center;gap:8px}.why b{font:500 16px var(--mono);border:1px solid var(--muted);border-radius:50%;width:2em;height:2em;display:grid;place-items:center}.why i{font-style:normal;font-size:13px;color:var(--muted);text-align:center}.why small{color:var(--muted);font-size:13px;margin-left:4px}.chip.std{border-width:2px;font-weight:600}
+.work{font-family:var(--mono);font-size:15px;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:10px 14px;display:flex;flex-direction:column;gap:3px;overflow-x:auto;white-space:nowrap}
+.lab{font-size:12px;fill:var(--ink)}.sub{font:12px var(--body);fill:var(--muted)}.num{font-size:14px;font-weight:500;fill:var(--ink)}
+.dn{fill:var(--named-f);stroke:var(--named);stroke-width:1.2}.dr{fill:var(--run0-f);stroke:var(--run0);stroke-width:1.2}.dg{fill:var(--paper);stroke:var(--muted);stroke-width:1.2}
+.ghost{fill:none;stroke:var(--named);stroke-width:1.2;stroke-dasharray:3 3}.tiny{fill:var(--rule)}
+.ln{stroke:var(--named);stroke-width:1.8}.lr{stroke:var(--run0);stroke-width:1.8}.thin{stroke-width:1.1}.dash{stroke-dasharray:5 4}
+.ar{stroke:var(--muted);stroke-width:1.2}.ah{fill:var(--muted)}.ahn{fill:var(--named)}.ahr{fill:var(--run0)}
+.nest{border:1.5px solid var(--muted);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}.nest .in{border:1.5px solid var(--named);background:var(--named-f);border-radius:8px;padding:12px}
+.nest small,.card small{display:block;color:var(--muted);font-size:14px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.card{border:1px solid var(--named);background:var(--named-f);border-radius:6px;padding:8px 4px;text-align:center;font:500 16px var(--mono);min-width:0}
+.card.r0{border-color:var(--run0);background:var(--run0-f);border-radius:0}.card.out{border-color:var(--rule);background:transparent;color:var(--muted)}.card small{font:13px var(--body)}
+.mid{text-align:center;font-size:15px;color:var(--muted)}.mid b{color:var(--ink)}
+dl{display:grid;gap:10px}dt{font-weight:600}dd{margin:0;color:var(--ink)}dd+dt{margin-top:4px}
+.toc{font-size:15px;columns:2;column-gap:24px;padding-left:1.4em;display:block}.toc a{color:var(--named)}
+.foot{font-size:13.5px;line-height:1.5;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px;margin-top:30px;display:flex;flex-direction:column;gap:8px}.foot b{font-weight:600}
+</style>
+<style>
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}.three div{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);text-align:center;min-width:0}
+.ops{display:flex;flex-wrap:wrap;gap:18px}.ops table{width:auto}.ops td,.ops th{text-align:center;padding:5px 11px;border:1px solid var(--rule);font:500 15px var(--mono);color:var(--ink)}.ops th{background:var(--paper)}
+.ops .cap{font:13px var(--body);color:var(--muted);margin-bottom:4px}
+.yn td:not(:first-child),.yn th:not(:first-child){text-align:center}.yn td,.yn th{white-space:normal;font-family:var(--body);font-size:14.5px;padding:7px 5px}.yn td:first-child{min-width:9.5em}.y{color:var(--named);font-weight:600}.n{color:var(--run0);font-weight:600}
+.ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.ledger>div{border:1.5px solid var(--named);background:var(--named-f);border-radius:6px;padding:12px 14px}.ledger>div.s{border:1.5px dashed var(--run0);background:transparent;border-radius:0}
+.ledger h3{margin:0 0 6px}.ledger ul{gap:3px;font-size:16px}
+.match{display:grid;gap:8px}.match div{display:grid;grid-template-columns:2.2em 1.6em 2.2em 1fr;align-items:center;gap:6px;font-size:16px}.match b{font:500 18px var(--mono);text-align:center;border:1px solid var(--named);background:var(--named-f);border-radius:4px;padding:2px 0}.match i{font-style:normal;text-align:center;color:var(--muted)}
+</style>
+<style>
+.lend{display:grid;gap:8px}.lend>div{display:grid;grid-template-columns:2.4em 1fr 8.6em;align-items:center;gap:8px}
+.lend b{font:500 18px var(--mono);text-align:center;border:1px solid var(--muted);border-radius:50%;width:2.2em;height:2.2em;display:grid;place-items:center}
+.lend i{font-style:normal;font-size:13px;color:var(--muted);border-top:1.5px dashed var(--muted);text-align:center;padding-top:2px}
+.lend span{font:500 14px var(--mono);border:1px solid var(--named);background:var(--named-f);border-radius:4px;padding:6px 4px;text-align:center;white-space:nowrap}
+.lend span.r0{border-color:var(--run0);background:var(--run0-f);border-radius:0}.lend i.none{border-top:none}
+.rules td,.rules th{text-align:center;font:500 14.5px var(--mono);white-space:nowrap;padding:8px 5px}.rules th{font:600 13px var(--body);color:var(--muted);white-space:normal}.rules td.none{color:var(--run0);font:14px var(--body)}
+.q2{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;font-size:14.5px;align-items:stretch}.q2 .h{font-size:13px;color:var(--muted);align-self:end;text-align:center}.q2 .v{font-size:13px;color:var(--muted);align-self:center;max-width:5em}
+.q2 .c{border:1px solid var(--named);background:var(--named-f);border-radius:6px;padding:8px}.q2 .c.b{border:1px dashed var(--run0);background:transparent;border-radius:0}.q2 .c small{display:block;color:var(--muted);margin-top:4px}
+.grades{display:grid;gap:10px}.grades>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14.5px}
+.grades span{border:1px solid var(--rule);border-radius:6px;padding:6px 9px;background:var(--paper)}.grades span.ok{border-color:var(--named);background:var(--named-f)}.grades span.no{border:1px dashed var(--run0);border-radius:0;background:transparent}.grades em{font-style:normal;color:var(--muted)}
+.habit{border:1.5px solid var(--named);background:var(--named-f);border-radius:6px;padding:14px 16px;font-size:18px;line-height:1.5}
+.nums3{display:flex;gap:10px;justify-content:center}.nums3 b{font:500 18px var(--mono);border:1px solid var(--muted);border-radius:50%;width:2.4em;height:2.4em;display:grid;place-items:center}.nums3 b.hit{border:2px solid var(--named);background:var(--named-f)}
+</style>
+<h1>Supply and surplus</h1>
+<p class="lede">What a supply of numbers has in itself, what every way of showing it adds, and how to tell the two apart.</p>
+<p class="quote">I'm visualizing something with more tools than that something has itself.</p>
+<p>This page is a companion to <i>The supply and its line</i>. That page builds the arithmetic. This one is about a habit of mind needed to read it correctly.</p>
+<ol class="toc"><li><a href="#words">Three words</a></li><li><a href="#why">Why every showing has surplus</a></li><li><a href="#drawings">One supply, three drawings</a></li><li><a href="#descriptions">One supply, three descriptions</a></li><li><a href="#test">The test</a></li><li><a href="#ledger">The ledger</a></li><li><a href="#between">Next-after and between</a></li><li><a href="#pinned">Pinned down exactly</a></li><li><a href="#names">Names and numbers</a></li><li><a href="#floor">No ground floor</a></li><li><a href="#shortfall">Surplus and shortfall</a></li><li><a href="#dual">Trade-offs and mirrors</a></li><li><a href="#neighbours">Two neighbouring ideas</a></li></ol>
+<h2 id="words"><span class="n">1</span>Three words</h2>
+<dl>
+<dt>Supply</dt><dd>A fixed, finite stock of numbers, together with what adding, subtracting, multiplying and dividing do with them. Nothing else.</dd>
+<dt>Showing</dt><dd>Any way of putting the supply in front of someone: a drawing, a table, a list, a written description. A showing is <b>faithful</b> when every sum and every product can be read from it correctly.</dd>
+<dt>Surplus</dt><dd>Everything a showing brings along that the supply does not have.</dd>
+</dl>
+<p>The difficulty is that surplus does not announce itself. On the page it looks exactly like content.</p>
+<h2 id="why"><span class="n">2</span>Why every showing has surplus</h2>
+<p>To show something, marks must be put somewhere, or words said one after another. Marks have positions. Words have a sequence. So every showing brings at least an order with it, and usually much more.</p>
+<ul><li><b>Paper</b> brings order, betweenness, distance, angle and straightness. Two dots cannot be drawn without one being to the left of the other and some distance away.</li>
+<li><b>A list</b> brings a first and a last. Writing "0, 1, 2" puts 0 first, and the supply has no first.</li>
+<li><b>A description</b> brings a sequence of sentences, a choice of which conditions to state, and all the borrowed ideas its words rest on.</li>
+<li><b>The numerals</b> are surplus too. Nothing about the mark "2" is in the supply.</li></ul>
+<p>This is not a defect of particular drawings. It comes with the medium. The medium is richer than the subject.</p>
+<h2 id="drawings"><span class="n">3</span>One supply, three drawings</h2>
+<p>The supply of 5, drawn three ways. All three are faithful.</p>
+<figure><div class="three"><div><svg viewBox="56 16 248 250" role="img" aria-label="Clock of 5: adding 1 goes round" style="max-width:450px"><defs><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" class="ah"/></marker></defs><line x1="199" y1="59" x2="249" y2="95" class="ar" marker-end="url(#m1)"/><line x1="263" y1="133" x2="244" y2="192" class="ar" marker-end="url(#m1)"/><line x1="213" y1="217" x2="150" y2="217" class="ar" marker-end="url(#m1)"/><line x1="117" y1="195" x2="98" y2="135" class="ar" marker-end="url(#m1)"/><line x1="108" y1="97" x2="159" y2="60" class="ar" marker-end="url(#m1)"/><circle cx="180" cy="45" r="19" class="dn"/><text x="180" y="50" class="num" text-anchor="middle">0</text><circle cx="270" cy="111" r="19" class="dn"/><text x="270" y="116" class="num" text-anchor="middle">1</text><circle cx="236" cy="217" r="19" class="dn"/><text x="236" y="222" class="num" text-anchor="middle">2</text><circle cx="124" cy="217" r="19" class="dn"/><text x="124" y="222" class="num" text-anchor="middle">3</text><circle cx="90" cy="111" r="19" class="dn"/><text x="90" y="116" class="num" text-anchor="middle">4</text></svg>Loop: each arrow adds 1</div><div><svg viewBox="56 16 248 250" role="img" aria-label="Clock of 5: adding 2 goes round" style="max-width:450px"><defs><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" class="ah"/></marker></defs><line x1="187" y1="67" x2="228" y2="192" class="ar" marker-end="url(#m2)"/><line x1="252" y1="124" x2="145" y2="202" class="ar" marker-end="url(#m2)"/><line x1="217" y1="203" x2="111" y2="126" class="ar" marker-end="url(#m2)"/><line x1="131" y1="195" x2="172" y2="70" class="ar" marker-end="url(#m2)"/><line x1="113" y1="111" x2="244" y2="111" class="ar" marker-end="url(#m2)"/><circle cx="180" cy="45" r="19" class="dn"/><text x="180" y="50" class="num" text-anchor="middle">0</text><circle cx="270" cy="111" r="19" class="dn"/><text x="270" y="116" class="num" text-anchor="middle">1</text><circle cx="236" cy="217" r="19" class="dn"/><text x="236" y="222" class="num" text-anchor="middle">2</text><circle cx="124" cy="217" r="19" class="dn"/><text x="124" y="222" class="num" text-anchor="middle">3</text><circle cx="90" cy="111" r="19" class="dn"/><text x="90" y="116" class="num" text-anchor="middle">4</text></svg>Star: each arrow adds 2</div></div>
+<svg viewBox="0 0 360 156" role="img" aria-label="The supply of 5 drawn as a row" style="max-width:450px"><defs><marker id="m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" class="ah"/></marker></defs><line x1="63" y1="100" x2="84" y2="100" class="ar" marker-end="url(#m3)"/><line x1="133" y1="100" x2="154" y2="100" class="ar" marker-end="url(#m3)"/><line x1="203" y1="100" x2="224" y2="100" class="ar" marker-end="url(#m3)"/><line x1="273" y1="100" x2="294" y2="100" class="ar" marker-end="url(#m3)"/><path d="M320 78 C290 14 70 14 43 74" class="ar" fill="none" marker-end="url(#m3)"/><circle cx="40" cy="100" r="19" class="dn"/><text x="40" y="105" class="num" text-anchor="middle">0</text><circle cx="110" cy="100" r="19" class="dn"/><text x="110" y="105" class="num" text-anchor="middle">1</text><circle cx="180" cy="100" r="19" class="dn"/><text x="180" y="105" class="num" text-anchor="middle">2</text><circle cx="250" cy="100" r="19" class="dn"/><text x="250" y="105" class="num" text-anchor="middle">3</text><circle cx="320" cy="100" r="19" class="dn"/><text x="320" y="105" class="num" text-anchor="middle">4</text><text x="180" y="146" class="sub" text-anchor="middle">each arrow: add 1</text></svg><figcaption><b>Loop:</b> arrows add 1. <b>Star:</b> the same five places, arrows add 2. <b>Row:</b> arrows add 1 again, with the numbers set out in a line and one long arrow from 4 back to 0.</figcaption></figure>
+<p>Now ask the same questions of each drawing.</p>
+<div class="scroll"><table class="yn"><thead><tr><th>Does the drawing show that…</th><th>Loop</th><th>Star</th><th>Row</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>there are five numbers</td><td><span class="y">yes</span></td><td><span class="y">yes</span></td><td><span class="y">yes</span></td><td>supply</td></tr>
+<tr><td>following the arrows visits every number and returns</td><td><span class="y">yes</span></td><td><span class="y">yes</span></td><td><span class="y">yes</span></td><td>supply</td></tr>
+<tr><td>0 and 1 are joined by an arrow</td><td><span class="y">yes</span></td><td><span class="n">no</span></td><td><span class="y">yes</span></td><td>surplus</td></tr>
+<tr><td>1 lies between 0 and 2</td><td><span class="y">yes</span></td><td><span class="n">no</span></td><td><span class="y">yes</span></td><td>surplus</td></tr>
+<tr><td>there is a first number and a last</td><td><span class="n">no</span></td><td><span class="n">no</span></td><td><span class="y">yes</span></td><td>surplus</td></tr>
+<tr><td>0 and 4 are far apart</td><td><span class="n">no</span></td><td><span class="n">no</span></td><td><span class="y">yes</span></td><td>surplus</td></tr>
+</tbody></table></div>
+<p>A row of three agreeing answers marks something the supply has. A row with any disagreement marks something one drawing added.</p>
+<p>Notice the third line. "0 and 1 are joined by an arrow" is surplus as a statement about the drawing. The fact behind it, 0 + 1 = 1, is real, and it can be read from all three: in the star, 0 + 1 is found by other routes, for instance as 0 + 2 + 2 + 2 = 6 → 1.</p>
+<h2 id="descriptions"><span class="n">4</span>One supply, three descriptions</h2>
+<p>Words do not escape. Here is the supply of 3 described three ways, each with its own surplus.</p>
+<ul><li><b>The recipe.</b> Take 0, 1, 2. Add and multiply as usual. Subtract 3s until the result is 0, 1 or 2. <i>Its surplus:</i> it borrows the ordinary whole numbers, which have order and size, uses them as scaffolding, and discards them. This is where "4 counts as 1" comes from, and why the word "bigger" keeps creeping in.</li>
+<li><b>The conditions.</b> Three numbers; adding, subtracting, multiplying and dividing; the usual rules of arithmetic. <i>Its surplus:</i> which rules are listed, in what sequence, and whether four operations are named or only two.</li>
+<li><b>The tables.</b> Every sum and every product written out. <i>Its surplus:</i> which number heads which row and column.</li></ul>
+<figure><div class="ops"><div><div class="cap">sums, rows in the order 0, 1, 2</div><table><tr><th>+</th><th>0</th><th>1</th><th>2</th></tr><tr><th>0</th><td>0</td><td>1</td><td>2</td></tr><tr><th>1</th><td>1</td><td>2</td><td>0</td></tr><tr><th>2</th><td>2</td><td>0</td><td>1</td></tr></table></div><div><div class="cap">products, same order</div><table><tr><th>×</th><th>0</th><th>1</th><th>2</th></tr><tr><th>0</th><td>0</td><td>0</td><td>0</td></tr><tr><th>1</th><td>0</td><td>1</td><td>2</td></tr><tr><th>2</th><td>0</td><td>2</td><td>1</td></tr></table></div></div>
+<div class="ops"><div><div class="cap">sums, rows in the order 2, 0, 1</div><table><tr><th>+</th><th>2</th><th>0</th><th>1</th></tr><tr><th>2</th><td>1</td><td>2</td><td>0</td></tr><tr><th>0</th><td>2</td><td>0</td><td>1</td></tr><tr><th>1</th><td>0</td><td>1</td><td>2</td></tr></table></div><div><div class="cap">products, same order</div><table><tr><th>×</th><th>2</th><th>0</th><th>1</th></tr><tr><th>2</th><td>1</td><td>0</td><td>2</td></tr><tr><th>0</th><td>0</td><td>0</td><td>0</td></tr><tr><th>1</th><td>2</td><td>0</td><td>1</td></tr></table></div></div>
+<figcaption><b>The tables, written twice.</b> To read one: find the row of the first number and the column of the second. Both versions say 2 + 2 = 1 and 2 × 2 = 1, and they agree on all nine sums and all nine products. Only the arrangement differs.</figcaption></figure>
+<h2 id="test"><span class="n">5</span>The test</h2>
+<p><b>Show it another way.</b> Draw it differently, list it in another sequence, describe it with other conditions. Then compare.</p>
+<ul><li>Whatever changes belonged to the showing. It is surplus.</li>
+<li>Whatever stays the same in every faithful showing belongs to the supply.</li></ul>
+<p>Three applications, already made above:</p>
+<ul><li>Redraw the loop as a star: "between" disappears. Surplus.</li>
+<li>Exchange the recipe for the tables: "bigger" disappears. Surplus.</li>
+<li>Look for a faithful showing in which 1 + 1 is not 2: there is none. Supply.</li></ul>
+<p>The test never displays the supply bare. It does something more modest and more useful: for any single feature, it settles which side that feature is on.</p>
+<h2 id="ledger"><span class="n">6</span>The ledger</h2>
+<div class="ledger"><div><h3>Supply</h3><ul>
+<li>how many numbers there are</li><li>the result of every sum, difference, product and quotient, in reduced form</li><li>which number changes nothing when added (0)</li><li>which number changes nothing when multiplied (1)</li><li>which pairs are one ratio, and how many ratios there are</li><li>the cross-ratio of four points</li></ul></div>
+<div class="s"><h3>Surplus</h3><ul>
+<li>order; a first and a last</li><li>betweenness; being next to</li><li>distance; near and far</li><li>angle; straightness</li><li>bigger and smaller</li><li>positive and negative; −1 and +4 as different things</li><li>the numerals themselves</li><li>which row of a table comes first</li><li>the sequence and choice of conditions</li><li>the whole numbers borrowed by the recipe, such as the 4 in 2 + 2 = 4 → 1</li>
+<li>the names given to the points of the line</li></ul></div></div>
+<p>Solid border: what is there. Dashed border: what the showing added. The same two borders mark the cautions on the companion page.</p>
+<h2 id="between"><span class="n">7</span>Next-after and between</h2>
+<p>Two words that sound alike fall on opposite sides of the ledger. The examples are in the supply of 5.</p>
+<h3>Next-after</h3>
+<p>Read as "add 1," it is supply. "4 is next after 3" says 3 + 1 = 4, a result of arithmetic, true in the loop, the star, the row and the tables alike. It matters that 1 is a definite number: the one that changes nothing when multiplied.</p>
+<p>Two things ride along with the words and are surplus:</p>
+<ul><li><b>"The" next.</b> Adding 2 is an equally real operation, and so are adding 3 and adding 4. Each gives a loop through the whole supply.</li>
+<li><b>"After."</b> The word suggests a forward direction with a start behind it. On the loop, 4 comes after 3, and 3 comes after 4 as well: 4 + 1 = 0, then 1, 2, 3.</li></ul>
+<h3>Between</h3>
+<p>The bare word fails the test. The full statement passes it.</p>
+<div class="ledger"><div><h3>Supply</h3><p>"Going from 0 to 2 by adding 1, you pass 1."</p></div><div class="s"><h3>Surplus</h3><p>"1 is between 0 and 2."</p></div></div>
+<p>The full statement names a start, an end and a step, and is plain arithmetic: 0 + 1 = 1 and 1 + 1 = 2. Change any of the three and the answer changes:</p>
+<div class="work"><span>from 0 to 2, adding 1: you pass 1</span><span>from 2 to 0, adding 1: you pass 3 and 4</span><span>from 0 to 2, adding 2: you pass nothing</span></div>
+<p>The bare word "between" hides those three choices. That is why it belongs to the paper.</p>
+<h2 id="pinned"><span class="n">8</span>Pinned down exactly</h2>
+<p>If every showing has surplus, is the supply itself vague? No. Here is a faithful showing of the supply of 3 in which even the numerals have been replaced.</p>
+<figure><div class="ops"><div><div class="cap">sums</div><table><tr><th>+</th><th>△</th><th>○</th><th>□</th></tr><tr><th>△</th><td>□</td><td>△</td><td>○</td></tr><tr><th>○</th><td>△</td><td>○</td><td>□</td></tr><tr><th>□</th><td>○</td><td>□</td><td>△</td></tr></table></div><div><div class="cap">products</div><table><tr><th>×</th><th>△</th><th>○</th><th>□</th></tr><tr><th>△</th><td>□</td><td>○</td><td>△</td></tr><tr><th>○</th><td>○</td><td>○</td><td>○</td></tr><tr><th>□</th><td>△</td><td>○</td><td>□</td></tr></table></div></div>
+<figcaption><b>The supply of 3 in other marks.</b> Which mark is which number can be worked out from the tables alone.</figcaption></figure>
+<ul><li>In the sums, the row of ○ repeats the heading row: ○ + △ = △, ○ + ○ = ○, ○ + □ = □. So ○ changes nothing when added. It is 0.</li>
+<li>In the products, the row of □ repeats the heading row. So □ changes nothing when multiplied. It is 1.</li>
+<li>△ is the one left. The sums confirm it: □ + □ = △, which is 1 + 1 = 2.</li></ul>
+<figure><div class="match"><div><b>○</b><i>is</i><b>0</b><span>changes nothing when added</span></div><div><b>□</b><i>is</i><b>1</b><span>changes nothing when multiplied</span></div><div><b>△</b><i>is</i><b>2</b><span>1 + 1</span></div></div>
+<figcaption>There is exactly one way to match the two showings. Nothing is left to choose.</figcaption></figure>
+<p>The same holds for every supply of prime size: any two faithful showings can be matched in one way and only one. The surplus varies from showing to showing. What lies under it is completely fixed.</p>
+<h2 id="names"><span class="n">9</span>Names and numbers</h2>
+<p>The companion page builds a line over the supply. Its points are ratios: groups of pairs. This section is about the labels put on those points.</p>
+<dl><dt>Number</dt><dd>A member of the supply. It takes part in arithmetic, and it is fixed by what it does: 0 changes nothing when added, 1 changes nothing when multiplied.</dd>
+<dt>Description</dt><dd>A piece of arithmetic that has a number as its result. In the supply of 5, "2 + 2," "0 − 1" and "−1" all describe the number 4. A description is not a further number.</dd>
+<dt>Name</dt><dd>A number lent to a point of the line as a label, by a rule. The point itself is not a number.</dd></dl>
+<p>So one numeral can appear in three roles: as a number, inside a description, or as a name. "−1" is only ever a description in a supply; no supply has it as a member.</p>
+<figure><div class="lend"><div><b>0</b><i>used as a name</i><span>(1, 0)&nbsp; (2, 0)</span></div><div><b>1</b><i>used as a name</i><span>(1, 1)&nbsp; (2, 2)</span></div><div><b>2</b><i>used as a name</i><span>(1, 2)&nbsp; (2, 1)</span></div><div><em></em><i class="none">no name</i><span class="r0">(0, 1)&nbsp; (0, 2)</span></div></div><figcaption><b>Numbers lent as names, supply of 3.</b> Left: the three numbers. Right: the four points, each a group of pairs. The rule here is rise ÷ run. Three numbers, four points: one point gets no name.</figcaption></figure>
+<ul><li><b>What they belong to.</b> A number belongs to the supply. A name belongs to a point.</li>
+<li><b>Arithmetic.</b> Numbers can be added. Points cannot.</li>
+<li><b>Fixed or chosen.</b> A number is fixed by its role. A name is assigned by a rule someone chose.</li></ul>
+<p>A house has a house number. The house is not a number, two houses cannot be multiplied, and renumbering the street changes no house. A point's name is a house number.</p>
+<h3>Three naming rules, the same four points</h3>
+<p>Leave every pair exactly as written. Change only the rule that turns a pair into a name.</p>
+<div class="scroll"><table class="rules"><thead><tr><th>Point (its pairs)</th><th>rise ÷ run</th><th>run ÷ rise</th><th>(rise + run) ÷ run</th></tr></thead><tbody><tr><td>(1, 0)&nbsp; (2, 0)</td><td>0</td><td class="none">none</td><td>1</td></tr><tr><td>(1, 1)&nbsp; (2, 2)</td><td>1</td><td>1</td><td>2</td></tr><tr><td>(1, 2)&nbsp; (2, 1)</td><td>2</td><td>2</td><td>0</td></tr><tr><td>(0, 1)&nbsp; (0, 2)</td><td class="none">none</td><td>0</td><td class="none">none</td></tr></tbody></table></div>
+<p>Each rule gives the same name whichever pair of a point is used, uses each number once, and leaves one point without a name. Which point is left out depends on the rule. No rule is more correct than another. In the supply of 3 there are 24 such rules.</p>
+<p>So a name tells you about the rule and nothing about the point. In particular, <b>the unnamed point is not a special point of the line.</b> It is the point on which the chosen rule's division fails. The line has four points, all alike.</p>
+<h3>The one arrow that runs the other way</h3>
+<figure><div class="four"><div class="card">(1, 0)<small>(2, 0)</small></div><div class="card">(1, 1)<small>(2, 2)</small></div><div class="card">(1, 2)<small>(2, 1)</small></div><div class="card">(0, 1)<small>(0, 2)</small></div></div>
+<div class="mid">four points, no names used<br>↓<br><b>cross-ratio: computed from the pairs</b><br>↓<br>a number of the supply</div>
+<div class="nums3"><b>0</b><b>1</b><b class="hit">2</b></div>
+<figcaption><b>The cross-ratio.</b> It takes four points in and gives a number out. At no step does it ask what a point is called, and its value is the same under every naming rule.</figcaption></figure>
+<p>Naming runs from the supply to the line, and is surplus. The cross-ratio runs from the line to the supply, and is real. Hence two different uses of the same numeral:</p>
+<ul><li>In "the point named 2," the 2 is a name. Change the rule and it changes.</li>
+<li>In "the cross-ratio is 2," the 2 is a number. It is the 2 for which 2 + 1 = 0.</li>
+<li>"The cross-ratio is −1" says the same thing by a description: its value is the number that, added to 1, gives 0.</li></ul>
+<h2 id="floor"><span class="n">10</span>No ground floor</h2>
+<p>There is no statement or picture of the supply that is the supply itself with nothing added. Every showing, drawn or written, stands on something richer than its subject.</p>
+<p>So the supply is not to be identified with any one of its showings. It is <b>what all faithful showings have in common</b>. That common part is definite, as section 8 shows, and any single feature can be tested for membership, as section 5 shows.</p>
+<p>This is the earlier observation turned around. With straightedge and compass, the tools were poorer than the plane, and the question was what could be reached. Here the medium is richer than the subject, and the question is what to disbelieve. In both, the work is to keep apart what the instrument contributes and what is there.</p>
+<h2 id="shortfall"><span class="n">11</span>Surplus and shortfall</h2>
+<p>An account of a subject can fail to coincide with it in two ways.</p>
+<dl><dt>Surplus</dt><dd>The account says more than is there.</dd>
+<dt>Shortfall</dt><dd>The account fits its subject and also fits something else. It has not pinned the subject down.</dd></dl>
+<p>These are separate tests. An account can pass one and fail the other.</p>
+<figure><div class="q2"><div></div><div class="h">Surplus: small</div><div class="h">Surplus: large</div>
+<div class="v">Shortfall: none</div><div class="c">Tables for the supply of 3<br>Conditions for the supply of 3<small>pinned down; little added</small></div><div class="c">Loop drawing of the supply of 5<small>pinned down; much added</small></div>
+<div class="v">Shortfall: some</div><div class="c b">"Four numbers; add, multiply"<br>Rules for the whole numbers<small>fits more than one thing</small></div><div class="c b">Five dots, no arrows<small>fits many things; much added</small></div></div>
+<figcaption><b>Six accounts sorted both ways.</b> There is no column headed "Surplus: none," because every account adds something. But the top row is not empty: shortfall, unlike surplus, can be absent.</figcaption></figure>
+<h3>How each is found</h3>
+<ul><li><b>Surplus:</b> keep the subject, change the account. What changes was surplus.</li>
+<li><b>Shortfall:</b> keep the account, look for a second subject that fits it.</li></ul>
+<p>An example of shortfall. "Four numbers that can be added and multiplied by the usual rules" fits the clock of 4, where 1 + 1 = 2. It also fits the field of 4, where 1 + 1 = 0. So the account cannot settle whether 1 + 1 is 0. The question is not hard; the account fits two things that answer it differently.</p>
+<h3>Three grades of shortfall</h3>
+<figure><div class="grades">
+<div><span>Supply of 3: its conditions</span><em>→</em><span class="ok">fits one thing</span></div>
+<div><span>Size 4: add, multiply</span><em>→</em><span class="no">fits several</span><em>→</em><span>add the rule "division works"</span><em>→</em><span class="ok">fits one thing: the field of 4</span></div>
+<div><span>Whole numbers: checkable rules</span><em>→</em><span class="no">fits several</span><em>→</em><span>add rules, however many</span><em>→</em><span class="no">still several</span></div>
+</div><figcaption><b>None, curable, incurable.</b> The third row is Gödel's theorem of 1931, for rules that can be written down and checked step by step.</figcaption></figure>
+<h3>Why a prime supply has none</h3>
+<ul><li><b>It is finite, so it can be written out whole.</b> The supply of 3 is nine sums and nine products.</li>
+<li><b>Its conditions force every one of those facts.</b> 0 and 1 are fixed by their roles, every other number is 1 added to itself, and all sums and products follow. That is section 8.</li>
+<li><b>Every question about it can be settled by trying all the cases.</b></li></ul>
+<p class="habit">Every account has surplus. A prime supply admits accounts with no shortfall. With shortfall out of the way, surplus is the only thing left to watch for.</p>
+<h2 id="dual"><span class="n">12</span>Trade-offs and mirrors</h2>
+<p>The word "duality" covers two different things, and both bear on this page.</p>
+<h3>The trade-off</h3>
+<p>Two quantities tied so that when one grows the other shrinks.</p>
+<figure><div class="grades"><div><span>More conditions stated</span><em>→</em><span>fewer things fit</span><em>(governs shortfall)</em></div>
+<div><span>More redrawings allowed</span><em>→</em><span>fewer features are real</span><em>(governs surplus)</em></div></div>
+<figcaption>The second row is familiar from drawing. Allow only sliding, turning and flipping a figure, and distance and angle survive. Allow projecting it as well, and they do not; straightness and the cross-ratio do.</figcaption></figure>
+<h3>The mirror</h3>
+<p>A swap of two roles that leaves every true statement true. <b>Wherever such a swap exists, the difference between the two roles is surplus.</b></p>
+<p>In the supply of 5, swap each number with its negative: 0 ↔ 0, 1 ↔ 4, 2 ↔ 3.</p>
+<div class="work"><span>a sum: &nbsp;&nbsp;&nbsp;&nbsp;1 + 2 = 3 &nbsp;becomes &nbsp;4 + 3 = 7 → 2, and 2 is the swap of 3 &nbsp;&nbsp;holds</span><span>a product: 1 × 1 = 1 &nbsp;becomes &nbsp;4 × 4 = 16 → 1, but the swap of 1 is 4 &nbsp;&nbsp;fails</span></div>
+<p>Every sum survives the swap, so addition alone cannot tell 1 from 4. That is why the clockwise turn of the loop is the paper's. Multiplication breaks the swap and pins each number to its own role. A prime supply, with both operations, has no mirror at all. The line built over it has many, which is the reason its names are surplus.</p>
+<h2 id="neighbours"><span class="n">13</span>Two neighbouring ideas</h2>
+<h3>Klein, 1872</h3>
+<p>Felix Klein proposed that a geometry is known by what stays unchanged when its figures are transformed in the ways that geometry permits. The test in section 5 is the same thought, applied to showings: the supply is what stays unchanged when the showing is exchanged for another faithful one.</p>
+<h3>Gödel, 1930 and 1931</h3>
+<p>Kurt Gödel's theorem of 1931 is the incurable grade of shortfall in section 11: for the ordinary, endless whole numbers, any consistent system of rules that can be checked step by step leaves some true statements unprovable. His theorem of the year before is the exact form of the rule used there: a statement follows from a set of rules exactly when it holds in everything that fits them.</p>
+<p>A finite supply has surplus and no shortfall. Gödel's result concerns the endless whole numbers, which are the scaffolding the recipe borrows and then discards.</p>
+<div class="foot"><p><b>Notes.</b> Worked out in conversation with Claude (Anthropic), December 2026, as a companion to <i>The supply and its line</i>. No outside text was consulted. The tables and drawings were generated by program. "Supply," "surplus" and "showing" are this page's own words; the usual terms are <i>structure</i>, <i>presentation</i> or <i>model</i>, and <i>invariant</i> for what survives the test. That any two faithful showings match in exactly one way is the statement that a field of prime size is unique and has no symmetries of its own.</p>
+<p>Further reading: F. Klein, the Erlangen programme, 1872. K. Gödel, the completeness theorem, 1930, and "On formally undecidable propositions of <i>Principia Mathematica</i> and related systems," 1931.</p></div>
+</main></body></html>
