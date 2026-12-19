@@ -1,4 +1,5 @@
 // check-the-landscape.js — no dependencies (Node 18+, built-in fetch).
+// Revised 18 December 2026: two assertions added for the sections added that day.
 // Verifies the estate map against reality in four tiers:
 // (i) OFFLINE: the registry is internally consistent — statuses and territories
 //     from the declared vocabularies, paths well-formed and unique, every row
@@ -90,7 +91,37 @@ async function liveStatus(p){
       by("shelf").every(r => typeof r.linked === "boolean") && mism.length === 0,
       mism.map(r => r.name).join(", "));
   }
-  assert("the map spans all seven territories",
+  {
+    // Added 18 December 2026. In the sections added that day, "linked" = reachable
+    // from any of five index pages, following links to any depth within the repository.
+    const HUBS = ["index.html","the-thread.html","the-primer.html","the-map.html","the-supply.html"];
+    const seen = new Set(HUBS), stack = [...HUBS];
+    const fetchText = async f => {
+      const lp = path.join(__dirname, f);
+      if (fs.existsSync(lp) && f !== "the-landscape.html") return fs.readFileSync(lp, "utf8");
+      const r = await fetch(rawURL("/reading-sessions/" + f));
+      return r.status === 200 ? await r.text() : "";
+    };
+    while (stack.length){
+      const f = stack.pop();
+      if (!f.endsWith(".html") || f === "the-landscape.html") continue;
+      const txt = await fetchText(f);
+      for (const m of txt.matchAll(/(?:href|src)\s*=\s*["']([^"'#?]+)/g)){
+        const h = decodeURIComponent(m[1]);
+        if (/^(https?:|mailto:|data:|\/\/)/.test(h)) continue;
+        const b = h.split("/").pop();
+        if (b && !seen.has(b)){ seen.add(b); stack.push(b); }
+      }
+    }
+    const NEWT = ["mirror","primer","sight","supply"];
+    const flagged = REG.filter(r => NEWT.includes(r.t) && typeof r.linked === "boolean");
+    const mism = flagged.filter(r => r.linked !== seen.has(decodeURIComponent(r.path.split("/").pop())));
+    assert("December sections: every linked flag matches reachability from the five index pages",
+      flagged.length > 0 && mism.length === 0, mism.map(r => r.name).join(", "));
+    assert("docs rows are pathless and carry the status doc",
+      by("docs").length > 0 && by("docs").every(r => r.path === null && r.status === "doc"));
+  }
+  assert("the map spans every declared territory",
     Core.TERRITORIES.every(t => REG.some(r => r.t === t)));
 
   function by(t){ return REG.filter(r => r.t === t); }
