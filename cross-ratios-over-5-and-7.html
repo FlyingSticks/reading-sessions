@@ -31,7 +31,7 @@ figure svg{width:100%;height:auto;display:block}figcaption{font-size:15px;color:
 .dn{fill:var(--named-f);stroke:var(--named);stroke-width:1.2}.dr{fill:var(--run0-f);stroke:var(--run0);stroke-width:1.2}.dg{fill:var(--paper);stroke:var(--muted);stroke-width:1.2}
 .ghost{fill:none;stroke:var(--named);stroke-width:1.2;stroke-dasharray:3 3}.tiny{fill:var(--rule)}
 .ln{stroke:var(--named);stroke-width:1.8}.lr{stroke:var(--run0);stroke-width:1.8}.thin{stroke-width:1.1}.dash{stroke-dasharray:5 4}
-.ar{stroke:var(--muted);stroke-width:1.2}.ah{fill:var(--muted)}.ahn{fill:var(--named)}.ahr{fill:var(--run0)}
+.ar{stroke:var(--muted);stroke-width:1.2}.ah{fill:var(--muted)}.ahn{fill:var(--named)}.ahr{fill:var(--run0)}.halo{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}.spoke{stroke:var(--rule);stroke-width:1;stroke-dasharray:3 4}.spiral{fill:none;stroke:var(--muted);stroke-width:1}
 .nest{border:1.5px solid var(--muted);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}.nest .in{border:1.5px solid var(--named);background:var(--named-f);border-radius:8px;padding:12px}
 .nest small,.card small{display:block;color:var(--muted);font-size:14px}
 .four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.card{border:1px solid var(--named);background:var(--named-f);border-radius:6px;padding:8px 4px;text-align:center;font:500 16px var(--mono);min-width:0}
@@ -114,6 +114,9 @@ dl{display:grid;gap:10px}dt{font-weight:600}dd{margin:0;color:var(--ink)}dd+dt{m
 <dt>Order</dt><dd>Which of the four points is taken as A, which as B, C and D. A real input: changing it can change the value.</dd>
 <dt>Swap</dt><dd>Exchanging two of A, B, C, D.</dd>
 <dt>Description</dt><dd>A piece of arithmetic that has a number as its result, such as 2 + 2, 0 − 1 or −1. One number has many descriptions. In a supply, −1 is a description and not a further number: it describes the number that, added to 1, gives 0.</dd>
+<dt>Count</dt><dd>An ordinary whole number saying how many: "the supply of 3 has 3 members," "its line has 4 points." Never reduced, and not a member of the supply.</dd>
+<dt>Operation</dt><dd>A rule that takes two members and gives back one. A supply has two, adding and multiplying; each is one table's worth of facts. Subtracting and dividing are those two tables read backward.</dd>
+<dt>Usual names</dt><dd><i>Supply</i> is these pages' own word for the set of numbers itself. <i>Modular arithmetic</i> is the standard name for the general case, a supply of any size. <i>Finite field</i> is the standard name for a supply of prime size, where all four operations work. <i>Finite arithmetic</i> is an informal label, not a formal term.</dd>
 <dt>Harmonic</dt><dd>Four points whose cross-ratio, in some order, is the number described by −1. In the supply of 3 that number is 2; in the supply of 5, 4; in the supply of 7, 6.</dd>
 <dt>Equianharmonic</dt><dd>Four points whose cross-ratio takes only two values, exchanged by every swap. They first occur over the supply of 7, with values 3 and 5.</dd></dl>
 <div class="foot"><p><b>Notes.</b> Worked out in conversation with Claude (Anthropic), December 2026, as a companion to <i>The supply and its line</i>. No outside text was consulted. Every computation and every count on this page was produced and checked by program. Under their usual names: the six-fold pattern of the swaps is the action of the <i>symmetric group on three things</i> on the cross-ratio; the two kinds of four points are the <i>harmonic</i> and <i>equianharmonic</i> tetrads.</p></div>

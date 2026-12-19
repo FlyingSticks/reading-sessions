@@ -31,7 +31,7 @@ figure svg{width:100%;height:auto;display:block}figcaption{font-size:15px;color:
 .dn{fill:var(--named-f);stroke:var(--named);stroke-width:1.2}.dr{fill:var(--run0-f);stroke:var(--run0);stroke-width:1.2}.dg{fill:var(--paper);stroke:var(--muted);stroke-width:1.2}
 .ghost{fill:none;stroke:var(--named);stroke-width:1.2;stroke-dasharray:3 3}.tiny{fill:var(--rule)}
 .ln{stroke:var(--named);stroke-width:1.8}.lr{stroke:var(--run0);stroke-width:1.8}.thin{stroke-width:1.1}.dash{stroke-dasharray:5 4}
-.ar{stroke:var(--muted);stroke-width:1.2}.ah{fill:var(--muted)}.ahn{fill:var(--named)}.ahr{fill:var(--run0)}
+.ar{stroke:var(--muted);stroke-width:1.2}.ah{fill:var(--muted)}.ahn{fill:var(--named)}.ahr{fill:var(--run0)}.halo{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}.spoke{stroke:var(--rule);stroke-width:1;stroke-dasharray:3 4}.spiral{fill:none;stroke:var(--muted);stroke-width:1}
 .nest{border:1.5px solid var(--muted);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}.nest .in{border:1.5px solid var(--named);background:var(--named-f);border-radius:8px;padding:12px}
 .nest small,.card small{display:block;color:var(--muted);font-size:14px}
 .four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.card{border:1px solid var(--named);background:var(--named-f);border-radius:6px;padding:8px 4px;text-align:center;font:500 16px var(--mono);min-width:0}
@@ -62,6 +62,7 @@ dl{display:grid;gap:10px}dt{font-weight:600}dd{margin:0;color:var(--ink)}dd+dt{m
 .grades{display:grid;gap:10px}.grades>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14.5px}
 .grades span{border:1px solid var(--rule);border-radius:6px;padding:6px 9px;background:var(--paper)}.grades span.ok{border-color:var(--named);background:var(--named-f)}.grades span.no{border:1px dashed var(--run0);border-radius:0;background:transparent}.grades em{font-style:normal;color:var(--muted)}
 .habit{border:1.5px solid var(--named);background:var(--named-f);border-radius:6px;padding:14px 16px;font-size:18px;line-height:1.5}
+.cmp3 td,.cmp3 th{white-space:normal;font-family:var(--body);font-size:15px;padding:8px 7px;vertical-align:top}.cmp3 td:first-child{font-weight:600}
 .nums3{display:flex;gap:10px;justify-content:center}.nums3 b{font:500 18px var(--mono);border:1px solid var(--muted);border-radius:50%;width:2.4em;height:2.4em;display:grid;place-items:center}.nums3 b.hit{border:2px solid var(--named);background:var(--named-f)}
 </style>
 <h1>Supply and surplus</h1>
@@ -117,9 +118,9 @@ dl{display:grid;gap:10px}dt{font-weight:600}dd{margin:0;color:var(--ink)}dd+dt{m
 <p>The test never displays the supply bare. It does something more modest and more useful: for any single feature, it settles which side that feature is on.</p>
 <h2 id="ledger"><span class="n">6</span>The ledger</h2>
 <div class="ledger"><div><h3>Supply</h3><ul>
-<li>how many numbers there are</li><li>the result of every sum, difference, product and quotient, in reduced form</li><li>which number changes nothing when added (0)</li><li>which number changes nothing when multiplied (1)</li><li>which pairs are one ratio, and how many ratios there are</li><li>the cross-ratio of four points</li></ul></div>
+<li>how many members there are (stated by a count, which is not itself a member)</li><li>the result of every sum, difference, product and quotient, in reduced form</li><li>which number changes nothing when added (0)</li><li>which number changes nothing when multiplied (1)</li><li>which pairs are one ratio, and how many ratios there are</li><li>the cross-ratio of four points</li></ul></div>
 <div class="s"><h3>Surplus</h3><ul>
-<li>order; a first and a last</li><li>betweenness; being next to</li><li>distance; near and far</li><li>angle; straightness</li><li>bigger and smaller</li><li>positive and negative; −1 and +4 as different things</li><li>the numerals themselves</li><li>which row of a table comes first</li><li>the sequence and choice of conditions</li><li>the whole numbers borrowed by the recipe, such as the 4 in 2 + 2 = 4 → 1</li>
+<li>order; a first and a last</li><li>betweenness; being next to</li><li>distance; near and far</li><li>angle; straightness</li><li>bigger and smaller</li><li>positive and negative; −1 and +4 as different things</li><li>the numerals themselves</li><li>the grid a table is written in, and which row comes first</li><li>the sequence and choice of conditions</li><li>the whole numbers borrowed by the recipe, such as the 4 in 2 + 2 = 4 → 1</li>
 <li>the names given to the points of the line</li></ul></div></div>
 <p>Solid border: what is there. Dashed border: what the showing added. The same two borders mark the cautions on the companion page.</p>
 <h2 id="between"><span class="n">7</span>Next-after and between</h2>
@@ -136,6 +137,22 @@ dl{display:grid;gap:10px}dt{font-weight:600}dd{margin:0;color:var(--ink)}dd+dt{m
 <div class="work"><span>from 0 to 2, adding 1: you pass 1</span><span>from 2 to 0, adding 1: you pass 3 and 4</span><span>from 0 to 2, adding 2: you pass nothing</span></div>
 <p>The bare word "between" hides those three choices. That is why it belongs to the paper.</p>
 <h2 id="pinned"><span class="n">8</span>Pinned down exactly</h2>
+<h3>What the supply consists of</h3>
+<p>It is natural to picture the numbers as already there, complete, with the tables then reporting things about them. That picture is the wrong way round.</p>
+<figure><div class="grades"><div><em>Not this:</em><span class="no">three numbers, already there</span><em>→</em><span class="no">two tables that report on them</span></div></div>
+<div class="nest"><div><b>The supply</b></div><div class="in"><b>Three members</b><small>told apart only by the facts</small></div><div class="in"><b>Eighteen facts of combining</b><small>nine sums, nine products</small></div></div>
+<div class="mid">is shown by<br>↓</div>
+<div class="grades"><div><span class="no">The tables: a showing</span><em>adds the grid, the order of rows, the marks</em></div></div>
+<figcaption><b>Members and facts.</b> The supply is the solid box: members and the facts of how they combine, neither coming first. The tables stand outside it. They are one way of writing the supply down.</figcaption></figure>
+<p>The supply of 3 has two parts that cannot be separated: three <b>members</b>, and the <b>facts</b> of how they combine. A fact is one statement that this member, combined with that member, gives this member. Here are all of them.</p>
+<div class="work"><span>0 + 0 = 0 &nbsp;&nbsp;&nbsp; 0 + 1 = 1 &nbsp;&nbsp;&nbsp; 0 + 2 = 2</span><span>1 + 0 = 1 &nbsp;&nbsp;&nbsp; 1 + 1 = 2 &nbsp;&nbsp;&nbsp; 1 + 2 = 0</span><span>2 + 0 = 2 &nbsp;&nbsp;&nbsp; 2 + 1 = 0 &nbsp;&nbsp;&nbsp; 2 + 2 = 1</span></div><div class="work"><span>0 × 0 = 0 &nbsp;&nbsp;&nbsp; 0 × 1 = 0 &nbsp;&nbsp;&nbsp; 0 × 2 = 0</span><span>1 × 0 = 0 &nbsp;&nbsp;&nbsp; 1 × 1 = 1 &nbsp;&nbsp;&nbsp; 1 × 2 = 2</span><span>2 × 0 = 0 &nbsp;&nbsp;&nbsp; 2 × 1 = 2 &nbsp;&nbsp;&nbsp; 2 × 2 = 1</span></div>
+<p>That list is the supply of 3. Take the facts away and what is left is three marks with nothing to tell them apart and nothing they do. They would not be numbers. So the facts are not <i>about</i> the members; they are what makes the members numbers.</p>
+<ul><li><b>An operation</b> is a rule that takes two members and gives back one. The nine sums are the operation of adding; the nine products are the operation of multiplying. So "three members and two operations" says the same as "three members and eighteen facts."</li>
+<li><b>Not on the list:</b> differences and quotients, which are the same two lists read backward ("0 − 1" asks which member plus 1 gives 0, and the line 2 + 1 = 0 answers it); anything unreduced; anything about position, order or size.</li>
+<li><b>A member's role</b> is its share of the list: how it combines with every member. The role of 2 is 2 + 0 = 2, 2 + 1 = 0, 2 + 2 = 1, 2 × 0 = 0, 2 × 1 = 2, 2 × 2 = 1. Nothing else about 2 exists in the supply.</li>
+<li><b>The count of facts</b> is twice the square of the size: 3 × 3 sums and 3 × 3 products. That square is the grid of pairs. An operation writes one member on each pair.</li></ul>
+<p>A table is this list arranged in a grid. Its content is supply; the grid, the order of its rows and the marks in it are surplus. Of all showings the tables add least, and they are still a showing.</p>
+<h3>The same supply in other marks</h3>
 <p>If every showing has surplus, is the supply itself vague? No. Here is a faithful showing of the supply of 3 in which even the numerals have been replaced.</p>
 <figure><div class="ops"><div><div class="cap">sums</div><table><tr><th>+</th><th>△</th><th>○</th><th>□</th></tr><tr><th>△</th><td>□</td><td>△</td><td>○</td></tr><tr><th>○</th><td>△</td><td>○</td><td>□</td></tr><tr><th>□</th><td>○</td><td>□</td><td>△</td></tr></table></div><div><div class="cap">products</div><table><tr><th>×</th><th>△</th><th>○</th><th>□</th></tr><tr><th>△</th><td>□</td><td>○</td><td>△</td></tr><tr><th>○</th><td>○</td><td>○</td><td>○</td></tr><tr><th>□</th><td>△</td><td>○</td><td>□</td></tr></table></div></div>
 <figcaption><b>The supply of 3 in other marks.</b> Which mark is which number can be worked out from the tables alone.</figcaption></figure>
@@ -149,8 +166,9 @@ dl{display:grid;gap:10px}dt{font-weight:600}dd{margin:0;color:var(--ink)}dd+dt{m
 <p>The companion page builds a line over the supply. Its points are ratios: groups of pairs. This section is about the labels put on those points.</p>
 <dl><dt>Number</dt><dd>A member of the supply. It takes part in arithmetic, and it is fixed by what it does: 0 changes nothing when added, 1 changes nothing when multiplied.</dd>
 <dt>Description</dt><dd>A piece of arithmetic that has a number as its result. In the supply of 5, "2 + 2," "0 − 1" and "−1" all describe the number 4. A description is not a further number.</dd>
-<dt>Name</dt><dd>A number lent to a point of the line as a label, by a rule. The point itself is not a number.</dd></dl>
-<p>So one numeral can appear in three roles: as a number, inside a description, or as a name. "−1" is only ever a description in a supply; no supply has it as a member.</p>
+<dt>Name</dt><dd>A number lent to a point of the line as a label, by a rule. The point itself is not a number.</dd>
+<dt>Count</dt><dd>An ordinary whole number saying how many: "the supply of 3 has 3 members," "its line has 4 points." A count is never reduced and is not a member of the supply.</dd></dl>
+<p>So one numeral can appear in four roles: as a number, inside a description, as a name, or as a count. "−1" is only ever a description in a supply; no supply has it as a member.</p>
 <figure><div class="lend"><div><b>0</b><i>used as a name</i><span>(1, 0)&nbsp; (2, 0)</span></div><div><b>1</b><i>used as a name</i><span>(1, 1)&nbsp; (2, 2)</span></div><div><b>2</b><i>used as a name</i><span>(1, 2)&nbsp; (2, 1)</span></div><div><em></em><i class="none">no name</i><span class="r0">(0, 1)&nbsp; (0, 2)</span></div></div><figcaption><b>Numbers lent as names, supply of 3.</b> Left: the three numbers. Right: the four points, each a group of pairs. The rule here is rise ÷ run. Three numbers, four points: one point gets no name.</figcaption></figure>
 <ul><li><b>What they belong to.</b> A number belongs to the supply. A name belongs to a point.</li>
 <li><b>Arithmetic.</b> Numbers can be added. Points cannot.</li>
@@ -205,6 +223,16 @@ dl{display:grid;gap:10px}dt{font-weight:600}dd{margin:0;color:var(--ink)}dd+dt{m
 <figure><div class="grades"><div><span>More conditions stated</span><em>→</em><span>fewer things fit</span><em>(governs shortfall)</em></div>
 <div><span>More redrawings allowed</span><em>→</em><span>fewer features are real</span><em>(governs surplus)</em></div></div>
 <figcaption>The second row is familiar from drawing. Allow only sliding, turning and flipping a figure, and distance and angle survive. Allow projecting it as well, and they do not; straightness and the cross-ratio do.</figcaption></figure>
+<h3>One move, made three times</h3>
+<p>Scale drawing, projection and the supply each make the same move: decide what to stop caring about, then see what is still standing. Each step declares more of the picture to be surplus.</p>
+<div class="scroll"><table class="cmp3"><thead><tr><th>Step</th><th>Dropped (surplus)</th><th>Still standing</th></tr></thead><tbody>
+<tr><td>Scale drawing, 1:100</td><td>Actual size</td><td>Ratios of lengths, angles, shape</td></tr>
+<tr><td>Projection</td><td>Lengths, ratios of lengths, angles, parallels</td><td>Straight lines, which points lie on which lines, the cross-ratio</td></tr>
+<tr><td>The supply</td><td>Order, "between," large and small, continuity</td><td>Adding, subtracting, multiplying, dividing, and the facts of how they combine</td></tr>
+</tbody></table></div>
+<ul><li><b>Scale.</b> A room 4 m by 6 m is drawn 4 cm by 6 cm. The metres are gone; the 2 : 3 survives.</li>
+<li><b>Projection.</b> Evenly spaced fence posts crowd toward the horizon in a perspective. Their spacing is no longer even, so the ratios of lengths are gone too. What survives is the cross-ratio of any four posts.</li>
+<li><b>Supply.</b> In a supply of 7 nothing is between anything. But the cross-ratio is built only from subtracting, multiplying and dividing, and those still work, so it survives again.</li></ul>
 <h3>The mirror</h3>
 <p>A swap of two roles that leaves every true statement true. <b>Wherever such a swap exists, the difference between the two roles is surplus.</b></p>
 <p>In the supply of 5, swap each number with its negative: 0 ↔ 0, 1 ↔ 4, 2 ↔ 3.</p>
