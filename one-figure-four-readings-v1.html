@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One figure, four readings</title>
+<style>
+  :root { --paper:#faf8f3; --ink:#1f1f1f; --soft:#6b6b6b; --rule:#d9d4c7;
+          --c1:#b45309; --c2:#15803d; --c3:#7e22ce; --harm:#b91c1c; --fano:#1d4ed8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+         font:17px/1.55 Georgia, "Times New Roman", serif; }
+  main { max-width:760px; margin:0 auto; padding:20px 16px 60px; }
+  h1 { font-size:1.7em; line-height:1.2; margin:.2em 0 .1em; }
+  h2 { font-size:1.2em; margin:1.8em 0 .4em; padding-top:.6em; border-top:1px solid var(--rule); }
+  p { margin:.6em 0; }
+  .sub { color:var(--soft); margin:0 0 .6em; }
+  .status { font-size:.9em; color:var(--soft); border-left:3px solid var(--rule); padding-left:10px; }
+  canvas { display:block; width:100%; background:#fff; border:1px solid var(--rule); border-radius:4px; touch-action:none; }
+  #flat { touch-action:auto; }
+  .cap { font-size:.86em; color:var(--soft); margin:.35em 0 1em; }
+  .panel { background:#fff; border:1px solid var(--rule); border-radius:4px; padding:10px 12px; margin:10px 0; }
+  .panel label { display:block; padding:7px 0; font-size:.98em; }
+  .panel input[type=checkbox], .panel input[type=radio] { width:20px; height:20px; vertical-align:-4px; margin-right:8px; }
+  .pairs { margin:2px 0 6px 30px; font-size:.93em; }
+  .pairs label { display:inline-block; margin-right:14px; padding:4px 0; }
+  .sl { display:flex; align-items:center; gap:10px; padding:6px 0; font-size:.93em; }
+  .sl span { flex:0 0 150px; }
+  .sl input { flex:1; height:28px; }
+  button { font:inherit; font-size:.93em; padding:7px 12px; margin:6px 8px 2px 0; background:#fff;
+           border:1px solid #999; border-radius:4px; color:var(--ink); }
+  #read { font-size:.95em; }
+  #read div { padding:3px 0; }
+  table { border-collapse:collapse; width:100%; font-size:.93em; margin:.6em 0; background:#fff; }
+  th, td { border:1px solid var(--rule); padding:6px 8px; text-align:left; vertical-align:top; }
+  th { background:#f1ede2; }
+  .k1 { color:var(--c1); } .k2 { color:var(--c2); } .k3 { color:var(--c3); }
+  .kh { color:var(--harm); } .kf { color:var(--fano); }
+  .tag { display:inline-block; font:600 .72em/1.6 Helvetica, Arial, sans-serif; letter-spacing:.04em;
+         text-transform:uppercase; padding:0 7px; border-radius:3px; border:1px solid currentColor; margin-right:6px; }
+  .thm { color:#14532d; } .thin { color:#92400e; }
+  dl { margin:.4em 0; } dt { font-weight:bold; margin-top:.7em; } dd { margin:0 0 0 1.2em; }
+  svg { display:block; width:100%; max-width:420px; margin:8px auto; background:#fff; border:1px solid var(--rule); border-radius:4px; }
+  code { font-size:.9em; }
+</style>
+</head>
+<body>
+<main>
+
+<p class="sub">Plate · v1 · 9 December 2026</p>
+<h1>One figure, four readings</h1>
+<p class="sub">A tetrahedron seen from an eye point, read as a perspective drawing, as three cross-slit rays, as a harmonic set, and as the seven-point plane.</p>
+<p class="status">Status. Every statement on this plate is a classical theorem unless section&nbsp;7 marks it otherwise. The statements were checked numerically by <code>check-one-figure-four-readings-v1.js</code>, which tests the same code that draws this page.</p>
+
+<h2>1. The instrument</h2>
+
+<canvas id="space" aria-label="Space view"></canvas>
+<p class="cap"><b>Space view.</b> Drag to turn it. It is drawn in parallel projection, and your viewpoint is not the eye of the figure: the eye of the figure is the dot labelled “eye”. A solid dot is a point in space. A ringed dot is a point on the glass.</p>
+
+<canvas id="flat" aria-label="Glass view"></canvas>
+<p class="cap"><b>Glass view.</b> The glass alone, seen flat from the side the eye is on. Everything drawn here lies on the glass.</p>
+
+<div class="panel">
+  <label><input type="checkbox" id="r1"> <b>Reading 1 · Perspective.</b> Four sight lines and the picture on the glass.</label>
+  <label><input type="checkbox" id="r2"> <b>Reading 2 · Cross-slit.</b> The ray from the eye that touches two opposite edge lines.</label>
+  <div class="pairs" id="pairs">
+    <label><input type="radio" name="pair" value="all" checked> all three</label>
+    <label class="k1"><input type="radio" name="pair" value="T1"> the ray to T1</label>
+    <label class="k2"><input type="radio" name="pair" value="T2"> the ray to T2</label>
+    <label class="k3"><input type="radio" name="pair" value="K"> the ray to K</label>
+  </div>
+  <label><input type="checkbox" id="r3"> <b>Reading 3 · Harmonic.</b> <span class="kh">The line through T1 and T2</span>, and the points E and J on it.</label>
+  <label><input type="checkbox" id="r4"> <b>Reading 4 · Seven-point plane.</b> Seven points, their triples, and <span class="kf">the line that is missing</span>.</label>
+</div>
+
+<div class="panel">
+  <div class="sl"><span>Eye, left to right</span><input type="range" id="ex" min="-1.2" max="1.2" step="0.01" value="0"></div>
+  <div class="sl"><span>Eye, down to up</span><input type="range" id="ey" min="-0.8" max="0.8" step="0.01" value="0"></div>
+  <button id="face">Turn to face the glass</button>
+  <button id="reset">Reset</button>
+</div>
+
+<div class="panel" id="read"></div>
+
+<h2>2. The figure</h2>
+<p>Three things are fixed before any reading starts.</p>
+<p><b>The tetrahedron.</b> Four points in space, S3, S4, S5 and S6, not all in one plane. They are its <b>corners</b>. Each two corners are joined by an <b>edge</b>, so there are six edges. The <b>edge line</b> of an edge is the whole straight line through its two corners, running on past both of them. In the space view an edge is drawn solid, and the rest of its edge line is drawn dashed where it is needed.</p>
+<p>Two edges are <b>opposite</b> when they share no corner. The six edges fall into three pairs of opposite edges:</p>
+<table>
+  <tr><th>Pair</th><th>One edge</th><th>The opposite edge</th></tr>
+  <tr><td class="k1">first</td><td>S4 S5</td><td>S6 S3</td></tr>
+  <tr><td class="k2">second</td><td>S4 S6</td><td>S5 S3</td></tr>
+  <tr><td class="k3">third</td><td>S4 S3</td><td>S5 S6</td></tr>
+</table>
+<p>The two edge lines of a pair never meet, and they are not parallel.</p>
+<p><b>The eye.</b> One point in space, on no edge line and in no face of the tetrahedron. The two sliders move it.</p>
+<p><b>The glass.</b> An upright plane between the eye and the tetrahedron. On this plate the eye is 2 units in front of it.</p>
+
+<h2>3. Reading 1 · Perspective</h2>
+<p>A <b>sight line</b> is a straight line from the eye to a point in space. The <b>image</b> of that point is where its sight line passes through the glass.</p>
+<p>The images of the corners S3, S4, S5, S6 are named T3, T4, T5, T6, number for number. The image of an edge line is a straight line on the glass. For example, the image of edge line S4 S5 is the line through T4 and T5, which this plate writes as “line T4 T5”.</p>
+<p>So the picture on the glass has four points and the six straight lines joining them, and no three of the four points lie on one line. That flat figure is the <b>complete quadrangle</b>.</p>
+
+<h2>4. Reading 2 · Cross-slit</h2>
+<p><span class="tag thm">Theorem</span> Take one pair of opposite edge lines. Through the eye there is exactly one straight line that meets both of them.</p>
+<p><b>Why.</b> The eye and the first edge line lie in one plane. The eye and the second edge line lie in another plane. The two planes both contain the eye, so they cross along one straight line through the eye. That line lies in the first plane, so it meets the first edge line. It lies in the second plane, so it meets the second edge line.</p>
+<p>That line is a <b>cross-slit ray</b>: the two edge lines are the two slits, and the ray passes through both. The points where it meets the two edge lines are its two <b>touch points</b>, drawn as small open squares. A touch point can fall on the dashed part of an edge line, beyond a corner.</p>
+<p><span class="tag thm">Theorem</span> The cross-slit ray passes through the glass at the point where the images of its two edge lines cross.</p>
+<p><b>Why.</b> The first plane cuts the glass along the image of the first edge line. The second plane cuts the glass along the image of the second. The ray lies in both planes, so it reaches the glass on both images at once.</p>
+<p>There are three pairs, so there are three cross-slit rays from the eye and three such crossing points on the glass. They are the <b>diagonal points</b> of the quadrangle:</p>
+<table>
+  <tr><th>Pair of opposite edge lines</th><th>Their images cross at</th></tr>
+  <tr><td class="k1">S4 S5 and S6 S3</td><td class="k1">T1, where line T4 T5 crosses line T6 T3</td></tr>
+  <tr><td class="k2">S4 S6 and S5 S3</td><td class="k2">T2, where line T4 T6 crosses line T5 T3</td></tr>
+  <tr><td class="k3">S4 S3 and S5 S6</td><td class="k3">K, where line T4 T3 crosses line T5 T6</td></tr>
+</table>
+
+<h2>5. Reading 3 · Harmonic</h2>
+<p>Draw the straight line through the diagonal points T1 and T2. Two lines of the quadrangle pass through the third diagonal point K: line T4 T3 and line T5 T6. Line T4 T3 crosses the line through T1 and T2 at a point named <b>E</b>. Line T5 T6 crosses it at a point named <b>J</b>.</p>
+<p><span class="tag thm">Theorem</span> The four points T1, T2, E, J are a harmonic set: their cross-ratio (T1, T2; E, J) is −1.</p>
+<p>Nothing was measured to get this. Move the eye with the sliders: all nine points on the glass shift, and the number under the instrument stays at −1.</p>
+<p>The same holds on the line through T1 and K, and on the line through T2 and K, each time using the two quadrangle lines through the remaining diagonal point. Those crossing points are not labelled on this plate, but the check script tests them.</p>
+
+<h2>6. Reading 4 · The seven-point plane</h2>
+<p>Count the points named so far, leaving E and J aside: four images T3, T4, T5, T6 and three diagonal points T1, T2, K. That is seven points. The six lines of the quadrangle each carry exactly three of them:</p>
+<table>
+  <tr><th>Line</th><th>The three points on it</th></tr>
+  <tr><td>line T4 T5</td><td>T4, T5, T1</td></tr>
+  <tr><td>line T6 T3</td><td>T6, T3, T1</td></tr>
+  <tr><td>line T4 T6</td><td>T4, T6, T2</td></tr>
+  <tr><td>line T5 T3</td><td>T5, T3, T2</td></tr>
+  <tr><td>line T4 T3</td><td>T4, T3, K</td></tr>
+  <tr><td>line T5 T6</td><td>T5, T6, K</td></tr>
+</table>
+<p>Each of T3, T4, T5, T6 lies on three of these lines. Each of T1, T2, K lies on only two. The seven-point plane needs seven lines with every point on three of them. So exactly one line is missing, and it would have to carry T1, T2 and K.</p>
+<p><b>The triples.</b> Give the four images the four simplest triples. The triples of the other points then follow from which lines they lie on.</p>
+<table>
+  <tr><th>Point</th><th>Triple</th><th>Point</th><th>Triple</th></tr>
+  <tr><td>T4</td><td>(1, 0, 0)</td><td>T1</td><td>(1, 1, 0)</td></tr>
+  <tr><td>T5</td><td>(0, 1, 0)</td><td>T2</td><td>(1, 0, 1)</td></tr>
+  <tr><td>T6</td><td>(0, 0, 1)</td><td>K</td><td>(0, 1, 1)</td></tr>
+  <tr><td>T3</td><td>(1, 1, 1)</td><td>E, J</td><td>(2, 1, 1) and (0, 1, −1)</td></tr>
+</table>
+<p>In this code, a third point lies on the line through two others exactly when its triple can be made by adding multiples of their two triples. Add the triples of T1 and T2, place by place:</p>
+<p style="text-align:center">(1, 1, 0) + (1, 0, 1) = (2, 1, 1)</p>
+<p><span class="tag thm">Theorem</span> <b>Over the real numbers</b>, (2, 1, 1) is the point E, and no sum of multiples of T1 and T2 gives K = (0, 1, 1). So T1, T2, K are never on one line, and the missing line cannot be drawn. <b>Over the numbers 0 and 1</b>, where 1 + 1 = 0, the 2 becomes 0 and the sum is (0, 1, 1), which is K. So T1, T2, K are on one line, and the figure closes into the seven-point plane.</p>
+<p>The whole difference between the two cases is that one number 2.</p>
+<p><b>Where the harmonic set goes.</b> In triples, E is T1 plus T2 and J is T1 minus T2. That plus-and-minus pairing is the harmonic relation written in code. Over 0 and 1, minus 1 is the same number as 1, so E and J both become (0, 1, 1): both fall onto K. The harmonic set T1, T2, E, J turns into the three points T1, T2, K of the missing line. A real drawing shows a harmonic set in the place where the seven-point plane has its seventh line.</p>
+
+<svg viewBox="0 0 420 330" role="img" aria-label="The seven-point plane in its usual drawing">
+  <g fill="none" stroke="#1f1f1f" stroke-width="1.6">
+    <line x1="210" y1="34" x2="52" y2="286"/><line x1="210" y1="34" x2="368" y2="286"/><line x1="52" y1="286" x2="368" y2="286"/>
+    <line x1="210" y1="34" x2="210" y2="286"/><line x1="52" y1="286" x2="289" y2="160"/><line x1="368" y1="286" x2="131" y2="160"/>
+  </g>
+  <circle cx="210" cy="202" r="84" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-dasharray="7 5"/>
+  <g fill="#1f1f1f">
+    <circle cx="210" cy="34" r="5"/><circle cx="52" cy="286" r="5"/><circle cx="368" cy="286" r="5"/><circle cx="210" cy="202" r="5"/>
+    <circle cx="131" cy="160" r="5"/><circle cx="289" cy="160" r="5"/><circle cx="210" cy="286" r="5"/>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f1f1f">
+    <text x="222" y="32">T4 (1,0,0)</text><text x="14" y="310">T5 (0,1,0)</text><text x="330" y="310">T6 (0,0,1)</text>
+    <text x="218" y="222">T3 (1,1,1)</text><text x="44" y="156">T1 (1,1,0)</text><text x="298" y="156">T2 (1,0,1)</text>
+    <text x="180" y="310">K (0,1,1)</text>
+  </g>
+</svg>
+<p class="cap"><b>The seven-point plane in its usual drawing</b>, with this plate's names. The six straight lines are the six lines of the quadrangle in the table above. The dashed blue circle is the seventh line, through T1, T2 and K. It is drawn as a circle because it cannot be drawn straight.</p>
+
+<p><b>A note on the code.</b> The plate “The tile in space” gives K the triple (1, 1, 2), and this plate gives it (0, 1, 1). Both are right. A triple depends on which four points are handed the four simplest triples. There the floor grid decides; here the four images do. The figure and its lines are the same, and the 2 appears in both.</p>
+
+<h2>7. What is proved, and where the readings are thin</h2>
+<p><span class="tag thm">Theorem</span> Everything in sections 3 to 6. These are results of nineteenth-century projective geometry. None is new.</p>
+<p><span class="tag thin">Thin</span> <b>Cross-slit.</b> The figure holds three cross-slit rays, one for each pair of slits, all through the one eye. A cross-slit projection sends a ray through every point of a scene. The figure shows the rule that makes one ray. It does not show a camera.</p>
+<p><span class="tag thin">Thin</span> <b>Seven-point plane.</b> On real paper the seventh line is never straight. A real drawing shows which points lie on which lines for six of the seven lines, and it shows a harmonic set where the seventh would be.</p>
+<p><span class="tag thm">Theorem</span> <b>The flat case.</b> Press the four corners into one plane, such as a floor, and the tetrahedron becomes a four-sided tile. Readings 1, 3 and 4 are unchanged. Reading 2 changes, because opposite edge lines now meet or are parallel. If they meet, the ray from the eye goes to their meeting point. If they are parallel, the ray from the eye runs parallel to them, and where it meets the glass is their vanishing point. That is the plate “The tile in space”, and it is why this plate reuses its names T1, T2, K, E, J.</p>
+
+<h2>8. Terms</h2>
+<dl>
+  <dt>Corner</dt><dd>One of the four points S3, S4, S5, S6 of the tetrahedron.</dd>
+  <dt>Edge</dt><dd>The straight stretch between two corners. There are six.</dd>
+  <dt>Edge line</dt><dd>The whole straight line through two corners, running on past both.</dd>
+  <dt>Opposite</dt><dd>Two edges, or two edge lines, of the tetrahedron that share no corner.</dd>
+  <dt>Glass</dt><dd>The upright plane between the eye and the tetrahedron, on which the picture is made. Also called the picture plane.</dd>
+  <dt>Sight line</dt><dd>A straight line from the eye to a point in space.</dd>
+  <dt>Image</dt><dd>Of a point: where its sight line passes through the glass. Tn is the image of Sn.</dd>
+  <dt>Complete quadrangle</dt><dd>Four points in a plane, no three on one line, together with the six straight lines joining them.</dd>
+  <dt>Diagonal point</dt><dd>A point where two lines of a complete quadrangle cross, other than at one of its four points. There are three: T1, T2, K.</dd>
+  <dt>Cross-slit ray</dt><dd>A straight line that meets two given lines, the slits, which do not meet each other. On this plate: the one such line through the eye, for a pair of opposite edge lines.</dd>
+  <dt>Touch point</dt><dd>A point where a cross-slit ray meets one of its two slits.</dd>
+  <dt>Harmonic set</dt><dd>Four points A, B, C, D on one line whose cross-ratio (A, B; C, D) is −1. The cross-ratio is (AC ÷ BC) ÷ (AD ÷ BD), with distances taken as signed lengths along the line.</dd>
+  <dt>Triple</dt><dd>Three numbers (x, y, z), not all 0, naming one point of a plane. Triples that differ by a nonzero factor name the same point.</dd>
+  <dt>Seven-point plane</dt><dd>The projective plane whose coordinates are the numbers 0 and 1 with 1 + 1 = 0. Seven points, seven lines, three points on each line, three lines through each point. Also called the Fano plane.</dd>
+</dl>
+
+</main>
+
+<script>
+// CORE-BEGIN
+var CORE = (function () {
+  var sub = function (a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; };
+  var add = function (a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; };
+  var mul = function (a, k) { return [a[0] * k, a[1] * k, a[2] * k]; };
+  var dot = function (a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; };
+  var cross = function (a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; };
+
+  // The glass is the plane z = 0. The eye has z < 0. The tetrahedron has z > 0.
+  var DEFAULT = {
+    eye: [0, 0, -2],
+    S: { S3: [1.12, -0.62, 1.2], S4: [-0.45, 3.55, 2.6], S5: [-4.0, -2.5, 2.0], S6: [4.25, -2.6, 3.0] }
+  };
+  var GLASS = { x0: -3.2, x1: 3.2, y0: -2.0, y1: 2.0 };
+  var PAIRS = [
+    { name: 'T1', a: ['S4', 'S5'], b: ['S6', 'S3'] },
+    { name: 'T2', a: ['S4', 'S6'], b: ['S5', 'S3'] },
+    { name: 'K',  a: ['S4', 'S3'], b: ['S5', 'S6'] }
+  ];
+
+  // Image of a point of space: where its sight line passes through the glass.
+  function project(eye, P) {
+    var t = (0 - eye[2]) / (P[2] - eye[2]);
+    return [eye[0] + t * (P[0] - eye[0]), eye[1] + t * (P[1] - eye[1])];
+  }
+  // A line of the glass through two points, as (a, b, c) with a x + b y + c = 0.
+  function line2(p, q) { return [p[1] - q[1], q[0] - p[0], p[0] * q[1] - p[1] * q[0]]; }
+  // Where two lines of the glass cross; null if they are parallel.
+  function meet2(l, m) {
+    var x = l[1] * m[2] - l[2] * m[1], y = l[2] * m[0] - l[0] * m[2], w = l[0] * m[1] - l[1] * m[0];
+    var size = Math.abs(x) + Math.abs(y);
+    if (Math.abs(w) <= 1e-12 * (size + 1)) return null;
+    return [x / w, y / w];
+  }
+  // Where the line (eye, direction d) comes nearest the line (A, B).
+  // "gap" is the distance between the two lines there; it is 0 when they meet.
+  function touch(eye, d, A, B) {
+    var e = sub(B, A), r = sub(A, eye);
+    var dd = dot(d, d), de = dot(d, e), ee = dot(e, e), dr = dot(d, r), er = dot(e, r);
+    var den = dd * ee - de * de;
+    if (Math.abs(den) < 1e-14) return null;
+    var t = (dr * ee - er * de) / den, u = (dr * de - er * dd) / den;
+    var onRay = add(eye, mul(d, t)), onEdge = add(A, mul(e, u));
+    var g = sub(onRay, onEdge);
+    return { t: t, u: u, point: onEdge, gap: Math.sqrt(dot(g, g)) };
+  }
+  // The one line through the eye that meets line (A, B) and line (C, D).
+  function transversal(eye, A, B, C, D) {
+    var n1 = cross(sub(A, eye), sub(B, eye));   // normal of the plane (eye, A, B)
+    var n2 = cross(sub(C, eye), sub(D, eye));   // normal of the plane (eye, C, D)
+    var d = cross(n1, n2);                      // the two planes cross along this direction
+    var glass = null;
+    if (Math.abs(d[2]) > 1e-14) { var t = (0 - eye[2]) / d[2]; glass = [eye[0] + t * d[0], eye[1] + t * d[1]]; }
+    return { dir: d, touchA: touch(eye, d, A, B), touchB: touch(eye, d, C, D), glass: glass };
+  }
+  // Cross-ratio (A, B; C, D) of four points on one line of the glass:
+  // (AC / BC) / (AD / BD), with signed lengths along the line.
+  function crossRatio(A, B, C, D) {
+    var ux = B[0] - A[0], uy = B[1] - A[1], n = ux * ux + uy * uy;
+    var s = function (P) { return ((P[0] - A[0]) * ux + (P[1] - A[1]) * uy) / n; };
+    var a = 0, b = 1, c = s(C), d = s(D);
+    return ((c - a) / (c - b)) / ((d - a) / (d - b));
+  }
+  // Everything on the glass, from the eye and the four corners.
+  function figure(eye, S) {
+    var f = { T3: project(eye, S.S3), T4: project(eye, S.S4), T5: project(eye, S.S5), T6: project(eye, S.S6) };
+    f.T1 = meet2(line2(f.T4, f.T5), line2(f.T6, f.T3));
+    f.T2 = meet2(line2(f.T4, f.T6), line2(f.T5, f.T3));
+    f.K  = meet2(line2(f.T4, f.T3), line2(f.T5, f.T6));
+    f.E = null; f.J = null; f.cr = null;
+    if (f.T1 && f.T2) {
+      var h = line2(f.T1, f.T2);
+      f.E = meet2(h, line2(f.T4, f.T3));
+      f.J = meet2(h, line2(f.T5, f.T6));
+      if (f.E && f.J) f.cr = crossRatio(f.T1, f.T2, f.E, f.J);
+    }
+    f.rays = PAIRS.map(function (p) {
+      var r = transversal(eye, S[p.a[0]], S[p.a[1]], S[p.b[0]], S[p.b[1]]);
+      r.name = p.name; r.pair = p; return r;
+    });
+    return f;
+  }
+
+  // The code of section 6.
+  var TRIPLES = { T4: [1, 0, 0], T5: [0, 1, 0], T6: [0, 0, 1], T3: [1, 1, 1],
+                  T1: [1, 1, 0], T2: [1, 0, 1], K: [0, 1, 1], E: [2, 1, 1], J: [0, 1, -1] };
+  var SEVEN = ['T3', 'T4', 'T5', 'T6', 'T1', 'T2', 'K'];
+  var SIX_LINES = [['T4', 'T5', 'T1'], ['T6', 'T3', 'T1'], ['T4', 'T6', 'T2'],
+                   ['T5', 'T3', 'T2'], ['T4', 'T3', 'K'], ['T5', 'T6', 'K']];
+  var SEVENTH = ['T1', 'T2', 'K'];
+  function det3(a, b, c) {
+    return a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
+  }
+  function mod2(t) { return t.map(function (v) { return ((v % 2) + 2) % 2; }); }
+
+  return { sub: sub, add: add, mul: mul, dot: dot, cross: cross, DEFAULT: DEFAULT, GLASS: GLASS, PAIRS: PAIRS,
+           project: project, line2: line2, meet2: meet2, touch: touch, transversal: transversal,
+           crossRatio: crossRatio, figure: figure, TRIPLES: TRIPLES, SEVEN: SEVEN, SIX_LINES: SIX_LINES,
+           SEVENTH: SEVENTH, det3: det3, mod2: mod2 };
+})();
+// CORE-END
+
+(function () {
+  var C = CORE, G = C.GLASS;
+  var COL = { ink: '#1f1f1f', soft: '#8a8a8a', faint: '#c9c4b8', T1: '#b45309', T2: '#15803d', K: '#7e22ce',
+              harm: '#b91c1c', fano: '#1d4ed8', glass: 'rgba(120,170,200,0.13)', glassEdge: '#7fa3b8' };
+  var VIEW0 = { yaw: 1.08, pitch: -0.36 };
+  var st = { yaw: VIEW0.yaw, pitch: VIEW0.pitch, eye: C.DEFAULT.eye.slice(), r1: false, r2: false, r3: false, r4: false, pair: 'all' };
+  var S = C.DEFAULT.S;
+  var CENTRE = [0, 0.3, 0.9];
+  var $ = function (id) { return document.getElementById(id); };
+  var space = $('space'), flat = $('flat');
+
+  function fit(cv, ratio) {
+    var w = cv.clientWidth, h = Math.round(w * ratio), dpr = window.devicePixelRatio || 1;
+    cv.style.height = h + 'px'; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function onGlass(p) { return p && p[0] >= G.x0 && p[0] <= G.x1 && p[1] >= G.y0 && p[1] <= G.y1; }
+  // Clip the whole line through p and q to the glass rectangle.
+  function clipLine(p, q) {
+    var dx = q[0] - p[0], dy = q[1] - p[1], t0 = -1e9, t1 = 1e9;
+    var edges = [[-dx, p[0] - G.x0], [dx, G.x1 - p[0]], [-dy, p[1] - G.y0], [dy, G.y1 - p[1]]];
+    for (var i = 0; i < 4; i++) {
+      var a = edges[i][0], b = edges[i][1];
+      if (Math.abs(a) < 1e-12) { if (b < 0) return null; continue; }
+      var r = b / a;
+      if (a < 0) { if (r > t0) t0 = r; } else { if (r < t1) t1 = r; }
+    }
+    if (t0 >= t1) return null;
+    return [[p[0] + t0 * dx, p[1] + t0 * dy], [p[0] + t1 * dx, p[1] + t1 * dy]];
+  }
+  function label(ctx, text, x, y, color, size) {
+    ctx.font = (size || 13) + 'px Helvetica, Arial, sans-serif';
+    ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(255,255,255,0.92)'; ctx.lineJoin = 'round';
+    ctx.strokeText(text, x, y); ctx.fillStyle = color || COL.ink; ctx.fillText(text, x, y);
+  }
+  function dot2(ctx, x, y, r, color, ringed) {
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832);
+    if (ringed) { ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = color; ctx.stroke(); }
+    else { ctx.fillStyle = color; ctx.fill(); }
+  }
+  function seg(ctx, a, b, color, width, dash) {
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]);
+  }
+
+  // What the readings put on the glass, shared by both views.
+  function glassItems(f) {
+    var lines = [], pts = [], any = st.r1 || st.r2 || st.r3 || st.r4;
+    if (!any) return { lines: lines, pts: pts };
+    var full = st.r2 || st.r3 || st.r4;
+    var six = [['T4', 'T5', 'T1'], ['T6', 'T3', 'T1'], ['T4', 'T6', 'T2'], ['T5', 'T3', 'T2'], ['T4', 'T3', 'K'], ['T5', 'T6', 'K']];
+    six.forEach(function (l) {
+      if (full) {
+        var col = COL.soft, w = 1;
+        if (st.r2 && (st.pair === 'all' || st.pair === l[2])) { col = COL[l[2]]; w = 1.6; }
+        if (st.r3 && l[2] === 'K') { w = Math.max(w, 1.8); if (!st.r2) col = COL.ink; }
+        var c = clipLine(f[l[0]], f[l[1]]);
+        if (c) lines.push({ a: c[0], b: c[1], color: col, width: w });
+      }
+      lines.push({ a: f[l[0]], b: f[l[1]], color: COL.ink, width: 2, clip: true });
+    });
+    if (st.r3 && f.T1 && f.T2) {
+      var h = clipLine(f.T1, f.T2);
+      if (h) lines.push({ a: h[0], b: h[1], color: COL.harm, width: 2.6 });
+    }
+    if (st.r4 && f.T1 && f.T2 && f.K) {
+      [['T1', 'T2'], ['T2', 'K'], ['K', 'T1']].forEach(function (p) {
+        lines.push({ a: f[p[0]], b: f[p[1]], color: COL.fano, width: 2.2, dash: [7, 5], clip: true });
+      });
+    }
+    ['T3', 'T4', 'T5', 'T6'].forEach(function (n) { pts.push({ n: n, p: f[n], color: COL.ink }); });
+    if (full) ['T1', 'T2', 'K'].forEach(function (n) {
+      var on = st.r4 || st.r3 || (st.r2 && (st.pair === 'all' || st.pair === n));
+      if (on && f[n]) pts.push({ n: n, p: f[n], color: st.r2 ? COL[n] : (st.r4 ? COL.fano : COL.ink) });
+    });
+    if (st.r3) ['E', 'J'].forEach(function (n) { if (f[n]) pts.push({ n: n, p: f[n], color: COL.harm }); });
+    return { lines: lines, pts: pts };
+  }
+  // Keep a segment only where it lies on the glass rectangle.
+  function clipSeg(a, b) {
+    var c = clipLine(a, b); if (!c) return null;
+    var dx = b[0] - a[0], dy = b[1] - a[1], n = dx * dx + dy * dy; if (n < 1e-18) return null;
+    var s = function (p) { return ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / n; };
+    var lo = Math.max(0, Math.min(s(c[0]), s(c[1]))), hi = Math.min(1, Math.max(s(c[0]), s(c[1])));
+    if (lo >= hi) return null;
+    return [[a[0] + lo * dx, a[1] + lo * dy], [a[0] + hi * dx, a[1] + hi * dy]];
+  }
+
+  var OFF = { T3: [-12, 22], T4: [-8, -11], T5: [-26, 20], T6: [-2, 24], T1: [-22, -12], T2: [10, -11], K: [-22, 22], E: [-14, 24], J: [-6, -12] };
+
+  function drawFlat(f) {
+    var o = fit(flat, (G.y1 - G.y0) / (G.x1 - G.x0)), ctx = o.ctx, w = o.w, h = o.h;
+    var sx = w / (G.x1 - G.x0), sy = h / (G.y1 - G.y0);
+    var P = function (p) { return [(p[0] - G.x0) * sx, (G.y1 - p[1]) * sy]; };
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = 'rgba(120,170,200,0.10)'; ctx.fillRect(0, 0, w, h);
+    var it = glassItems(f);
+    if (!it.pts.length) { label(ctx, 'The glass is empty. Switch on a reading.', 14, 26, COL.soft, 14); return; }
+    it.lines.forEach(function (l) {
+      var a = l.a, b = l.b;
+      if (l.clip) { var c = clipSeg(a, b); if (!c) return; a = c[0]; b = c[1]; }
+      seg(ctx, P(a), P(b), l.color, l.width, l.dash);
+    });
+    it.pts.forEach(function (q) {
+      if (!onGlass(q.p)) return;
+      var s = P(q.p), off = OFF[q.n];
+      dot2(ctx, s[0], s[1], 5, q.color, true);
+      var text = q.n;
+      if (st.r4 && C.TRIPLES[q.n]) text += ' (' + C.TRIPLES[q.n].join(',').replace('-', '−') + ')';
+      var tx = s[0] + off[0], ty = s[1] + off[1];
+      if (off[0] < 0 && text.length > 2) tx -= ctx.measureText(text).width - 14;
+      label(ctx, text, Math.max(3, Math.min(w - 8 * text.length, tx)), Math.max(14, Math.min(h - 5, ty)), q.color, 14);
+    });
+  }
+
+  function drawSpace(f) {
+    var o = fit(space, 0.86), ctx = o.ctx, w = o.w, h = o.h;
+    var scale = w / 12.6, cx = w * 0.47, cy = h * 0.5;
+    var cyw = Math.cos(st.yaw), syw = Math.sin(st.yaw), cp = Math.cos(st.pitch), sp = Math.sin(st.pitch);
+    var P = function (p) {
+      var x = p[0] - CENTRE[0], y = p[1] - CENTRE[1], z = p[2] - CENTRE[2];
+      var x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw;
+      var y2 = y * cp - z1 * sp;
+      return [cx + scale * x1, cy - scale * y2];
+    };
+    var viewerOnEyeSide = cp * cyw > 0;
+    var back = [], front = [], onG = [];
+    var g3 = function (p) { return [p[0], p[1], 0]; };
+    // Put a segment of space into the list for its side of the glass, cutting it at the glass.
+    function segment(A, B, color, width, dash) {
+      var put = function (a, b) {
+        var m = (a[2] + b[2]) / 2;
+        (m > 0 ? back : front).push(function () { seg(ctx, P(a), P(b), color, width, dash); });
+      };
+      if ((A[2] > 1e-9 && B[2] < -1e-9) || (A[2] < -1e-9 && B[2] > 1e-9)) {
+        var t = A[2] / (A[2] - B[2]), M = C.add(A, C.mul(C.sub(B, A), t));
+        put(A, M); put(M, B);
+      } else put(A, B);
+    }
+    function point(p, name, color, off, size, square) {
+      var list = Math.abs(p[2]) < 1e-9 ? onG : (p[2] > 0 ? back : front);
+      list.push(function () {
+        var s = P(p);
+        if (square) { ctx.fillStyle = '#fff'; ctx.fillRect(s[0] - 4, s[1] - 4, 8, 8); ctx.lineWidth = 1.8; ctx.strokeStyle = color; ctx.strokeRect(s[0] - 4, s[1] - 4, 8, 8); }
+        else dot2(ctx, s[0], s[1], 4.5, color, Math.abs(p[2]) < 1e-9);
+        if (name) label(ctx, name, s[0] + off[0], s[1] + off[1], color, size || 13);
+      });
+    }
+
+    // The tetrahedron.
+    var E6 = [['S4', 'S5', 'T1'], ['S6', 'S3', 'T1'], ['S4', 'S6', 'T2'], ['S5', 'S3', 'T2'], ['S4', 'S3', 'K'], ['S5', 'S6', 'K']];
+    E6.forEach(function (e) {
+      var lit = st.r2 && (st.pair === 'all' || st.pair === e[2]);
+      segment(S[e[0]], S[e[1]], lit ? COL[e[2]] : COL.ink, lit ? 3 : 2);
+    });
+    var SOFF = { S3: [8, -8], S4: [8, -8], S5: [-24, 16], S6: [9, 15] };
+    ['S3', 'S4', 'S5', 'S6'].forEach(function (n) { point(S[n], n, COL.ink, SOFF[n], 14); });
+    point(st.eye, 'eye', COL.ink, [-12, 20], 14);
+
+    // Reading 1: the four sight lines.
+    if (st.r1) ['S3', 'S4', 'S5', 'S6'].forEach(function (n) { segment(st.eye, S[n], COL.soft, 1.1); });
+
+    // Reading 2: the cross-slit rays, their touch points, and the dashed parts of the edge lines.
+    if (st.r2) f.rays.forEach(function (r) {
+      if (!(st.pair === 'all' || st.pair === r.name)) return;
+      if (!r.touchA || !r.touchB || !r.glass) return;
+      var col = COL[r.name];
+      var far = [st.eye, g3(r.glass), r.touchA.point, r.touchB.point];
+      var dir = r.dir, n = Math.sqrt(C.dot(dir, dir));
+      var ts = far.map(function (p) { return C.dot(C.sub(p, st.eye), dir) / n; });
+      var lo = Math.min.apply(null, ts), hi = Math.max.apply(null, ts);
+      var u = C.mul(dir, 1 / n);
+      segment(C.add(st.eye, C.mul(u, lo - 0.35)), C.add(st.eye, C.mul(u, hi + 0.35)), col, 2.2);
+      [[r.pair.a, r.touchA], [r.pair.b, r.touchB]].forEach(function (x) {
+        var A = S[x[0][0]], B = S[x[0][1]], uu = x[1].u;
+        if (uu < 0) segment(C.add(A, C.mul(C.sub(B, A), uu - 0.08)), A, col, 1.5, [5, 4]);
+        if (uu > 1) segment(B, C.add(A, C.mul(C.sub(B, A), uu + 0.08)), col, 1.5, [5, 4]);
+        point(x[1].point, null, col, [0, 0], 12, true);
+      });
+    });
+
+    // The glass and what lies on it.
+    var it = glassItems(f);
+    it.lines.forEach(function (l) {
+      var a = l.a, b = l.b;
+      if (l.clip) { var c = clipSeg(a, b); if (!c) return; a = c[0]; b = c[1]; }
+      onG.push(function () { seg(ctx, P(g3(a)), P(g3(b)), l.color, l.width, l.dash); });
+    });
+    it.pts.forEach(function (q) { if (onGlass(q.p)) point(g3(q.p), q.n, q.color, [7, -7], 12); });
+
+    ctx.clearRect(0, 0, w, h);
+    var paintGlass = function () {
+      var c = [[G.x0, G.y0, 0], [G.x1, G.y0, 0], [G.x1, G.y1, 0], [G.x0, G.y1, 0]].map(P);
+      ctx.beginPath(); ctx.moveTo(c[0][0], c[0][1]); for (var i = 1; i < 4; i++) ctx.lineTo(c[i][0], c[i][1]); ctx.closePath();
+      ctx.fillStyle = COL.glass; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = COL.glassEdge; ctx.stroke();
+      label(ctx, 'glass', c[3][0] + 6, c[3][1] + 16, COL.glassEdge, 12);
+    };
+    var run = function (list) { list.forEach(function (fn) { fn(); }); };
+    if (viewerOnEyeSide) { run(back); paintGlass(); run(onG); run(front); }
+    else { run(front); paintGlass(); run(onG); run(back); }
+  }
+
+  function readout(f) {
+    var out = [], fmt = function (v) { return (Math.abs(v) < 5e-4 ? 0 : v).toFixed(3).replace('-', '−'); };
+    if (!(st.r1 || st.r2 || st.r3 || st.r4)) out.push('No reading is switched on. The space view shows only the figure: the tetrahedron, the eye and the glass.');
+    if (st.r2) out.push('Cross-slit: each ray from the eye meets both edge lines of its pair, and lands on the glass at T1, T2 or K.');
+    if (st.r3) {
+      if (f.cr === null || !isFinite(f.cr)) out.push('Harmonic: at this eye position E or J is too far away to compute. Move the eye a little.');
+      else out.push('Harmonic: cross-ratio (T1, T2; E, J) = <b>' + fmt(f.cr) + '</b>');
+    }
+    if (st.r4) out.push('Seven-point plane: are T1, T2, K on one line? Over the real numbers: <b>no</b> (the dashed blue triangle is not flat). Over 0 and 1: <b>yes</b>.');
+    var away = ['T1', 'T2', 'K', 'E', 'J'].filter(function (n) {
+      var shown = (n === 'E' || n === 'J') ? st.r3 : (st.r2 || st.r3 || st.r4);
+      return shown && f[n] && !onGlass(f[n]);
+    });
+    if (away.length) out.push('Beyond the frame of the glass at this eye position, so not drawn: ' + away.join(', ') + '. The statements still hold.');
+    $('read').innerHTML = out.map(function (s) { return '<div>' + s + '</div>'; }).join('');
+  }
+
+  function draw() { var f = C.figure(st.eye, S); drawSpace(f); drawFlat(f); readout(f); }
+
+  ['r1', 'r2', 'r3', 'r4'].forEach(function (id) { $(id).addEventListener('change', function () { st[id] = this.checked; draw(); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=pair]'), function (r) {
+    r.addEventListener('change', function () { st.pair = this.value; if (!st.r2) { st.r2 = true; $('r2').checked = true; } draw(); });
+  });
+  $('ex').addEventListener('input', function () { st.eye[0] = +this.value; draw(); });
+  $('ey').addEventListener('input', function () { st.eye[1] = +this.value; draw(); });
+  $('face').addEventListener('click', function () { st.yaw = 0; st.pitch = 0; draw(); });
+  $('reset').addEventListener('click', function () {
+    st.yaw = VIEW0.yaw; st.pitch = VIEW0.pitch; st.eye = C.DEFAULT.eye.slice(); $('ex').value = 0; $('ey').value = 0; draw();
+  });
+
+  var drag = null;
+  space.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY]; space.setPointerCapture(e.pointerId); e.preventDefault(); });
+  space.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    st.yaw -= (e.clientX - drag[0]) * 0.01; st.pitch -= (e.clientY - drag[1]) * 0.01;
+    st.pitch = Math.max(-1.5, Math.min(1.5, st.pitch)); drag = [e.clientX, e.clientY]; draw(); e.preventDefault();
+  });
+  var end = function () { drag = null; };
+  space.addEventListener('pointerup', end); space.addEventListener('pointercancel', end);
+  window.addEventListener('resize', draw);
+  draw();
+})();
+</script>
+</body>
+</html>
