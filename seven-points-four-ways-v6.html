@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven points, four ways</title>
+<style>
+  :root { --paper:#faf8f3; --ink:#1f1f1f; --soft:#6b6b6b; --rule:#d9d4c7; --live:#1d4ed8; --lamp:#f59e0b; --ring:#d97706; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.55 Georgia, "Times New Roman", serif; }
+  main { max-width:900px; margin:0 auto; padding:20px 16px 60px; }
+  h1 { font-size:1.7em; line-height:1.2; margin:.2em 0 .1em; }
+  h2 { font-size:1.2em; margin:1.8em 0 .4em; padding-top:.6em; border-top:1px solid var(--rule); }
+  h3 { font:600 1em/1.3 Helvetica, Arial, sans-serif; margin:0 0 6px; }
+  p { margin:.6em 0; }
+  .sub { color:var(--soft); margin:0 0 .6em; }
+  .status { font-size:.9em; color:var(--soft); border-left:3px solid var(--rule); padding-left:10px; }
+  .bar { position:sticky; top:0; z-index:5; background:var(--paper); padding:8px 0 6px; border-bottom:1px solid var(--rule); }
+  .btns { display:flex; flex-wrap:wrap; gap:8px; }
+  .btns button { font:15px Helvetica, Arial, sans-serif; min-width:74px; padding:9px 8px; background:#fff; color:var(--ink);
+                 border:1px solid #999; border-radius:5px; }
+  .btns button.on { border:2px solid var(--live); font-weight:600; padding:8px 7px; }
+  .btns.small { margin:0 0 6px; } .btns.small button { min-width:0; font-size:14px; padding:6px 10px; } .btns.small button.on { padding:5px 9px; }
+  #result { font-size:.98em; margin:8px 0 0; min-height:3.1em; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:14px; margin-top:14px; }
+  .panel { background:#fff; border:1px solid var(--rule); border-radius:5px; padding:10px 10px 8px; }
+  .panel svg { display:block; width:100%; height:auto; }
+  .cap { font-size:.86em; color:var(--soft); margin:.4em 0 0; min-height:5.2em; }
+  svg text { font-family:Helvetica, Arial, sans-serif; }
+  table { border-collapse:collapse; width:100%; font-size:.92em; margin:.6em 0; background:#fff; }
+  th, td { border:1px solid var(--rule); padding:6px 8px; text-align:left; vertical-align:top; }
+  th { background:#f1ede2; }
+  dl { margin:.4em 0; } dt { font-weight:bold; margin-top:.7em; } dd { margin:0 0 0 1.2em; }
+  code { font-size:.9em; }
+  .tag { display:inline-block; font:600 .72em/1.6 Helvetica, Arial, sans-serif; letter-spacing:.04em; text-transform:uppercase;
+         padding:0 7px; border-radius:3px; border:1px solid currentColor; margin-right:6px; }
+  .thm { color:#14532d; } .thin { color:#92400e; }
+</style>
+</head>
+<body>
+<main>
+
+<p class="sub">Plate · v6 · 11 December 2026</p>
+<h1>Seven points, four ways</h1>
+<p class="sub">One line of the seven-point plane, shown at the same moment as a perspective of a tile, as the usual circle drawing, as three staircase switches and as a gate made of transistors.</p>
+<p class="status">Status. Every statement on this plate is a classical theorem unless section 4 marks it otherwise. The plate was checked by <code>check-seven-points-four-ways-v6.js</code>, which tests the same code that draws this page.</p>
+
+<h2>1. The instrument</h2>
+<p>Choose two of the seven points, with the buttons or by tapping a point in either drawing. All four panels answer the same question: <b>which is the third point on the line through these two?</b> A second row of buttons, under the result, chooses which of the seven lines is read as the horizon.</p>
+
+<div class="bar">
+  <div class="btns" id="btns"></div>
+  <p id="result"></p>
+</div>
+
+<p style="margin:14px 0 6px"><b>Choose the horizon.</b> Any of the seven lines can be the horizon. Each button names a line by its three points.</p>
+<div class="btns small" id="hbtns"></div>
+
+<div class="grid">
+  <div class="panel"><h3>A · The tile under its horizon</h3><div id="pa"></div><p class="cap" id="ca"></p></div>
+  <div class="panel"><h3>B · The usual circle drawing</h3><div id="pb"></div><p class="cap" id="cb"></p></div>
+  <div class="panel"><h3>C · Three staircase switches</h3><div id="pc"></div><p class="cap" id="cc"></p></div>
+  <div class="panel"><h3>D · A transistor gate, two ways</h3><div class="btns small" id="dmode"></div><div class="btns small" id="dbtns"></div><div id="pd"></div><p class="cap" id="cd"></p></div>
+</div>
+
+<h2>2. How to read each panel</h2>
+
+<p><b>The bits.</b> Each point has a triple of 0s and 1s. It is written here as three bits, so that “101” is short for (1, 0, 1). The three positions in a triple are called its first, second and third <b>place</b>.</p>
+
+<p><b>Common to all four panels.</b> Your two points are blue. The third point is ringed in orange. A lamp that is lit stands for 1, and a dark lamp stands for 0.</p>
+
+<p><b>A · The tile under its horizon.</b> The seven-point plane read as a two-point perspective. With the first choice of horizon, the shaded figure is a tile with corners T4, T1, T3 and T2. The horizon carries three vanishing points: T5 and T6 for the two pairs of sides, and K for the diagonal T4 T3. Six lines are straight. The seventh, through T1, T2 and K, is drawn as an arc of the one circle through those three points.</p>
+
+<p><b>The horizon control.</b> It chooses which line of the plane is read as the horizon. The four points not on that line are then the tile. In both drawings a pale band marks the horizon and the tile is shaded.</p>
+<ul>
+  <li><b>Panel A keeps its shape and changes its names.</b> The horizon is always the line across the top and the tile is always below it. What changes is which point sits at which position. The line drawn as an arc changes too: it is called the <b>bent line</b>, and with the first choice of horizon it is T1, T2, K.</li>
+  <li><b>Panel B keeps its names and changes its marking.</b> No point moves. The band and the shading move to the chosen horizon and its tile.</li>
+</ul>
+<p>Under panel A is a test for the chosen horizon: a rule on the three bits that holds for the three points of the horizon and for no others.</p>
+
+<p><b>B · The usual circle drawing.</b> The same seven points and seven lines as they are usually drawn: a triangle, its three lines through the middle, and a circle. The circle is the same seventh line as the arc in panel A. The shaded kite T4, T1, T3, T2 is the tile of panel A, and the bottom side T5, K, T6 is its horizon.</p>
+
+<p><b>C · Three staircase switches.</b> One circuit for each place of the triple. In each circuit the left switch is set from your first point and the right switch from your second. A switch is 1 on its upper contact and 0 on its lower. The two wires between the switches cross without joining. The lamp is lit exactly when the two switches differ. The heavy blue line shows how far the current gets. The return wire is left out.</p>
+
+<p><b>D · A transistor gate, two ways.</b> The same sum, with transistors in place of hand switches. A transistor is a switch closed or opened by a control bit. There are two kinds: one closes when its control is 1, the other when its control is 0. Two buttons at the head of the panel choose how the gate is drawn.</p>
+
+<p><b>The idea: two routes.</b> This is the bare logic, and it matches the staircase part for part. All three places are shown. Each box is one transistor. A box marked “on 1” closes when its control bit is 1, and a box marked “on 0” closes when its control bit is 0. The current has two routes to the lamp. On each route the first box takes its control bit from your first point and the second box from your second point. The upper route is complete when the bits are 1 and 0, the lower when they are 0 and 1. When neither is complete the lamp is cut off. In this drawing a 0 is an absence of current.</p>
+
+<p><b>As built: four routes.</b> This is the gate the way a chip builds it, shown for one place of the triple at a time. Three small buttons choose the place, and a strip at the foot of the panel shows the lamps for all three. The output of a real gate has to work the control of the next transistor, so it must always be tied firmly to one of two voltages, called <b>high</b> (1) and <b>low</b> (0). It is never left unconnected. So the gate has two sets of routes:</p>
+<ul>
+  <li><b>Routes to high.</b> Two routes, each with two transistors of the kind that closes when its control is 0. One of these routes is complete when the two bits differ.</li>
+  <li><b>Routes to low.</b> Two routes, each with two transistors of the kind that closes when its control is 1. One of these routes is complete when the two bits match.</li>
+</ul>
+<p>In every case exactly one of the four routes is complete. The gate also needs the opposite of each bit, written “not-a” and “not-b”. Each is made by a small circuit called NOT, drawn as a box. A box on a route is one transistor, and above it is written the signal that controls it and that signal's value. A NOT box holds two transistors, so the circuit for one place has 12 transistors, and the three places together have 36. In this drawing a 0 is a voltage.</p>
+<p>In neither drawing are the boxes the engineer's symbols. The arrangement in “As built” is a standard one, called complementary or CMOS.</p>
+
+<h2>3. Compare and contrast</h2>
+
+<table>
+  <tr><th></th><th>A · Tile</th><th>B · Circle drawing</th><th>C · Staircase</th><th>D · Transistor gate</th></tr>
+  <tr><th>What a point is</th><td>a corner of the tile, or a vanishing point</td><td>a dot</td><td>three switch settings</td><td>three bits; as built, each with its opposite</td></tr>
+  <tr><th>What a line is</th><td>a side or diagonal run out to the horizon, or the horizon itself</td><td>a straight stroke, or the circle</td><td>three lamps</td><td>three lamps</td></tr>
+  <tr><th>How the third point is found</th><td>follow the line to where it meets another</td><td>follow the line to its third dot</td><td>read the three lamps</td><td>read the three lamps</td></tr>
+  <tr><th>What 1 + 1 = 0 looks like</th><td>two corners of the tile give a point on the horizon</td><td>the three middle dots share the circle</td><td>both switches up, lamp dark</td><td>the idea: both routes broken. As built: a route to low is complete</td></tr>
+  <tr><th>What works it</th><td>the eye</td><td>the eye</td><td>a hand</td><td>a voltage</td></tr>
+  <tr><th>What a 0 is</th><td>a triple's digit</td><td>a triple's digit</td><td>an absence: the lamp is cut off</td><td>the idea: an absence. As built: a voltage, the output tied to low</td></tr>
+  <tr><th>What it shows best</th><td>why the seventh line cannot be straight on paper</td><td>that all seven lines are alike</td><td>that a line is a sum</td><td>that the sum can be chained to another</td></tr>
+  <tr><th>What it adds that is not in the idea</th><td>order, distance, places between the dots, the bend of the arc</td><td>the same, and the roundness of the circle</td><td>wire lengths, the crossing on paper</td><td>the layout of the routes</td></tr>
+</table>
+
+<p><b>B is a more symmetrical view of A.</b> This is Kevin's observation. The kite shaded in panel B is the tile shaded in panel A, and the bottom side of the triangle is the horizon.</p>
+<p>It is exact. Four points fix a perspective view, so there is exactly one perspective change that carries T4, T5, T6 and T3 of panel A to the same four points of panel B. T1, T2 and K are each a crossing of lines through those four, so they are carried along. Panel B is another view of the same tile, taken from a position where the tile appears as a kite. Only the bent line is drawn differently, an arc in A and a full circle in B, and its shape claims nothing in either.</p>
+<p><b>What the symmetry buys, and what it hides.</b></p>
+<ul>
+  <li><b>In A the points have roles.</b> Three are on a horizon and four make a tile. The drawing can be read as a view of something, and that reading is what shows why the seventh line has to bend.</li>
+  <li><b>In B the roles are hidden.</b> The drawing looks the same after a third of a turn. The bottom side is no more “the horizon” than the other two sides. Turn the drawing, and each side in turn is the horizon, with a kite at the opposite corner.</li>
+</ul>
+<p><b>Seven choices of horizon.</b> Panel B still understates the symmetry. In the seven-point plane all seven lines are alike. Any one of them can be taken as the horizon, and the four points not on it are then the tile. That includes the three lines through the centre, and the circle. The horizon control shows each choice. With the circle T1, T2, K as horizon, the tile is T4, T5, T6 and T3, and in panel A the old horizon T5, K, T6 becomes the bent line. No drawing on paper shows all seven lines as equals. The symmetry belongs to the idea, and each drawing spends some of it to become readable.</p>
+<p><b>What stays and what changes when the horizon changes.</b> The seven points, their triples, the seven lines and all the lamps stay exactly as they were. Only the reading changes: which three points are called vanishing points, which four are called corners, and which line has to bend. So “horizon”, “tile” and “bent line” are not facts about the plane. They are facts about one way of drawing it.</p>
+
+<p><b>The three freedoms of a drawing.</b> A drawing of the seven-point plane is free in three ways. They are gathered here because the plate meets them in different sections.</p>
+<ol>
+  <li><b>The shape of the bent line.</b> Any curve will do, as long as it passes through its own three dots and through no other dot. The plate uses a circular arc.</li>
+  <li><b>Which line bends.</b> At least one line must bend. Any of the seven can be that one, with the other six drawn straight. The horizon control shows several of these cases in panel A.</li>
+  <li><b>Where the dots sit.</b> In a drawing with six straight lines, four dots can be placed freely: the four corners of the tile, with no three of them in one straight line and no two opposite sides parallel on the paper. The other three dots then follow, because each is where two straight lines already drawn cross. Panels A and B are two such placements.</li>
+</ol>
+<p>A drawing may also bend more lines than it has to, and then its dots are freer still. Three things are not free in any drawing: that there are seven dots, which three dots belong to each line, and that the seven lines cannot all be straight.</p>
+
+<p><b>Two zeros.</b> The sharpest contrast on this plate is Kevin's: <b>0 as an absence, against 0 as a voltage</b>.</p>
+<ul>
+  <li>In the staircase, and in “The idea”, a 0 is an absence. The path is open and the lamp is cut off. These circuits answer the question “when is the sum 1?”.</li>
+  <li>In “As built”, a 0 is delivered as firmly as a 1. A route closes that ties the output to low. This circuit answers the question “what is the sum?”.</li>
+</ul>
+<p>In the supply 0, 1 itself, 0 is not an absence. It is a number, as real as 1. So “The idea” is the purer drawing, with nothing in it but the sum, and “As built” is the closer match to the supply, where both answers are things.</p>
+
+<p><b>The four routes are the four rows of the addition table.</b></p>
+<table>
+  <tr><th>Row of the + table</th><th>Staircase, and “The idea”</th><th>“As built”</th></tr>
+  <tr><td>0 + 1 = 1</td><td>one wire, or one route, carries the current</td><td>first route to high is complete</td></tr>
+  <tr><td>1 + 0 = 1</td><td>the other wire, or the other route, carries it</td><td>second route to high is complete</td></tr>
+  <tr><td>1 + 1 = 0</td><td>nothing: the lamp is cut off</td><td>first route to low is complete</td></tr>
+  <tr><td>0 + 0 = 0</td><td>nothing: the lamp is cut off</td><td>second route to low is complete</td></tr>
+</table>
+<p>The staircase and “The idea” build the two rows whose answer is 1 and leave the other two to be read from a dark lamp. “As built” builds all four.</p>
+
+<p><b>Where C and D differ.</b> The staircase and “The idea” differ only in what works the switch: a hand, or a control bit. A staircase switch has one arm that rests on one of two contacts. In “The idea” that one switch has become two transistors, one of each kind, sharing a control bit. The staircase crosses its wires, and “The idea” keeps its wires straight and uses the “on 0” kind of transistor to make the swap. “As built” differs from both in the way just described: it delivers its 0.</p>
+
+<p><b>Where the drawings and the circuits differ.</b> A and B show which three points share a line. C and D calculate it. They always agree, because a line of this plane is three triples that add up to 000.</p>
+
+<p><b>The third lamp separates places from directions.</b> This holds for the first choice of horizon, T5, K, T6. A triple ending in 1 is a corner of the tile. A triple ending in 0 is a vanishing point. Two corners both end in 1, so their third lamp is dark and their third point is on the horizon. A corner and a vanishing point give a lit third lamp, and their third point is another corner. Each other horizon has its own rule in place of “ends in 0”, and it is given under panel A.</p>
+
+<h2>4. What is drawn, and what is left out</h2>
+
+<p><span class="tag thm">Theorem</span> The seven points with their triples, the seven lines, and the rule that the third point on a line is the sum of the other two, place by place, in the supply 0, 1.</p>
+<p><span class="tag thm">Theorem</span> That the staircase circuit of panel C, and “The idea” of panel D, light their lamp exactly when their two bits differ. That “As built” ties its output to high exactly when its two bits differ and to low exactly when they match.</p>
+<p><span class="tag thm">Theorem</span> That one perspective change carries the seven points of panel A to the seven points of panel B. The check script finds that change from four of the points and confirms it for the other three.</p>
+<p><span class="tag thm">Theorem</span> That any of the seven lines can be taken as the horizon. For each choice the plate renames the seven positions of panel A, and the renaming carries every line to a line. The check script confirms this for all seven choices.</p>
+<p><span class="tag thm">Theorem</span> The three freedoms of section 3. The check script confirms that each of the seven lines can be the bent one, and that in panels A and B the last three dots are where the lines through the four corners cross.</p>
+<p><span class="tag thin">Choice</span> There are 168 ways to rename the seven points so that lines go to lines, and 24 of them for each horizon. The check script counts both numbers. The plate uses one for each horizon. So for a horizon other than the first, which of its three points sits in the middle, and which line bends, is the plate's choice among several equally good ones.</p>
+<p><span class="tag thin">Convention</span> The arc in panel A and the circle in panel B. A line of the small supply that cannot be drawn straight is drawn as a circular arc. Only its three dots count. Its shape claims nothing.</p>
+<p><span class="tag thin">Convention</span> In all four panels, only the marked dots are points. Where two drawn lines or two wires cross without a dot, nothing meets. Distances and the order of points along a line mean nothing.</p>
+<p><span class="tag thin">Left out</span> The centre of the tile and the second diagonal's own vanishing point. Both exist only over the real numbers, and no two of the seven points ever give them.</p>
+<p><span class="tag thin">Left out</span> The AND gate. The test for whether a point lies on a line uses it, and this plate does not show that test.</p>
+<p><span class="tag thin">Left out</span> In panel D: the engineer's symbols, the inside of the two NOT boxes, and everything electrical, such as how fast the gate switches. Other XOR designs exist that use fewer transistors, at some cost elsewhere. Panel D shows one standard design.</p>
+<p><span class="tag thin">Schematic</span> “The idea” in panel D is the bare logic of the gate. Its dark state is a disconnected wire, so a circuit built exactly that way could not work a next gate. “As built” could.</p>
+<p><span class="tag thin">History of this plate</span> v1 drew only “The idea” and did not say that it could not be chained. v2 replaced it with “As built”. v3 kept both, at Kevin's wish, because the contrast between them is the contrast between the two zeros. v4 shaded the tile in panel B and added Kevin's observation that B is a more symmetrical view of A. v5 added the choice of horizon. v6 gathers the three freedoms of a drawing in one place.</p>
+
+<h2>5. Terms</h2>
+<dl>
+  <dt>Bit</dt><dd>A 0 or a 1.</dd>
+  <dt>Place</dt><dd>One of the three positions in a triple: first, second or third.</dd>
+  <dt>Supply 0, 1</dt><dd>The two numbers 0 and 1 with ordinary adding and multiplying, except that 1 + 1 = 0. Its standard name is GF(2), the field with two elements.</dd>
+  <dt>Seven-point plane</dt><dd>The projective plane over the supply 0, 1. Seven points, seven lines, three points on each line, three lines through each point. Also called the Fano plane.</dd>
+  <dt>XOR</dt><dd>“Exclusive or.” A gate with two input bits whose output is 1 when exactly one input is 1. It is addition in the supply 0, 1.</dd>
+  <dt>Staircase switch</dt><dd>Two switches, each with one arm and two contacts, joined by two wires, so that either switch changes the lamp. Electricians call it three-way switching.</dd>
+  <dt>Transistor</dt><dd>A switch with no moving parts, closed or opened by a voltage on a third wire called its control. There are two kinds: one closes when its control is 1, the other when its control is 0.</dd>
+  <dt>High and low</dt><dd>The two voltages of a circuit. High counts as 1 and low counts as 0.</dd>
+  <dt>NOT</dt><dd>A circuit of two transistors that turns a 1 into a 0 and a 0 into a 1. “not-a” is the output of NOT when its input is a.</dd>
+  <dt>Route</dt><dd>In panel D, a path of two transistors, one after the other, from high or from low to the gate's output. A route is complete when both its transistors are closed.</dd>
+  <dt>Horizon</dt><dd>The line of the plane chosen to be read as the horizon. With the first choice it is T5, K, T6. In panel A it is always the straight line across the top.</dd>
+  <dt>Tile</dt><dd>The four points not on the horizon.</dd>
+  <dt>Bent line</dt><dd>In panel A, the one line drawn as an arc. With the first choice of horizon it is T1, T2, K, the seventh line.</dd>
+  <dt>Vanishing point</dt><dd>A point of the horizon that a line of the floor runs to.</dd>
+</dl>
+
+</main>
+
+<script>
+// CORE-BEGIN
+var CORE = (function () {
+  var P = { T4: [0, 0, 1], T1: [1, 0, 1], T2: [0, 1, 1], T3: [1, 1, 1], T5: [1, 0, 0], T6: [0, 1, 0], K: [1, 1, 0] };
+  var ORDER = ['T5', 'K', 'T6', 'T4', 'T1', 'T2', 'T3'];
+  // The seven lines. "seventh" marks the one drawn as an arc.
+  var LINES = [
+    { p: ['T4', 'T1', 'T5'], tile: 'a side of the tile, run out to the vanishing point {T5}' },
+    { p: ['T2', 'T3', 'T5'], tile: 'the opposite side of the tile, run out to the same vanishing point {T5}' },
+    { p: ['T1', 'T3', 'T6'], tile: 'a side of the tile, run out to the vanishing point {T6}' },
+    { p: ['T4', 'T2', 'T6'], tile: 'the opposite side of the tile, run out to the same vanishing point {T6}' },
+    { p: ['T4', 'T3', 'K'],  tile: 'the diagonal {T4} {T3}, run out to its vanishing point {K}' },
+    { p: ['T5', 'K', 'T6'],  tile: 'the horizon' },
+    { p: ['T1', 'T2', 'K'],  tile: 'the bent line, drawn as an arc. It is the diagonal {T1} {T2}, which over 0 and 1 also runs to {K}', seventh: true }
+  ];
+  function xor3(a, b) { return [a[0] ^ b[0], a[1] ^ b[1], a[2] ^ b[2]]; }
+  function nameOf(t) { for (var i = 0; i < ORDER.length; i++) if (P[ORDER[i]].join() === t.join()) return ORDER[i]; return null; }
+  function third(m, n) { return nameOf(xor3(P[m], P[n])); }
+  function lineIndex(m, n) { for (var i = 0; i < LINES.length; i++) if (LINES[i].p.indexOf(m) >= 0 && LINES[i].p.indexOf(n) >= 0) return i; return -1; }
+
+  // The choice of horizon. Panel A keeps its seven positions and renames them.
+  // The renaming g is a symmetry of the plane: it is the linear change over 0, 1 that sends
+  // T5 to u, T6 to v and T4 to w, where u and v are on the chosen line and w is off it.
+  var HORIZON0 = 5;                               // the line T5, K, T6
+  function relabel(h) {
+    var L = LINES[h].p, u, v, w;
+    if (h === HORIZON0) { u = 'T5'; v = 'T6'; w = 'T4'; }
+    else { u = L[0]; v = L[1]; w = ['T4', 'T3', 'T5', 'T6', 'T1', 'T2', 'K'].filter(function (n) { return L.indexOf(n) < 0; })[0]; }
+    var g = {}, inv = {};
+    ORDER.forEach(function (n) {
+      var b = P[n], t = [0, 0, 0];
+      [[b[0], u], [b[1], v], [b[2], w]].forEach(function (x) { if (x[0]) t = xor3(t, P[x[1]]); });
+      g[n] = nameOf(t); inv[g[n]] = n;
+    });
+    return { g: g, inv: inv };
+  }
+  // The test for lying on a line: the triple c with c.p = 0 for the three points of the line.
+  function covector(h) {
+    var L = LINES[h].p, all = [[0, 0, 1], [0, 1, 0], [0, 1, 1], [1, 0, 0], [1, 0, 1], [1, 1, 0], [1, 1, 1]];
+    var dot = function (c, q) { return (c[0] * q[0] + c[1] * q[1] + c[2] * q[2]) % 2; };
+    return all.filter(function (c) { return L.every(function (n) { return dot(c, P[n]) === 0; }); })[0];
+  }
+  function onLine(c, n) { return (c[0] * P[n][0] + c[1] * P[n][1] + c[2] * P[n][2]) % 2 === 0; }
+  // Convex outline of a few points, for shading.
+  function hull(pts) {
+    var a = pts.slice().sort(function (p, q) { return p[0] - q[0] || p[1] - q[1]; });
+    var cr = function (o, x, y) { return (x[0] - o[0]) * (y[1] - o[1]) - (x[1] - o[1]) * (y[0] - o[0]); };
+    var lo = [], up = [];
+    a.forEach(function (q) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 1e-9) lo.pop(); lo.push(q); });
+    a.slice().reverse().forEach(function (q) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 1e-9) up.pop(); up.push(q); });
+    return lo.slice(0, -1).concat(up.slice(0, -1));
+  }
+
+  // Panel C. A staircase circuit with crossing wires. Returns what the drawing needs.
+  function stair(p, q) {
+    var leftOn = p ? 'upper' : 'lower';                 // contact the left arm rests on
+    var arrives = leftOn === 'upper' ? 'lower' : 'upper'; // the wires cross
+    var rightOn = q ? 'upper' : 'lower';
+    return { leftOn: leftOn, arrives: arrives, rightOn: rightOn, lamp: arrives === rightOn ? 1 : 0 };
+  }
+  // Panel D, "the idea". Two routes of two transistors each: the bare logic.
+  function idea(p, q) {
+    var upper = [p === 1, q === 0];   // "on 1" worked by p, then "on 0" worked by q
+    var lower = [p === 0, q === 1];   // "on 0" worked by p, then "on 1" worked by q
+    var up = upper[0] && upper[1], lo = lower[0] && lower[1];
+    return { upper: upper, lower: lower, up: up, lo: lo, lamp: (up || lo) ? 1 : 0 };
+  }
+
+  // Panel D, "as built". A complementary (CMOS) XOR gate at the level of switches.
+  // Each route is two transistors in a row. "kind" is the control value that closes them.
+  function cmos(p, q) {
+    var sig = { a: p, na: 1 - p, b: q, nb: 1 - q };
+    var routes = [
+      { to: 'high', kind: 0, ctl: ['a', 'nb'] },    // complete when a = 0 and b = 1
+      { to: 'high', kind: 0, ctl: ['na', 'b'] },    // complete when a = 1 and b = 0
+      { to: 'low',  kind: 1, ctl: ['a', 'b'] },     // complete when a = 1 and b = 1
+      { to: 'low',  kind: 1, ctl: ['na', 'nb'] }    // complete when a = 0 and b = 0
+    ];
+    routes.forEach(function (r) {
+      r.closed = [sig[r.ctl[0]] === r.kind, sig[r.ctl[1]] === r.kind];
+      r.complete = r.closed[0] && r.closed[1];
+    });
+    var high = routes[0].complete || routes[1].complete, low = routes[2].complete || routes[3].complete;
+    return { sig: sig, routes: routes, high: high, low: low, lamp: high ? 1 : 0 };
+  }
+
+  // Geometry of the two drawings.
+  function line2(a, b) { return [a[1] - b[1], b[0] - a[0], a[0] * b[1] - a[1] * b[0]]; }
+  function meet2(l, m) { var w = l[0] * m[1] - l[1] * m[0]; return [(l[1] * m[2] - l[2] * m[1]) / w, (l[2] * m[0] - l[0] * m[2]) / w]; }
+  function circum(A, B, C) {
+    var d = 2 * (A[0] * (B[1] - C[1]) + B[0] * (C[1] - A[1]) + C[0] * (A[1] - B[1]));
+    var a2 = A[0] * A[0] + A[1] * A[1], b2 = B[0] * B[0] + B[1] * B[1], c2 = C[0] * C[0] + C[1] * C[1];
+    var cx = (a2 * (B[1] - C[1]) + b2 * (C[1] - A[1]) + c2 * (A[1] - B[1])) / d;
+    var cy = (a2 * (C[0] - B[0]) + b2 * (A[0] - C[0]) + c2 * (B[0] - A[0])) / d;
+    return { cx: cx, cy: cy, r: Math.sqrt((A[0] - cx) * (A[0] - cx) + (A[1] - cy) * (A[1] - cy)) };
+  }
+  // Panel A: four points are placed; the other three are where lines cross.
+  var TILE = (function () {
+    var q = { T5: [40, 60], T6: [250, 60], T4: [150, 250], T3: [180.9, 136] };
+    q.T1 = meet2(line2(q.T4, q.T5), line2(q.T6, q.T3));
+    q.T2 = meet2(line2(q.T4, q.T6), line2(q.T5, q.T3));
+    q.K  = meet2(line2(q.T4, q.T3), line2(q.T5, q.T6));
+    return { pos: q, arc: circum(q.T1, q.T2, q.K) };
+  })();
+  // Panel B: an even triangle, the middles of its sides, and its centre.
+  var CIRC = (function () {
+    var h = 130 * Math.sqrt(3), q = { T4: [190, 50], T5: [60, 50 + h], T6: [320, 50 + h] };
+    var mid = function (a, b) { return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
+    q.T1 = mid(q.T4, q.T5); q.T2 = mid(q.T4, q.T6); q.K = mid(q.T5, q.T6);
+    q.T3 = [190, 50 + 2 * h / 3];
+    return { pos: q, arc: circum(q.T1, q.T2, q.K) };
+  })();
+
+  return { P: P, ORDER: ORDER, LINES: LINES, xor3: xor3, nameOf: nameOf, third: third, lineIndex: lineIndex,
+           HORIZON0: HORIZON0, relabel: relabel, covector: covector, onLine: onLine, hull: hull, stair: stair, idea: idea, cmos: cmos, line2: line2, meet2: meet2, circum: circum, TILE: TILE, CIRC: CIRC };
+})();
+// CORE-END
+
+(function () {
+  var C = CORE, P = C.P, INK = '#1f1f1f', SOFT = '#8a8a8a', LIVE = '#1d4ed8', LAMP = '#f59e0b', RING = '#d97706';
+  var sel = ['T1', 'T2'];
+  var $ = function (id) { return document.getElementById(id); };
+  var f1 = function (v) { return (Math.round(v * 10) / 10).toString(); };
+
+  var btn = {};
+  C.ORDER.forEach(function (n) {
+    var b = document.createElement('button'); b.textContent = n + ' ' + P[n].join('');
+    b.addEventListener('click', function () { pick(n); }); $('btns').appendChild(b); btn[n] = b;
+  });
+  function pick(n) { var i = sel.indexOf(n); if (i >= 0) sel.splice(i, 1); else { if (sel.length === 2) sel.shift(); sel.push(n); } draw(); }
+  ['pa', 'pb'].forEach(function (id) {
+    $(id).addEventListener('click', function (e) { var t = e.target; if (t && t.getAttribute) { var n = t.getAttribute('data-pt'); if (n) pick(n); } });
+  });
+
+  // The choice of horizon.
+  var hor = C.HORIZON0, hbtn = [];
+  C.LINES.forEach(function (l, i) {
+    var b = document.createElement('button'); b.textContent = l.p.join(' ');
+    b.addEventListener('click', function () { hor = i; draw(); }); $('hbtns').appendChild(b); hbtn.push(b);
+  });
+  var BAND = '#e6d9b4';
+  // One of the two drawings. "lay" is CORE.TILE or CORE.CIRC.
+  // Panel A keeps its seven positions and renames them for the chosen horizon. Panel B keeps its names.
+  function figure(lay, kind, act, thirdName) {
+    var q = lay.pos, s = '', h = kind === 'tile' ? 290 : 326, R = C.relabel(hor);
+    var at = function (n) { return kind === 'tile' ? q[R.inv[n]] : q[n]; };      // where the point named n is drawn
+    var pt = function (p) { return f1(p[0]) + ',' + f1(p[1]); };
+    s += '<svg viewBox="0 0 380 ' + h + '" role="img" aria-label="' + (kind === 'tile' ? 'The tile under its horizon' : 'The usual circle drawing') + '">';
+    // shading: the tile is the four points not on the horizon
+    var tilePts = C.ORDER.filter(function (n) { return C.LINES[hor].p.indexOf(n) < 0; }).map(at);
+    if (kind === 'tile') s += '<polygon points="' + [q.T4, q.T1, q.T3, q.T2].map(pt).join(' ') + '" fill="#efece4"/>';
+    else s += '<polygon points="' + C.hull(tilePts).map(pt).join(' ') + '" fill="#efece4"/>';
+    if (kind === 'tile') s += '<text x="336" y="56" text-anchor="middle" font-size="12" fill="' + SOFT + '">horizon</text>';
+    // each line of the drawing: its stroke, and whether it is the horizon or the lit line
+    C.LINES.forEach(function (l, i) {
+      // in panel A, line i of the fixed drawing carries the renamed points
+      var names = kind === 'tile' ? l.p.map(function (n) { return R.g[n]; }) : l.p;
+      var idx = C.lineIndex(names[0], names[1]);
+      var on = idx === act, isHor = idx === hor, st = on ? LIVE : SOFT, w = on ? 4.5 : 1.5, d = '';
+      var pts = l.p.map(function (n) { return q[n]; });
+      if (l.seventh) {
+        var a = lay.arc;
+        d = kind === 'tile'
+          ? '<path d="M' + f1(q.T1[0]) + ' ' + f1(q.T1[1]) + ' A' + f1(a.r) + ' ' + f1(a.r) + ' 0 0 0 ' + f1(q.K[0]) + ' ' + f1(q.K[1]) + '" fill="none" '
+          : '<circle cx="' + f1(a.cx) + '" cy="' + f1(a.cy) + '" r="' + f1(a.r) + '" fill="none" ';
+        if (isHor) s += d + 'stroke="' + BAND + '" stroke-width="13"/>';
+        s += d + 'stroke="' + st + '" stroke-width="' + w + '" stroke-dasharray="7 5"/>';
+      } else {
+        var best = [pts[0], pts[1]], bd = 0;
+        [[pts[0], pts[1]], [pts[0], pts[2]], [pts[1], pts[2]]].forEach(function (pr) { var dd = Math.pow(pr[0][0] - pr[1][0], 2) + Math.pow(pr[0][1] - pr[1][1], 2); if (dd > bd) { bd = dd; best = pr; } });
+        var x1 = best[0][0], y1 = best[0][1], x2 = best[1][0], y2 = best[1][1];
+        if (kind === 'tile' && i === C.HORIZON0) { x1 = 20; x2 = 300; }
+        d = '<line x1="' + f1(x1) + '" y1="' + f1(y1) + '" x2="' + f1(x2) + '" y2="' + f1(y2) + '" ';
+        if (isHor) s += d + 'stroke="' + BAND + '" stroke-width="13" stroke-linecap="round"/>';
+        s += d + 'stroke="' + st + '" stroke-width="' + w + '"/>';
+      }
+    });
+    // label offsets belong to the positions, so in panel A they are looked up by the old name
+    var lab = kind === 'tile'
+      ? { T5: [0, -18, 'middle'], K: [-6, -18, 'middle'], T6: [8, -18, 'middle'], T4: [0, 26, 'middle'], T1: [-13, 6, 'end'], T2: [14, 20, 'start'], T3: [-81, 18, 'start'] }
+      : { T4: [0, -18, 'middle'], T5: [0, 27, 'middle'], K: [0, 27, 'middle'], T6: [0, 27, 'middle'], T1: [-13, -3, 'end'], T2: [13, -3, 'start'], T3: [16, 5, 'start'] };
+    if (kind === 'tile') s += '<line x1="' + f1(q.T3[0] - 31) + '" y1="' + f1(q.T3[1] + 13) + '" x2="' + f1(q.T3[0] - 7) + '" y2="' + f1(q.T3[1] + 3) + '" stroke="' + SOFT + '" stroke-width="0.75" stroke-dasharray="2 3"/>';
+    C.ORDER.forEach(function (n) {
+      var p = at(n), isS = sel.indexOf(n) >= 0, isT = n === thirdName, t = lab[kind === 'tile' ? R.inv[n] : n];
+      if (isT) s += '<circle cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="14" fill="none" stroke="' + RING + '" stroke-width="3"/>';
+      s += '<circle cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="' + (isS || isT ? 8 : 5.5) + '" fill="' + (isS ? LIVE : (isT ? LAMP : INK)) + '"/>';
+      s += '<text x="' + f1(p[0] + t[0]) + '" y="' + f1(p[1] + t[1]) + '" text-anchor="' + t[2] + '" font-size="14" font-weight="' + (isS || isT ? 600 : 400) + '" fill="' + INK + '">' + n + ' ' + P[n].join('') + '</text>';
+      s += '<circle data-pt="' + n + '" cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="' + (kind === 'tile' ? 13 : 20) + '" fill="transparent" style="cursor:pointer"/>';
+    });
+    return s + '</svg>';
+  }
+  // Words for the chosen horizon.
+  function horizonWords() {
+    var L = C.LINES[hor].p, c = C.covector(hor), ord = ['first', 'second', 'third'], pl = [0, 1, 2].filter(function (i) { return c[i]; });
+    var test = pl.length === 1 ? 'its ' + ord[pl[0]] + ' bit is 0' : (pl.length === 2 ? 'its ' + ord[pl[0]] + ' and ' + ord[pl[1]] + ' bits are equal' : 'it has exactly two 1s');
+    var R = C.relabel(hor);       // name the points in the order panel A draws them
+    return { hor: [R.g.T5, R.g.K, R.g.T6].join(', '), tile: [R.g.T4, R.g.T1, R.g.T3, R.g.T2].join(', '), test: test };
+  }
+  function tileLine(act) {
+    var R = C.relabel(hor), out = '';
+    C.LINES.forEach(function (l) { var names = l.p.map(function (n) { return R.g[n]; }); if (C.lineIndex(names[0], names[1]) === act) out = l.tile.replace(/\{(\w+)\}/g, function (m0, n) { return R.g[n]; }); });
+    return out;
+  }
+
+  function lampSvg(cx, cy, bit) {
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="10" fill="' + (bit ? LAMP : 'none') + '" stroke="' + SOFT + '" stroke-width="1.5"/>' +
+           '<text x="' + cx + '" y="' + (cy + 30) + '" text-anchor="middle" font-size="14" font-weight="600" fill="' + INK + '">' + bit + '</text>';
+  }
+  function head(y, i, p, q, bit) {
+    return '<text x="24" y="' + y + '" font-size="14" font-weight="600" fill="' + INK + '">Place ' + (i + 1) + ': ' + p + ' and ' + q + ', lamp ' + (bit ? 'lit' : 'dark') + '</text>';
+  }
+  // Panel C, one row.
+  function stairRow(i, p, q) {
+    var y0 = 6 + i * 100, c = y0 + 52, U = c - 18, L = c + 18, r = C.stair(p, q), s = '';
+    var ly = r.leftOn === 'upper' ? U : L, ar = r.arrives === 'upper' ? U : L, ry = r.rightOn === 'upper' ? U : L;
+    s += head(y0 + 12, i, p, q, r.lamp);
+    s += '<path d="M100 ' + U + ' L140 ' + U + ' L240 ' + L + ' L280 ' + L + '" fill="none" stroke="' + SOFT + '" stroke-width="1.5"/>';
+    s += '<path d="M100 ' + L + ' L140 ' + L + ' L240 ' + U + ' L280 ' + U + '" fill="none" stroke="' + SOFT + '" stroke-width="1.5"/>';
+    s += '<path d="M24 ' + c + ' L60 ' + c + ' L100 ' + ly + ' L140 ' + ly + ' L240 ' + ar + ' L280 ' + ar + '" fill="none" stroke="' + LIVE + '" stroke-width="3.5" stroke-linejoin="round"/>';
+    if (r.lamp) s += '<path d="M280 ' + ry + ' L320 ' + c + ' L336 ' + c + '" fill="none" stroke="' + LIVE + '" stroke-width="3.5" stroke-linejoin="round"/>';
+    else s += '<line x1="280" y1="' + ry + '" x2="320" y2="' + c + '" stroke="' + INK + '" stroke-width="3"/><line x1="320" y1="' + c + '" x2="336" y2="' + c + '" stroke="' + SOFT + '" stroke-width="1.5"/>';
+    [[60, c], [100, U], [100, L], [280, U], [280, L], [320, c]].forEach(function (d) { s += '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="3.5" fill="' + INK + '"/>'; });
+    return s + lampSvg(346, c, r.lamp);
+  }
+  // Panel D, "the idea": one row.
+  function ideaRow(i, p, q) {
+    var y0 = 6 + i * 124, c = y0 + 68, U = c - 20, L = c + 20, r = C.idea(p, q), s = '';
+    s += head(y0 + 12, i, p, q, r.lamp);
+    function route(y, kinds, ctl, closed, labY) {
+      var t = '', xs = [78, 196];
+      // wires of the route, grey first
+      t += '<path d="M50 ' + c + ' L50 ' + y + ' L' + xs[0] + ' ' + y + '" fill="none" stroke="' + LIVE + '" stroke-width="3"/>';
+      t += '<line x1="' + (xs[0] + 64) + '" y1="' + y + '" x2="' + xs[1] + '" y2="' + y + '" stroke="' + (closed[0] ? LIVE : SOFT) + '" stroke-width="' + (closed[0] ? 3 : 1.5) + '"/>';
+      var through = closed[0] && closed[1];
+      t += '<path d="M' + (xs[1] + 64) + ' ' + y + ' L300 ' + y + ' L300 ' + c + '" fill="none" stroke="' + (through ? LIVE : SOFT) + '" stroke-width="' + (through ? 3 : 1.5) + '"/>';
+      [0, 1].forEach(function (k) {
+        var x = xs[k], live = k === 0 ? true : closed[0];
+        t += '<rect x="' + x + '" y="' + (y - 11) + '" width="64" height="22" rx="4" fill="#fff" stroke="' + SOFT + '" stroke-width="1.5"/>';
+        if (closed[k]) t += '<line x1="' + x + '" y1="' + y + '" x2="' + (x + 64) + '" y2="' + y + '" stroke="' + (live ? LIVE : INK) + '" stroke-width="' + (live ? 3 : 2.5) + '"/>';
+        else {
+          t += '<line x1="' + x + '" y1="' + y + '" x2="' + (x + 20) + '" y2="' + y + '" stroke="' + (live ? LIVE : SOFT) + '" stroke-width="' + (live ? 3 : 1.5) + '"/>';
+          t += '<line x1="' + (x + 44) + '" y1="' + y + '" x2="' + (x + 64) + '" y2="' + y + '" stroke="' + SOFT + '" stroke-width="1.5"/>';
+        }
+        t += '<text x="' + (x + 32) + '" y="' + labY + '" text-anchor="middle" font-size="12" fill="' + INK + '">on ' + kinds[k] + ': gets ' + ctl[k] + '</text>';
+      });
+      return t;
+    }
+    s += '<line x1="24" y1="' + c + '" x2="50" y2="' + c + '" stroke="' + LIVE + '" stroke-width="3"/>';
+    s += route(U, [1, 0], [p, q], r.upper, U - 17);
+    s += route(L, [0, 1], [p, q], r.lower, L + 27);
+    s += '<line x1="300" y1="' + c + '" x2="336" y2="' + c + '" stroke="' + (r.lamp ? LIVE : SOFT) + '" stroke-width="' + (r.lamp ? 3 : 1.5) + '"/>';
+    s += '<circle cx="50" cy="' + c + '" r="3.5" fill="' + INK + '"/><circle cx="300" cy="' + c + '" r="3.5" fill="' + INK + '"/>';
+    return s + lampSvg(346, c, r.lamp);
+  }
+
+  // Panel D, "as built": the gate for one place, and a strip of lamps for all three.
+  var dplace = 0, LOWC = '#0f766e', dbtn = [], dmode = 'idea', mbtn = {};
+  [['idea', 'The idea: two routes'], ['built', 'As built: four routes']].forEach(function (x) {
+    var b = document.createElement('button'); b.textContent = x[1];
+    b.addEventListener('click', function () { dmode = x[0]; draw(); }); $('dmode').appendChild(b); mbtn[x[0]] = b;
+  });
+  [0, 1, 2].forEach(function (i) {
+    var b = document.createElement('button'); b.textContent = 'Place ' + (i + 1);
+    b.addEventListener('click', function () { dplace = i; draw(); }); $('dbtns').appendChild(b); dbtn.push(b);
+  });
+  var SIGNAME = { a: 'a', na: 'not-a', b: 'b', nb: 'not-b' };
+  function cmosSvg(m, n, a, b) {
+    var g = C.cmos(a[dplace], b[dplace]), s = '', ys = [124, 170, 250, 296], outY = 210;
+    s += '<text x="24" y="18" font-size="14" font-weight="600" fill="' + INK + '">Place ' + (dplace + 1) + ': a = ' + g.sig.a + ' from ' + m + ', b = ' + g.sig.b + ' from ' + n + '</text>';
+    // the two NOT boxes
+    [['a', 'na', 24], ['b', 'nb', 204]].forEach(function (x) {
+      s += '<text x="' + x[2] + '" y="50" font-size="13" fill="' + INK + '">' + SIGNAME[x[0]] + ' = ' + g.sig[x[0]] + '</text>';
+      s += '<line x1="' + (x[2] + 40) + '" y1="46" x2="' + (x[2] + 52) + '" y2="46" stroke="' + SOFT + '" stroke-width="1.5"/>';
+      s += '<rect x="' + (x[2] + 52) + '" y="34" width="40" height="24" rx="4" fill="#fff" stroke="' + SOFT + '" stroke-width="1.5"/>';
+      s += '<text x="' + (x[2] + 72) + '" y="50" text-anchor="middle" font-size="12" fill="' + INK + '">NOT</text>';
+      s += '<line x1="' + (x[2] + 92) + '" y1="46" x2="' + (x[2] + 104) + '" y2="46" stroke="' + SOFT + '" stroke-width="1.5"/>';
+      s += '<text x="' + (x[2] + 108) + '" y="50" font-size="13" fill="' + INK + '">' + SIGNAME[x[1]] + ' = ' + g.sig[x[1]] + '</text>';
+    });
+    s += '<text x="24" y="92" font-size="12" fill="' + INK + '">Routes to high. These four transistors close on 0.</text>';
+    s += '<text x="24" y="218" font-size="12" fill="' + INK + '">Routes to low. These four transistors close on 1.</text>';
+    s += '<text x="24" y="' + (ys[0] + 27) + '" font-size="12" font-weight="600" fill="' + LIVE + '">high</text>';
+    s += '<text x="24" y="' + (ys[2] + 27) + '" font-size="12" font-weight="600" fill="' + LOWC + '">low</text>';
+    // the output column, grey first
+    s += '<line x1="300" y1="' + ys[0] + '" x2="300" y2="' + ys[3] + '" stroke="' + SOFT + '" stroke-width="1.5"/>';
+    g.routes.forEach(function (r, k) {
+      var y = ys[k], col = r.to === 'high' ? LIVE : LOWC, xs = [84, 190];
+      var feedY = r.to === 'high' ? ys[0] + 23 : ys[2] + 23;
+      s += '<path d="M54 ' + feedY + ' L66 ' + feedY + ' L66 ' + y + ' L' + xs[0] + ' ' + y + '" fill="none" stroke="' + col + '" stroke-width="3"/>';
+      s += '<line x1="' + (xs[0] + 64) + '" y1="' + y + '" x2="' + xs[1] + '" y2="' + y + '" stroke="' + (r.closed[0] ? col : SOFT) + '" stroke-width="' + (r.closed[0] ? 3 : 1.5) + '"/>';
+      s += '<line x1="' + (xs[1] + 64) + '" y1="' + y + '" x2="300" y2="' + y + '" stroke="' + (r.complete ? col : SOFT) + '" stroke-width="' + (r.complete ? 3 : 1.5) + '"/>';
+      if (r.complete) s += '<line x1="300" y1="' + y + '" x2="300" y2="' + outY + '" stroke="' + col + '" stroke-width="3"/>';
+      [0, 1].forEach(function (j) {
+        var x = xs[j], live = j === 0 ? true : r.closed[0];
+        s += '<rect x="' + x + '" y="' + (y - 11) + '" width="64" height="22" rx="4" fill="#fff" stroke="' + SOFT + '" stroke-width="1.5"/>';
+        if (r.closed[j]) s += '<line x1="' + x + '" y1="' + y + '" x2="' + (x + 64) + '" y2="' + y + '" stroke="' + (live ? col : INK) + '" stroke-width="' + (live ? 3 : 2.5) + '"/>';
+        else {
+          s += '<line x1="' + x + '" y1="' + y + '" x2="' + (x + 20) + '" y2="' + y + '" stroke="' + (live ? col : SOFT) + '" stroke-width="' + (live ? 3 : 1.5) + '"/>';
+          s += '<line x1="' + (x + 44) + '" y1="' + y + '" x2="' + (x + 64) + '" y2="' + y + '" stroke="' + SOFT + '" stroke-width="1.5"/>';
+        }
+        s += '<text x="' + (x + 32) + '" y="' + (y - 16) + '" text-anchor="middle" font-size="12" fill="' + INK + '">' + SIGNAME[r.ctl[j]] + ' = ' + g.sig[r.ctl[j]] + '</text>';
+      });
+    });
+    var oc = g.high ? LIVE : LOWC;
+    s += '<line x1="300" y1="' + outY + '" x2="336" y2="' + outY + '" stroke="' + oc + '" stroke-width="3"/>';
+    s += '<circle cx="300" cy="' + outY + '" r="3.5" fill="' + INK + '"/>';
+    s += lampSvg(346, outY, g.lamp);
+    s += '<text x="346" y="' + (outY - 18) + '" text-anchor="middle" font-size="12" fill="' + INK + '">' + (g.high ? 'high' : 'low') + '</text>';
+    // strip of lamps for all three places
+    s += '<line x1="24" y1="330" x2="356" y2="330" stroke="#d9d4c7" stroke-width="1"/>';
+    s += '<text x="24" y="368" font-size="12" fill="' + INK + '">All three</text><text x="24" y="384" font-size="12" fill="' + INK + '">places:</text>';
+    [0, 1, 2].forEach(function (i) {
+      var cx = 130 + i * 84, bit = C.cmos(a[i], b[i]).lamp;
+      s += '<text x="' + cx + '" y="350" text-anchor="middle" font-size="12" font-weight="' + (i === dplace ? 600 : 400) + '" fill="' + INK + '">place ' + (i + 1) + '</text>';
+      s += '<circle cx="' + cx + '" cy="370" r="10" fill="' + (bit ? LAMP : 'none') + '" stroke="' + (i === dplace ? INK : SOFT) + '" stroke-width="' + (i === dplace ? 2.5 : 1.5) + '"/>';
+      s += '<text x="' + cx + '" y="400" text-anchor="middle" font-size="14" font-weight="600" fill="' + INK + '">' + bit + '</text>';
+    });
+    return s;
+  }
+
+  function draw() {
+    C.ORDER.forEach(function (n) { btn[n].className = sel.indexOf(n) >= 0 ? 'on' : ''; });
+    hbtn.forEach(function (bt, i) { bt.className = i === hor ? 'on' : ''; });
+    var hw = horizonWords();
+    var two = sel.length === 2, m = sel[0], n = sel[1];
+    var th = two ? C.third(m, n) : null, act = two ? C.lineIndex(m, n) : -1;
+    $('pa').innerHTML = figure(C.TILE, 'tile', act, th);
+    $('pb').innerHTML = figure(C.CIRC, 'circ', act, th);
+    if (!two) {
+      $('result').textContent = sel.length ? 'Choose a second point.' : 'Choose two points.';
+      $('pc').innerHTML = ''; $('pd').innerHTML = '';
+      ['cc', 'cd'].forEach(function (id) { $(id).textContent = ''; });
+      $('ca').textContent = 'Horizon: ' + hw.hor + '. Tile: ' + hw.tile + '. A point is on this horizon when ' + hw.test + '.';
+      $('cb').textContent = 'The pale band is the horizon, and the shaded figure is the tile.';
+      return;
+    }
+    var a = P[m], b = P[n], r = C.xor3(a, b);
+    var w = [0, 1, 2].map(function (i) { return a[i] !== b[i] ? 'differ' : 'match'; });
+    $('result').innerHTML = '<b>' + m + '</b> is ' + a.join('') + ' and <b>' + n + '</b> is ' + b.join('') + '. Place by place the two ' + w.join(', ') +
+      ', so the lamps read ' + r.join('') + '. That is <b>' + th + '</b>. So ' + m + ', ' + n + ' and ' + th + ' lie on one line.';
+    $('pc').innerHTML = '<svg viewBox="0 0 380 306" role="img" aria-label="Three staircase circuits">' + stairRow(0, a[0], b[0]) + stairRow(1, a[1], b[1]) + stairRow(2, a[2], b[2]) + '</svg>';
+    mbtn.idea.className = dmode === 'idea' ? 'on' : ''; mbtn.built.className = dmode === 'built' ? 'on' : '';
+    $('dbtns').style.display = dmode === 'built' ? 'flex' : 'none';
+    dbtn.forEach(function (bt, i) { bt.className = i === dplace ? 'on' : ''; });
+    if (dmode === 'idea') $('pd').innerHTML = '<svg viewBox="0 0 380 378" role="img" aria-label="The idea of the gate: two routes for each place">' + ideaRow(0, a[0], b[0]) + ideaRow(1, a[1], b[1]) + ideaRow(2, a[2], b[2]) + '</svg>';
+    else $('pd').innerHTML = '<svg viewBox="0 0 380 410" role="img" aria-label="The gate as built, for one place">' + cmosSvg(m, n, a, b) + '</svg>';
+    $('ca').textContent = 'Horizon: ' + hw.hor + '. Tile: ' + hw.tile + '. A point is on this horizon when ' + hw.test + '. The lit line is ' + tileLine(act) + '.';
+    $('cb').textContent = 'The pale band is the horizon, and the shaded figure is the tile. ' + (C.LINES[act].seventh ? 'The lit line is the circle.' : 'The lit line is one of the six straight lines.');
+    $('cc').textContent = 'Left switches are set from ' + m + ', right switches from ' + n + '. Lamps, top to bottom: ' + r.join(', ') + '.';
+    if (dmode === 'idea') $('cd').textContent = 'The idea. First box on each route is worked by ' + m + ', second box by ' + n + '. A dark lamp here is a lamp cut off from the current. Lamps, top to bottom: ' + r.join(', ') + '.';
+    else { var gd = C.cmos(a[dplace], b[dplace]), which = gd.routes.filter(function (x) { return x.complete; })[0];
+      $('cd').textContent = 'As built. In place ' + (dplace + 1) + ' the bits ' + (gd.lamp ? 'differ' : 'match') + ', so the complete route is one to ' + which.to + ' and the output is ' + gd.lamp + '. Lamps for the three places: ' + r.join(', ') + '.'; }
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
