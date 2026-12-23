@@ -62,7 +62,7 @@
 <div class="crumbs">
   <a href="/reading-sessions/index.html">The Reading Sessions</a> ·
   the estate map ·
-  13 September 2026 · revised 24 September · revised 18 December
+  13 September 2026 · revised 24 September · revised 18 and 23 December
 </div>
 
 <h1>The landscape</h1>
@@ -75,7 +75,7 @@
 <li><a href="/reading-sessions/the-primer.html">Lines in Space: a Primer</a> — seven plates standing in front of the book.</li>
 <li><a href="/reading-sessions/the-thread.html">The mirror thread</a> — thirteen plates and five side plates on mirrors, sign and measure.</li>
 <li><a href="/reading-sessions/the-map.html">How It Goes Together</a> — the book, the primer and the mirror thread, and the joins between them.</li>
-<li><a href="/reading-sessions/the-supply.html">The supply</a> — four pages on arithmetic over a finite supply of numbers.</li>
+<li><a href="/reading-sessions/the-supply.html">The supply</a> — six pages on arithmetic over a finite supply of numbers, and two drawings to operate.</li>
 </ul>
 <p style="margin:4px 0;font-size:14px;color:var(--soft)">The sight-plane pages have no index page yet; they are listed in their own section below.</p>
 </div>
@@ -133,7 +133,7 @@ index, directly or through a session page — present, not addressed.</p>
 <div id="t-sight"></div>
 
 <h2>The supply</h2>
-<p style="font-size:14px;color:var(--soft)">Added to this map 18 December 2026. Built December 2026. Arithmetic over a finite supply of numbers, and the line over a supply.</p>
+<p style="font-size:14px;color:var(--soft)">Added to this map 18 December 2026; pages 5 and 6 and two drawings to operate added 23 December. Built December 2026. Arithmetic over a finite supply of numbers, and the line over a supply.</p>
 <div id="t-supply"></div>
 
 <h2>Docs kept outside the site</h2>
@@ -207,6 +207,8 @@ four-panel plate. An outside reading of one hinge, two banks before anything is 
 <li><b>The December revision.</b> On 18 December 2026 this map was extended to the work of
 October to December: the mirror thread, the primer, the sight plane, the supply, and the docs
 kept outside the site. Every address added was verified present in the repository that day.
+On 23 December four supply pages were added: the fifth and sixth in reading order, with one check
+script, and two drawings to operate. The fifth and sixth were verified present on the live site that day.
 The four new sections are lists in reading order. They have not been placed by the four
 questions, and the through-line above has not been tested against them.</li>
 <li><b>One hinge, two banks.</b> The record links version 3. Versions 4, 5 and 6 are in the
@@ -216,8 +218,8 @@ work of October to December receives session pages, or is addressed only through
 the four index pages, is not ruled.</li>
 <li><b>The index pages and the sessions index.</b> The thread index, the primer, the map and
 the supply index are not linked from the sessions index; nor is this map (ruling 8).</li>
-<li><b>Hubs and back-links.</b> The sight-plane pages have no index page. The four supply
-pages do not yet link back to the supply index.</li>
+<li><b>Hubs and back-links.</b> The sight-plane pages have no index page. The first four supply
+pages do not yet link back to the supply index; the four pages added 23 December do.</li>
 <li><b>Docs.</b> The seven docs and the whiteboard are private to one account. Exporting a
 copy of each into the repository is offered, not done.</li>
 <li><b>Small items.</b> check-the-two-slit-involution.js was delivered in November and is not
@@ -627,8 +629,8 @@ const Core = {
       claim:"A tetrahedron seen from an eye point, read as a perspective drawing, as three cross-slit rays, as a harmonic set, and as the seven-point plane.", status:"live", linked:false },
     { t:"sight", name:"Seven points, four ways", path:"/reading-sessions/seven-points-four-ways-v6.html", also:["/reading-sessions/check-seven-points-four-ways-v6.js"], 
       claim:"One line of the seven-point plane, shown as a perspective of a tile, as the usual circle drawing, as three staircase switches and as a gate of transistors.", status:"live", linked:false },
-    { t:"supply", group:"Index", name:"The supply: four pages — index", path:"/reading-sessions/the-supply.html", 
-      claim:"The four pages on arithmetic over a finite supply of numbers, in reading order.", status:"live" },
+    { t:"supply", group:"Index", name:"The supply: six pages — index", path:"/reading-sessions/the-supply.html", 
+      claim:"The six pages on arithmetic over a finite supply of numbers, in reading order.", status:"live" },
     { t:"supply", group:"Pages, in reading order", name:"1 · The supply and its line", path:"/reading-sessions/the-supply-and-its-line.html", 
       claim:"Arithmetic on a fixed, finite stock of numbers, the line built from it, and why the smallest such line with four points is harmonic.", status:"live", linked:true },
     { t:"supply", group:"Pages, in reading order", name:"2 · Supply and surplus", path:"/reading-sessions/supply-and-surplus.html", 
@@ -637,6 +639,14 @@ const Core = {
       claim:"One example in which the drawing says one thing and the arithmetic says another, and how to read the disagreement.", status:"live", linked:true },
     { t:"supply", group:"Pages, in reading order", name:"4 · Cross-ratios over 5 and 7", path:"/reading-sessions/cross-ratios-over-5-and-7.html", 
       claim:"What the cross-ratio does once the supply is large enough to give it room.", status:"live", linked:true },
+    { t:"supply", group:"Pages, in reading order", name:"5 · The rules of a supply", path:"/reading-sessions/the-rules-of-a-supply.html", also:["/reading-sessions/check-the-rules-of-a-supply.js"], 
+      claim:"Nine rules that every supply obeys, each one checked in the supply of 7; what the rules leave out; and why a short list of rules is enough to work from.", status:"live", tally:"46", linked:true },
+    { t:"supply", group:"Pages, in reading order", name:"6 · From labels to brackets, one small step at a time", path:"/reading-sessions/from-labels-to-brackets.html", 
+      claim:"Thirty-five steps, each using only the steps before it: one unbroken chain from a pair (x, y) to the fact that the cross-ratio is the same on paper, in the supply of 7, and in every labelling.", status:"live", linked:true },
+    { t:"supply", group:"Drawings to operate", name:"A · Two readings: VP and the point with no image", path:"/reading-sessions/two-readings-of-one-drawing.html", 
+      claim:"One point E, a purple line and a green line: choose which line is the picture plane, step through eight sight lines one at a time, and switch from paper to the supply of 7.", status:"live", linked:true },
+    { t:"supply", group:"Drawings to operate", name:"B · Three choices fix a labelling", path:"/reading-sessions/three-choices-fix-a-labelling.html", 
+      claim:"Eight sight lines through E: choose which gets no label, which gets 0 and which gets 1; every other label follows, on paper and in the supply of 7, and the cross-ratio does not change.", status:"live", linked:true },
     { t:"docs", name:"Measure and Sign: a Reference", path:null, 
       claim:"Framework doc. Last changed 2 October 2026.", status:"doc" },
     { t:"docs", name:"Pythagoras as the Harmonic Relation", path:null, 

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three choices fix a labelling</title>
+<meta name="claude:search" content="An interactive geometry page. Eight sight lines pass through a point E. Choosing which sight line gets no label, which gets 0 and which gets 1 fixes a picture line and a label for every sight line. A table shows each label on paper and in the finite supply of 7 (arithmetic modulo 7, the projective line over the field of 7 elements), and the cross-ratio of four sight lines, which stays the same for every choice.">
+<style>
+:root{--bg:#ffffff;--fg:#1f1f1e;--mut:#5e5e5e;--bd:#c8c8c4;--sel:#ecebe6}
+@media (prefers-color-scheme:dark){:root{--bg:#1f1f1e;--fg:#f2f1ec;--mut:#b3b3b3;--bd:#6a6a66;--sel:#3d3d3a}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,sans-serif;padding:12px;box-sizing:border-box}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.cap{font-size:14px;color:var(--mut);min-width:96px}
+button{padding:7px 9px;font:inherit;font-size:14px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--fg);cursor:pointer}
+button.on{background:var(--sel);font-weight:600;border-color:var(--fg)}
+svg{width:100%;height:auto;display:block;margin:4px 0 8px}
+svg text{fill:var(--fg);font-size:13px}
+svg text.s{fill:var(--mut);font-size:12px}
+svg text.h{font-weight:600}
+svg text.p{fill:#7F77DD;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 12px}
+th{font-weight:600;text-align:left;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--bd)}
+tr.k td{font-weight:600;background:var(--sel)}
+.pu{color:#7F77DD}
+.n{color:var(--mut)}
+#cr div{margin:0 0 8px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.25}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px 1px}
+.fr>span:last-child{padding:1px 4px 0}
+.fr.big>span:first-child{border-bottom-width:3px;padding:0 8px 4px}
+.fr.big>span:last-child{padding:4px 8px 0}
+.fr .fr{font-size:.9em}
+
+
+.top{margin:0;font-size:14px}
+.top a{color:var(--mut)}
+h1{font-size:22px;line-height:1.25;margin:0}
+.lede{margin:0;color:var(--mut);font-size:14px}
+.top,.lede,h1{margin-bottom:8px}
+</style>
+</head>
+<body>
+<p class="top"><a href="the-supply.html">&larr; The supply</a></p>
+<h1>Three choices fix a labelling</h1>
+<p class="lede">Eight sight lines through E. Choose which one gets no label, which gets 0 and which gets 1; every other label follows, on paper and in the supply of 7, and the cross-ratio does not change.</p>
+<div class="row"><span class="cap">Start from:</span><button id="pP" type="button">The purple labelling</button><button id="pG" type="button">The green labelling</button></div>
+<div class="row" id="r0"><span class="cap">No label:</span></div>
+<div class="row" id="r1"><span class="cap">Label 0:</span></div>
+<div class="row" id="r2"><span class="cap">Label 1:</span></div>
+<div class="row"><button id="tg" type="button">Hide the paper drawing</button></div>
+<svg id="svg" viewBox="0 0 550 360" role="img" aria-label="Eight sight lines through the point E. The sight line chosen to have no label is dashed. The picture line is drawn parallel to it, and each other sight line crosses the picture line at a dot carrying its label."><g id="dyn"></g></svg>
+<table><thead><tr><th>Sight line</th><th class="pu">Label on paper</th><th>Label in the supply of 7</th></tr></thead><tbody id="tb"></tbody></table>
+<div class="row"><span class="cap">Fourth sight line d:</span><button id="d3" type="button">(3,1)</button><button id="d7" type="button">(1,0)</button></div>
+<div id="cr"></div>
+<p class="top">Companions: <a href="two-readings-of-one-drawing.html">Two readings</a> &middot; <a href="from-labels-to-brackets.html">From labels to brackets</a></p>
+<script>
+const $=id=>document.getElementById(id);
+const S=[[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[1,0]];
+const INV=[0,1,4,5,2,3,6];
+let ch=[7,0,1],show=true,dsel=3;
+const m=v=>String(v).replace('-','\u2212');
+const det=(a,b)=>a[0]*b[1]-a[1]*b[0];
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const norm=q=>{let n=q[0],d=q[1];if(d<0){n=-n;d=-d;}const g=gcd(n,d)||1;return [n/g,d/g];};
+const mod=v=>((v%7)+7)%7;
+function fr(q){const n=q[0],d=q[1];if(d===1)return m(n);const a=Math.abs(n),sg=n<0?'\u2212':'';if(a===1&&d===2)return sg+'\u00bd';if(a===2&&d===3)return sg+'\u2154';if(a===1&&d===3)return sg+'\u2153';return sg+a+'\u2044'+d;}
+const FR=(t,b)=>{const big=/class="fr/.test(String(t)+String(b));return '<span class="fr'+(big?' big':'')+'"><span>'+t+'</span><span>'+b+'</span></span>';};
+function frH(q){const n=q[0],d=q[1];if(d===1)return m(n);return (n<0?'\u2212':'')+FR(Math.abs(n),d);}
+function parts(i){const n=S[ch[0]],z=S[ch[1]],u=S[ch[2]],v=S[i];return [det(v,z)*det(u,n),det(v,n)*det(u,z)];}
+function labP(i){if(i===ch[0])return null;return norm(parts(i));}
+function labS(i){if(i===ch[0])return null;const p=parts(i);return mod(mod(p[0])*INV[mod(p[1])]);}
+const RQ={sub:(a,b)=>norm([a[0]*b[1]-b[0]*a[1],a[1]*b[1]]),mul:(a,b)=>norm([a[0]*b[0],a[1]*b[1]]),div:(a,b)=>norm([a[0]*b[1],a[1]*b[0]]),one:[1,1],str:fr};
+const R7={sub:(a,b)=>mod(a-b),mul:(a,b)=>mod(a*b),div:(a,b)=>mod(a*INV[b]),one:1,str:v=>String(v)};
+function cross(L,R){const a=L[0],b=L[1],c=L[2],d=L[3];const T=[[c,a],[d,b]],B=[[c,b],[d,a]];const ok=p=>p[0]!==null&&p[1]!==null;
+const f=arr=>arr.filter(ok),val=arr=>f(arr).reduce((acc,p)=>R.mul(acc,R.sub(p[0],p[1])),R.one);
+const txt=arr=>{const t=f(arr).map(p=>'('+R.str(p[0])+' \u2212 '+R.str(p[1])+')');return t.length>1?t.join(' \u00d7 '):t[0];};
+const bt=f(B).length>1?'('+txt(B)+')':txt(B);
+return {v:R.div(val(T),val(B)),s:txt(T)+' \u00f7 '+bt,t:txt(T),b:txt(B),cut:[a,b,c,d].some(x=>x===null)};}
+function pick(role,i){const k=ch.indexOf(i);if(k>=0&&k!==role)ch[k]=ch[role];ch[role]=i;draw();}
+function pairT(i){return '('+S[i][0]+', '+S[i][1]+')';}
+function row(cls,txt){const d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=txt;return d;}
+[0,1,2].forEach(r=>{S.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent='('+p[0]+','+p[1]+')';b.onclick=()=>pick(r,i);$('r'+r).appendChild(b);});});
+function draw(){[0,1,2].forEach(r=>{[...$('r'+r).querySelectorAll('button')].forEach((b,i)=>b.className=ch[r]===i?'on':'');});
+$('pP').className=ch.join()==='7,0,1'?'on':'';$('pG').className=ch.join()==='2,7,0'?'on':'';
+$('svg').style.display=show?'':'none';$('tg').textContent=show?'Hide the paper drawing':'Show the paper drawing';
+if(show){const E=[275,200],pix=d=>[d[0]*22,-d[1]*60];let h='';
+const dn=pix(S[ch[0]]),len=Math.hypot(dn[0],dn[1]),un=[dn[0]/len,dn[1]/len];let N=[-un[1],un[0]];if(N[1]>1e-6||(Math.abs(N[1])<=1e-6&&N[0]<0))N=[-N[0],-N[1]];
+const D=92,Q=[E[0]+N[0]*D,E[1]+N[1]*D];
+S.forEach((p,i)=>{const dv=pix(p);const tb=(lo,hi,e,dd)=>dd>0?(hi-e)/dd:dd<0?(lo-e)/dd:Infinity;
+const tp=Math.min(tb(30,508,E[0],dv[0]),tb(26,340,E[1],dv[1])),tm=Math.min(tb(30,508,E[0],-dv[0]),tb(26,340,E[1],-dv[1]));
+const P1=[E[0]+dv[0]*tp,E[1]+dv[1]*tp],P0=[E[0]-dv[0]*tm,E[1]-dv[1]*tm];
+const st=i===ch[0]?'stroke="#D85A30" stroke-width="2.5" stroke-dasharray="6 4"':(i===ch[1]||i===ch[2])?'stroke="var(--fg)" stroke-width="1.6"':'stroke="#878787" stroke-width="1"';
+h+='<line x1="'+P0[0]+'" y1="'+P0[1]+'" x2="'+P1[0]+'" y2="'+P1[1]+'" '+st+'/>';
+if(P1[0]>507)h+='<text class="s" x="513" y="'+(P1[1]+4)+'">('+p[0]+','+p[1]+')</text>';else h+='<text class="s" x="'+P1[0]+'" y="18" text-anchor="middle">('+p[0]+','+p[1]+')</text>';});
+h+='<line x1="'+(Q[0]-un[0]*700)+'" y1="'+(Q[1]-un[1]*700)+'" x2="'+(Q[0]+un[0]*700)+'" y2="'+(Q[1]+un[1]*700)+'" stroke="#7F77DD" stroke-width="3"/>';
+S.forEach((p,i)=>{if(i===ch[0])return;const dv=pix(p),t=D/(dv[0]*N[0]+dv[1]*N[1]),P=[E[0]+dv[0]*t,E[1]+dv[1]*t];if(P[0]<8||P[0]>542||P[1]<8||P[1]>352)return;
+const big=i===ch[1]||i===ch[2];h+='<circle cx="'+P[0]+'" cy="'+P[1]+'" r="'+(big?5.5:4)+'" fill="#7F77DD"/>';
+h+='<text class="p" x="'+(P[0]+N[0]*15)+'" y="'+(P[1]+N[1]*15+4)+'" text-anchor="middle"'+(big?' font-size="16"':'')+'>'+fr(labP(i))+'</text>';});
+h+='<circle cx="275" cy="200" r="5" fill="var(--fg)"/><text class="h" x="262" y="222" text-anchor="end">E</text>';
+$('dyn').innerHTML=h;}
+const tb=$('tb');tb.textContent='';S.forEach((p,i)=>{const tr=document.createElement('tr');if(ch.includes(i))tr.className='k';
+const c0=document.createElement('td');c0.textContent=pairT(i);const c1=document.createElement('td');c1.className='pu';const c2=document.createElement('td');
+const a=labP(i),b=labS(i);c1.innerHTML=a===null?'none (bottom is 0)':frH(a);c2.textContent=b===null?'none (\u00f7 0)':String(b);tr.append(c0,c1,c2);tb.appendChild(tr);});
+const cr=$('cr');cr.textContent='';const A=[0,1,2,dsel];const RH=Object.assign({},RQ,{str:frH});const cp=cross(A.map(labP),RH),cs=cross(A.map(labS),R7);
+$('d3').className=dsel===3?'on':'';$('d7').className=dsel===7?'on':'';
+cr.appendChild(row('','Cross-ratio of a = (0, 1), b = (1, 1), c = (2, 1), d = '+pairT(dsel)+', worked from the labels above as '+FR('(c \u2212 a) \u00d7 (d \u2212 b)','(c \u2212 b) \u00d7 (d \u2212 a)')+' :'));
+cr.appendChild(row('pu','On paper: '+FR(cp.t,cp.b)+' = '+frH(cp.v)+'.'));
+cr.appendChild(row('','In the supply of 7: '+cs.s+' = '+cs.v+'.'));
+if(cp.cut)cr.appendChild(row('n','One of the four has no label in this labelling, so the two brackets containing it are left out.'));
+cr.appendChild(row('n','The labels change with every choice. These two answers do not. In the supply of 7 there are 8 \u00d7 7 \u00d7 6 = 336 choices.'));
+const P=A.map(i=>S[i]),nm=['a','b','c','d'];
+const br=(i,j)=>{const p=P[i],q=P[j],v=p[0]*q[1]-q[0]*p[1];return {v:v,s:'['+nm[i]+', '+nm[j]+'] = '+p[0]+' \u00d7 '+q[1]+' \u2212 '+q[0]+' \u00d7 '+p[1]+' = '+m(v)};};
+const b1=br(2,0),b2=br(3,1),b3=br(2,1),b4=br(3,0);
+const hd=row('','The same cross-ratio from the pairs alone, with no labelling chosen. For two pairs (x\u2081, y\u2081) and (x\u2082, y\u2082) the bracket is x\u2081 \u00d7 y\u2082 \u2212 x\u2082 \u00d7 y\u2081:');hd.style.marginTop='12px';cr.appendChild(hd);
+[b1,b2,b3,b4].forEach(b=>cr.appendChild(row('',b.s)));
+const tp=b1.v*b2.v,bt=b3.v*b4.v,q=norm([tp,bt]),sv=mod(mod(tp)*INV[mod(bt)]);
+const ex=FR('['+nm[2]+', '+nm[0]+'] \u00d7 ['+nm[3]+', '+nm[1]+']','['+nm[2]+', '+nm[1]+'] \u00d7 ['+nm[3]+', '+nm[0]+']')+' = '+FR(m(b1.v)+' \u00d7 '+m(b2.v),m(b3.v)+' \u00d7 '+m(b4.v))+' = '+FR(m(tp),m(bt));
+cr.appendChild(row('pu','On paper: '+ex+(q[1]===1?' = '+m(q[0]):'')+'.'));
+cr.appendChild(row('','In the supply of 7: '+m(tp)+' \u00f7 '+m(bt)+' = '+sv+(mod(bt)===1?'':', because '+mod(bt)+' \u00d7 '+sv+' = '+(mod(bt)*sv)+(mod(bt)*sv>=7?', which is '+mod(mod(bt)*sv):''))+'.'));
+if(dsel===7)cr.appendChild(row('n','With d = (1, 0), the two brackets containing d each come to 1. Multiplying or dividing by 1 changes nothing, which is why they can be left out when working from labels.'));}
+$('pP').onclick=()=>{ch=[7,0,1];draw();};$('pG').onclick=()=>{ch=[2,7,0];draw();};$('tg').onclick=()=>{show=!show;draw();};$('d3').onclick=()=>{dsel=3;draw();};$('d7').onclick=()=>{dsel=7;draw();};
+draw();
+</script>
+</body>
+</html>

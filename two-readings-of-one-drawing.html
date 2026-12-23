@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two readings: VP and the point with no image</title>
+<meta name="claude:search" content="An interactive perspective diagram. A point E sends eight sight lines to a purple line and a green line; either can be chosen as the picture plane. Buttons step through the sight lines one at a time and show each one's pair x, y and its two labels worked out by division. A three-way switch goes from the paper drawing with crowding, to the paper drawing, to a table over the finite supply of 7 (arithmetic modulo 7, the projective line over the field of 7 elements).">
+<style>
+:root{--bg:#ffffff;--fg:#1f1f1e;--mut:#5e5e5e;--bd:#c8c8c4;--sel:#ecebe6}
+@media (prefers-color-scheme:dark){:root{--bg:#1f1f1e;--fg:#f2f1ec;--mut:#b3b3b3;--bd:#6a6a66;--sel:#3d3d3a}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,sans-serif;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cap{font-size:14px;color:var(--mut)}
+button{padding:8px 12px;font:inherit;font-size:14px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--fg);cursor:pointer}
+button.on{background:var(--sel);font-weight:600}
+#view{flex:1 1 auto;min-height:180px;display:flex;flex-direction:column}
+svg{flex:1 1 auto;min-height:0;width:100%}
+svg text{fill:var(--fg);font-size:14px}
+svg text.s{fill:var(--mut);font-size:13px}
+svg text.h{font-weight:600}
+svg text.p{fill:#7F77DD;font-size:13px}
+svg text.g{fill:#1D9E75;font-size:13px}
+svg text.q{font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:600;text-align:left;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--bd)}
+tbody tr{cursor:pointer}
+tbody tr.on{background:var(--sel);font-weight:600}
+.pu{color:#7F77DD}.gr{color:#1D9E75}
+#ro{min-height:7.8em}
+#ro .n{color:var(--mut)}
+#ro div{margin:0 0 6px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.25}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px 1px}
+.fr>span:last-child{padding:1px 4px 0}
+.fr.big>span:first-child{border-bottom-width:3px;padding:0 8px 4px}
+.fr.big>span:last-child{padding:4px 8px 0}
+.fr .fr{font-size:.9em}
+
+
+.top{margin:0;font-size:14px}
+.top a{color:var(--mut)}
+h1{font-size:22px;line-height:1.25;margin:0}
+.lede{margin:0;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<p class="top"><a href="the-supply.html">&larr; The supply</a></p>
+<h1>Two readings: VP and the point with no image</h1>
+<p class="lede">One point E, a purple line and a green line. Choose which line is the picture plane, step through eight sight lines one at a time, and switch from paper to the supply of 7.</p>
+<div class="row"><button id="bA" type="button">Picture plane: purple (red sketch)</button><button id="bB" type="button">Picture plane: green (green sketch)</button></div>
+<div class="row"><span class="cap">From most surplus to none:</span><button id="m0" type="button">Paper, with crowding</button><button id="m1" type="button">Paper</button><button id="m2" type="button">Supply of 7</button></div>
+<div class="row"><span class="cap">Calibrate x, y to:</span><button id="cP" type="button">Purple line (x, y)</button><button id="cG" type="button">Green line (X, Y)</button></div>
+<div class="row" id="lr"><span class="cap">On the drawing, show:</span><button id="k0" type="button">Nothing</button><button id="k1" type="button">Points</button><button id="k2" type="button">Labels</button></div>
+<div id="view">
+<svg id="svg" viewBox="0 0 550 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Point E with a purple line and a green line. One is read as the picture plane and the other as the line being pictured. The chosen sight line through E is drawn in orange, with its point on the line and its image on the picture plane.">
+<g stroke="#878787" stroke-width="1" stroke-dasharray="5 4"><line x1="40" y1="280" x2="510" y2="280"/><line x1="110" y1="340" x2="488" y2="88"/></g>
+<line id="pl" x1="40" y1="232" x2="510" y2="232" stroke="#7F77DD" stroke-width="3"/>
+<line id="gl" x1="62" y1="314.6" x2="502.4" y2="20.8" stroke="#1D9E75" stroke-width="1.5"/>
+<g id="dyn"></g>
+<circle cx="272" cy="232" r="9" fill="none" stroke="var(--fg)" stroke-width="1.5"/>
+<circle cx="113.6" cy="280" r="9" fill="none" stroke="var(--fg)" stroke-width="1.5"/>
+<circle cx="200" cy="280" r="5" fill="var(--fg)"/>
+<text class="h" x="192" y="334" text-anchor="end">E (SP)</text>
+<line x1="282" y1="229" x2="314" y2="221" stroke="var(--mut)" stroke-width="1"/>
+<text class="h" id="l2" x="318" y="222">VP</text>
+<text class="h" id="l0" x="100" y="268" text-anchor="end">no image</text>
+<text class="s" id="cp" x="510" y="222" text-anchor="end">picture plane</text>
+<text class="s" id="cg" x="440" y="30" text-anchor="end">LINE</text>
+<text class="s" x="496" y="84">g</text>
+<text class="s" x="30" y="284" text-anchor="end">d</text>
+</svg>
+<table id="tb" hidden><thead><tr><th id="th0"></th><th id="th1"></th><th id="th2"></th></tr></thead><tbody id="tbody"></tbody></table>
+</div>
+<div class="row"><button id="prev" type="button">Previous sight line</button><button id="next" type="button">Next sight line</button><span class="cap" id="pos"></span></div>
+<div id="ro"></div>
+<p class="top">Companions: <a href="three-choices-fix-a-labelling.html">Three choices fix a labelling</a> &middot; <a href="from-labels-to-brackets.html">From labels to brackets</a></p>
+<script>
+const $=id=>document.getElementById(id);
+const S=[[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[1,0]];
+const PG=['1','2',null,'\u22122','\u22121','\u2212\u2154','\u2212\u00bd','0'];
+const GN=[1,2,null,-2,-1,-2/3,-0.5,0];
+const GR=[[1,1],[2,1],null,[-2,1],[-1,1],[-2,3],[-1,2],[0,1]];
+const SG=[1,2,null,5,6,4,3,0];
+const ORD={P:[0,1,2,3,4,5,6,7],G:[7,0,1,6,5,3,4,2]};
+let rd='A',mode=1,sel=0,lb=0,cal='P';
+const X=x=>200+36*x,Y=y=>280-48*y;
+const pp=t=>[X(t),Y(1)],gp=u=>[X(-2.4+2.4*u),Y(1.2*u)];
+const m=v=>String(v).replace('-','\u2212');
+const inView=p=>p[0]>=0&&p[0]<=550&&p[1]>=0&&p[1]<=340;
+function fr(n,d){const g=(a,b)=>b?g(b,a%b):Math.abs(a);const k=g(n,d)||1;n/=k;d/=k;if(d===1)return m(n);const a=Math.abs(n),sg=n<0?'\u2212':'';if(a===1&&d===2)return sg+'\u00bd';if(a===2&&d===3)return sg+'\u2154';if(a===1&&d===3)return sg+'\u2153';return sg+a+'\u2044'+d;}
+function ext(pts){const dx=Math.abs(pts[0][0]-pts[1][0]),k=dx>1?0:1;const s=pts.slice().sort((a,b)=>a[k]-b[k]);return [s[0],s[s.length-1]];}
+function ln(a,b,st){return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" '+st+'/>';}
+function row(cls,txt){const d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=txt;return d;}
+function sdiv(Tr,Dr,r){let s=m(Tr)+' \u00f7 '+m(Dr);const T=((Tr%7)+7)%7,D=((Dr%7)+7)%7;
+if(T!==Tr||D!==Dr){const a=[];if(T!==Tr)a.push(m(Tr)+' describes '+T);if(D!==Dr)a.push(m(Dr)+' describes '+D);s+='. '+a.join(' and ')+', so this is '+T+' \u00f7 '+D;}
+if(D===0)return s+', which cannot be done.';
+if(D===1)return s+' = '+r+'.';
+const P=D*r;return s+' = '+r+', because '+D+' \u00d7 '+r+' = '+P+(P>=7?', which is '+(P%7):'')+'.';}
+const FR=(t,b)=>{const big=/class="fr/.test(String(t)+String(b));return '<span class="fr'+(big?' big':'')+'"><span>'+t+'</span><span>'+b+'</span></span>';};
+const PGH=['1','2',null,'\u22122','\u22121','\u2212'+FR(2,3),'\u2212'+FR(1,2),'0'];
+function frH(n,d){const g=(a,b)=>b?g(b,a%b):Math.abs(a);const k=g(n,d)||1;n/=k;d/=k;if(d===1)return m(n);return (n<0?'\u2212':'')+FR(Math.abs(n),d);}
+function paperNote(i){return PG[i]!==String(SG[i])?' On paper this label was '+PGH[i]+'.':'';}
+function purpleP(i,sup){const x=S[i][0],y=S[i][1];
+if(sup)return y===0?'x \u00f7 y = '+x+' \u00f7 0, which cannot be done.':'x \u00f7 y = '+x+' \u00f7 1 = '+x+'.';
+return y===0?FR('x','y')+' = '+FR(x,0)+', which cannot be done.':FR('x','y')+' = '+FR(x,1)+' = '+x+'.';}
+function greenP(i,sup){const x=S[i][0],y=S[i][1],T=2*y,Dr=2*y-x;
+if(!sup){const b=FR('2y','2y \u2212 x')+' = ';return Dr===0?b+FR(T,0)+', which cannot be done.':b+FR(T,m(Dr))+' = '+PGH[i]+'.';}
+return '2y \u00f7 (2y \u2212 x) = '+sdiv(T,Dr,SG[i])+(SG[i]===null?'':paperNote(i));}
+function greenG(i,sup){if(i===2)return sup?'X \u00f7 Y = 1 \u00f7 0, which cannot be done.':FR('X','Y')+' = '+FR(1,0)+', which cannot be done.';
+if(sup){const g=String(SG[i]);return 'X \u00f7 Y = '+g+' \u00f7 1 = '+g+'.'+paperNote(i);}
+return FR('X','Y')+' = '+FR(PGH[i],1)+' = '+PGH[i]+'.';}
+function purpleG(i,sup){if(sup){const b='2 \u00d7 (X \u2212 Y) \u00f7 X = ';if(i===2)return b+'2 \u00f7 1 = 2.';return b+sdiv(2*(SG[i]-1),SG[i],i);}
+const b=FR('2 \u00d7 (X \u2212 Y)','X')+' = ';if(i===2)return b+FR(2,1)+' = 2.';
+const n=GR[i][0],d=GR[i][1],t=FR(frH(2*(n-d),d),frH(n,d));return n===0?b+t+', which cannot be done.':b+t+' = '+i+'.';}
+function pairText(i,sup){if(cal==='P')return '('+S[i][0]+', '+S[i][1]+')';if(i===2)return '(1, 0)';return '('+(sup?SG[i]:PGH[i])+', 1)';}
+function lab(col,i,sup){if(col==='purple')return i<7?String(i):null;return sup?(SG[i]===null?null:String(SG[i])):PG[i];}
+function draw(){const A=rd==='A',sup=mode===2,E=[200,280],G=cal==='G',L=G?'X, Y':'x, y';
+$('bA').className=A?'on':'';$('bB').className=A?'':'on';$('cP').className=G?'':'on';$('cG').className=G?'on':'';
+[0,1,2].forEach(k=>{$('m'+k).className=mode===k?'on':'';$('k'+k).className=lb===k?'on':'';});$('lr').style.display=sup?'none':'';
+const lineCol=A?'green':'purple',picCol=A?'purple':'green',lc=A?'#1D9E75':'#7F77DD',pc=A?'#7F77DD':'#1D9E75';
+const lineNone=A?2:7,picNone=A?7:2;
+$('svg').style.display=sup?'none':'';$('tb').hidden=!sup;
+if(sup){$('th0').textContent='Sight line ('+L+')';$('th1').textContent='LINE label ('+lineCol+')';$('th1').className=A?'gr':'pu';$('th2').textContent='Picture label ('+picCol+')';$('th2').className=A?'pu':'gr';
+const tb=$('tbody');tb.textContent='';ORD[cal].forEach(i=>{const tr=document.createElement('tr');if(i===sel)tr.className='on';
+const c0=document.createElement('td');c0.innerHTML=pairText(i,true);
+const c1=document.createElement('td');c1.className=A?'gr':'pu';c1.textContent=lab(lineCol,i,true)??'none (\u00f7 0)';
+const c2=document.createElement('td');c2.className=A?'pu':'gr';c2.textContent=lab(picCol,i,true)??'none (\u00f7 0)';
+tr.append(c0,c1,c2);tr.onclick=()=>{sel=i;draw();};tb.appendChild(tr);});}
+else{let h='';const dot='stroke="#D85A30" stroke-width="2.5" stroke-dasharray="3 3"';
+$('pl').setAttribute('stroke-width',A?3:1.5);$('gl').setAttribute('stroke-width',A?1.5:3);
+$('cp').textContent=A?'picture plane':'LINE';$('cg').textContent=A?'LINE':'picture plane';
+$('l2').textContent=A?'VP':'no image';$('l0').textContent=A?'no image':'VP';
+if(mode===0){const ps=[];if(A){for(let i=-2;i<=17;i++)if(i!==0)ps.push(i*0.25);}else{for(let i=-8;i<=17;i++)if(i!==4)ps.push(i*0.5);}
+ps.forEach(q=>{const O=A?gp(q):pp(q),I=A?pp(2-2/q):gp(2/(2-q));if(I[0]<20||I[0]>530||I[1]>338)return;const e=ext([E,O,I]);h+=ln(e[0],e[1],'stroke="#878787" stroke-width="0.5" opacity="0.6"');h+='<circle cx="'+O[0]+'" cy="'+O[1]+'" r="3" fill="'+lc+'"/><circle cx="'+I[0]+'" cy="'+I[1]+'" r="3" fill="'+pc+'"/>';});}
+if(mode===1||lb){for(let i=0;i<7;i++){const p=pp(i);h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#7F77DD"/>';}
+GN.forEach(u=>{if(u===null)return;const p=gp(u);if(inView(p))h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#1D9E75"/>';});}
+const GPOS=[[0,192,214,'end'],[1,278,160,'end'],[7,122,297,'start'],[6,80,318,'start'],[5,74,332,'start'],[4,4,316,'start']];
+if(lb===1&&!G){for(let i=0;i<7;i++)h+='<text class="q" x="'+X(i)+'" y="254" text-anchor="middle">('+i+',1)</text>';h+='<circle cx="236" cy="280" r="3.5" fill="var(--fg)"/><text class="q" x="228" y="314">(1,0)</text>';}
+if(lb===1&&G){GPOS.forEach(a=>{h+='<text class="q" x="'+a[1]+'" y="'+a[2]+'" text-anchor="'+a[3]+'">('+PG[a[0]]+',1)</text>';});h+='<circle cx="286.4" cy="222.4" r="3.5" fill="var(--fg)"/><text class="q" x="280" y="212" text-anchor="end">(1,0)</text>';}
+if(lb===2){for(let i=0;i<7;i++)h+='<text class="p" x="'+X(i)+'" y="254" text-anchor="middle">'+i+'</text>';
+GPOS.forEach(a=>{h+='<text class="g" x="'+(a[0]===5?64:a[0]===4?36:a[1])+'" y="'+(a[0]===4?338:a[2])+'" text-anchor="'+a[3]+'">'+PG[a[0]]+'</text>';});}
+const x=S[sel][0],y=S[sel][1],d=[36*x,-48*y];
+h+=ln([E[0]-d[0]*8,E[1]-d[1]*8],[E[0]+d[0]*8,E[1]+d[1]*8],'stroke="#D85A30" stroke-width="2"');
+if(!G){const P=[X(x),Y(y)];
+if(x!==0){h+=ln(E,[P[0],280],dot);h+='<text class="h" x="'+((200+P[0])/2)+'" y="297" text-anchor="middle">x</text>';}
+if(y!==0){h+=ln([P[0],280],P,dot);h+='<text class="h" x="'+(P[0]-6)+'" y="273" text-anchor="end">y</text>';}}
+else{const g0=[113.6,280];let a=null,b=null;
+if(sel===2){a=E;b=[286.4,222.4];}else{h+=ln(E,g0,dot);h+='<text class="h" x="157" y="274" text-anchor="middle">Y</text>';if(GN[sel]!==0){a=g0;b=gp(GN[sel]);}}
+if(a){h+=ln(a,b,dot);const mid=[(a[0]+b[0])/2-10,(a[1]+b[1])/2-6];if(inView(mid)&&mid[1]>14)h+='<text class="h" x="'+mid[0]+'" y="'+mid[1]+'" text-anchor="end">X</text>';}}
+const pPt=sel<7?pp(sel):null,gPt=GN[sel]===null?null:gp(GN[sel]);const O=A?gPt:pPt,I=A?pPt:gPt;
+if(I)h+='<circle cx="'+I[0]+'" cy="'+I[1]+'" r="8" fill="none" stroke="#D85A30" stroke-width="2.5"/>';
+if(O)h+='<circle cx="'+O[0]+'" cy="'+O[1]+'" r="6" fill="#D85A30"/>';
+$('dyn').innerHTML=h;}
+$('pos').textContent='Sight line '+(ORD[cal].indexOf(sel)+1)+' of 8';
+const ro=$('ro');ro.textContent='';const al=sel===7?' (sight line d)':sel===2?' (sight line g)':'';
+ro.appendChild(row('','Sight line through ('+L+') = '+pairText(sel,sup)+al+'.'+(G?' In the purple calibration this is (x, y) = ('+S[sel][0]+', '+S[sel][1]+').':'')));
+const ar=c=>c==='purple'?(G?purpleG(sel,sup):purpleP(sel,sup)):(G?greenG(sel,sup):greenP(sel,sup));
+ro.appendChild(row(A?'gr':'pu','LINE label ('+lineCol+'): '+ar(lineCol)));
+ro.appendChild(row(A?'pu':'gr','Picture label ('+picCol+'): '+ar(picCol)));
+const gOff=GN[sel]!==null&&!inView(gp(GN[sel]));
+if(sel===picNone)ro.appendChild(row('n',sup?'A LINE label with no picture label: the picture\u2019s divisor is 0 here.':'No image. On paper: this sight line is parallel to the picture plane and never crosses it.'));
+else if(sel===lineNone)ro.appendChild(row('n',sup?'A picture label with no LINE label: the LINE\u2019s divisor is 0 here.':'VP. On paper: this sight line is parallel to the LINE and never crosses it, so this picture point pictures no point of the LINE.'));
+else if(!sup&&gOff)ro.appendChild(row('n',A?'The point on the LINE lies off the edge of this drawing.':'The image lies off the edge of this drawing.'));}
+$('bA').onclick=()=>{rd='A';draw();};$('bB').onclick=()=>{rd='B';draw();};
+$('cP').onclick=()=>{cal='P';draw();};$('cG').onclick=()=>{cal='G';draw();};
+[0,1,2].forEach(k=>{$('m'+k).onclick=()=>{mode=k;draw();};$('k'+k).onclick=()=>{lb=k;draw();};});
+function step(n){const o=ORD[cal],k=o.indexOf(sel);sel=o[(k+n+8)%8];draw();}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+draw();
+</script>
+</body>
+</html>
