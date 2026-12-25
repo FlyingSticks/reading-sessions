@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Three choices fix a labelling</title>
-<meta name="claude:search" content="An interactive geometry page. Eight sight lines pass through a point E. Choosing which sight line gets no label, which gets 0 and which gets 1 fixes a picture line and a label for every sight line. A table shows each label on paper and in the finite supply of 7 (arithmetic modulo 7, the projective line over the field of 7 elements), and the cross-ratio of four sight lines, which stays the same for every choice.">
+<meta name="claude:search" content="An interactive geometry page. Eight sight lines pass through a point E. Choosing which sight line gets no label, which gets 0 and which gets 1 fixes a picture line and a label for every sight line. A table shows each label on paper and in the finite supply of 7 (arithmetic modulo 7, the projective line over the field of 7 elements), and the cross-ratio of four sight lines, which stays the same for every choice. A switch shows the ladder: the two covectors behind a labelling, drawn as rails and rungs on paper and as a seven by seven table of pairs in the supply of 7.">
 <style>
 :root{--bg:#ffffff;--fg:#1f1f1e;--mut:#5e5e5e;--bd:#c8c8c4;--sel:#ecebe6}
 @media (prefers-color-scheme:dark){:root{--bg:#1f1f1e;--fg:#f2f1ec;--mut:#b3b3b3;--bd:#6a6a66;--sel:#3d3d3a}}
@@ -33,6 +33,13 @@ tr.k td{font-weight:600;background:var(--sel)}
 .fr.big>span:first-child{border-bottom-width:3px;padding:0 8px 4px}
 .fr.big>span:last-child{padding:4px 8px 0}
 .fr .fr{font-size:.9em}
+svg text.g{fill:#1D9E75;font-size:12px;font-weight:600}
+.gr{color:#1D9E75;font-weight:600}
+#lt div,#lg div{margin:0 0 8px}
+.lg td,.lg th{padding:5px 2px;text-align:center;font-size:13px}
+.lg tr.r td,.lg tr.r th{background:var(--sel)}
+.lg tr.pc td{color:#7F77DD;font-weight:600}
+.lg small{display:block;font-weight:400;color:var(--mut);font-size:11px}
 
 
 .top{margin:0;font-size:14px}
@@ -50,9 +57,11 @@ h1{font-size:22px;line-height:1.25;margin:0}
 <div class="row" id="r0"><span class="cap">No label:</span></div>
 <div class="row" id="r1"><span class="cap">Label 0:</span></div>
 <div class="row" id="r2"><span class="cap">Label 1:</span></div>
-<div class="row"><button id="tg" type="button">Hide the paper drawing</button></div>
+<div class="row"><button id="tg" type="button">Hide the paper drawing</button><button id="lb" type="button">Show the ladder</button></div>
 <svg id="svg" viewBox="0 0 550 360" role="img" aria-label="Eight sight lines through the point E. The sight line chosen to have no label is dashed. The picture line is drawn parallel to it, and each other sight line crosses the picture line at a dot carrying its label."><g id="dyn"></g></svg>
+<div id="lt"></div>
 <table><thead><tr><th>Sight line</th><th class="pu">Label on paper</th><th>Label in the supply of 7</th></tr></thead><tbody id="tb"></tbody></table>
+<div id="lg"></div>
 <div class="row"><span class="cap">Fourth sight line d:</span><button id="d3" type="button">(3,1)</button><button id="d7" type="button">(1,0)</button></div>
 <div id="cr"></div>
 <p class="top">Companions: <a href="two-readings-of-one-drawing.html">Two readings</a> &middot; <a href="from-labels-to-brackets.html">From labels to brackets</a></p>
@@ -60,7 +69,7 @@ h1{font-size:22px;line-height:1.25;margin:0}
 const $=id=>document.getElementById(id);
 const S=[[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[1,0]];
 const INV=[0,1,4,5,2,3,6];
-let ch=[7,0,1],show=true,dsel=3;
+let ch=[7,0,1],show=true,dsel=3,lad=false;
 const m=v=>String(v).replace('-','\u2212');
 const det=(a,b)=>a[0]*b[1]-a[1]*b[0];
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
@@ -79,13 +88,24 @@ const f=arr=>arr.filter(ok),val=arr=>f(arr).reduce((acc,p)=>R.mul(acc,R.sub(p[0]
 const txt=arr=>{const t=f(arr).map(p=>'('+R.str(p[0])+' \u2212 '+R.str(p[1])+')');return t.length>1?t.join(' \u00d7 '):t[0];};
 const bt=f(B).length>1?'('+txt(B)+')':txt(B);
 return {v:R.div(val(T),val(B)),s:txt(T)+' \u00f7 '+bt,t:txt(T),b:txt(B),cut:[a,b,c,d].some(x=>x===null)};}
+const ev=(c,p)=>c[0]*p[0]+c[1]*p[1];
+function lin(c){const t=[[c[0],'x'],[c[1],'y']].filter(q=>q[0]!==0);if(t.length===2&&t[0][0]<0&&t[1][0]>0)t.reverse();
+return t.map((q,j)=>{const a=Math.abs(q[0]),k=(a===1?'':a)+q[1];return j?(q[0]<0?' \u2212 ':' + ')+k:(q[0]<0?'\u2212':'')+k;}).join('');}
+function repOf(p){if(!p[0]&&!p[1])return null;return p[1]?[mod(p[0]*INV[p[1]]),1]:[1,0];}
+function ladder(){const n=S[ch[0]],z=S[ch[1]],u=S[ch[2]];let a=det(u,n),b=det(u,z);const g=gcd(a,b);a/=g;b/=g;
+let Tc=[a*z[1],-a*z[0]],Bc=[b*n[1],-b*n[0]];
+const dn=[n[0]*22,-n[1]*60];let N=[-dn[1],dn[0]];if(N[1]>1e-6||(Math.abs(N[1])<=1e-6&&N[0]<0))N=[-N[0],-N[1]];
+if(ev(Bc,[N[0]/22,-N[1]/60])<0){Tc=[-Tc[0],-Tc[1]];Bc=[-Bc[0],-Bc[1]];}
+const cell=[];for(let i=0;i<7;i++)cell.push([]);
+for(let x=0;x<7;x++)for(let y=0;y<7;y++)cell[mod(ev(Bc,[x,y]))][mod(ev(Tc,[x,y]))]=[x,y];
+return {Tc:Tc,Bc:Bc,cell:cell,vk:k=>[a*z[0]-k*b*n[0],a*z[1]-k*b*n[1]]};}
 function pick(role,i){const k=ch.indexOf(i);if(k>=0&&k!==role)ch[k]=ch[role];ch[role]=i;draw();}
 function pairT(i){return '('+S[i][0]+', '+S[i][1]+')';}
 function row(cls,txt){const d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=txt;return d;}
 [0,1,2].forEach(r=>{S.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent='('+p[0]+','+p[1]+')';b.onclick=()=>pick(r,i);$('r'+r).appendChild(b);});});
 function draw(){[0,1,2].forEach(r=>{[...$('r'+r).querySelectorAll('button')].forEach((b,i)=>b.className=ch[r]===i?'on':'');});
 $('pP').className=ch.join()==='7,0,1'?'on':'';$('pG').className=ch.join()==='2,7,0'?'on':'';
-$('svg').style.display=show?'':'none';$('tg').textContent=show?'Hide the paper drawing':'Show the paper drawing';
+$('svg').style.display=show?'':'none';$('lb').className=lad?'on':'';$('lb').textContent=lad?'Hide the ladder':'Show the ladder';const LD=lad?ladder():null;let rm=1;$('tg').textContent=show?'Hide the paper drawing':'Show the paper drawing';
 if(show){const E=[275,200],pix=d=>[d[0]*22,-d[1]*60];let h='';
 const dn=pix(S[ch[0]]),len=Math.hypot(dn[0],dn[1]),un=[dn[0]/len,dn[1]/len];let N=[-un[1],un[0]];if(N[1]>1e-6||(Math.abs(N[1])<=1e-6&&N[0]<0))N=[-N[0],-N[1]];
 const D=92,Q=[E[0]+N[0]*D,E[1]+N[1]*D];
@@ -95,12 +115,40 @@ const P1=[E[0]+dv[0]*tp,E[1]+dv[1]*tp],P0=[E[0]-dv[0]*tm,E[1]-dv[1]*tm];
 const st=i===ch[0]?'stroke="#D85A30" stroke-width="2.5" stroke-dasharray="6 4"':(i===ch[1]||i===ch[2])?'stroke="var(--fg)" stroke-width="1.6"':'stroke="#878787" stroke-width="1"';
 h+='<line x1="'+P0[0]+'" y1="'+P0[1]+'" x2="'+P1[0]+'" y2="'+P1[1]+'" '+st+'/>';
 if(P1[0]>507)h+='<text class="s" x="513" y="'+(P1[1]+4)+'">('+p[0]+','+p[1]+')</text>';else h+='<text class="s" x="'+P1[0]+'" y="18" text-anchor="middle">('+p[0]+','+p[1]+')</text>';});
+if(lad){const dz=pix(S[ch[1]]),sz=D/(dz[0]*N[0]+dz[1]*N[1]),off=[dz[0]*sz,dz[1]*sz];
+const top=k=>{const dv=pix(LD.vk(k)),t=D/(dv[0]*N[0]+dv[1]*N[1]);return [E[0]+dv[0]*t,E[1]+dv[1]*t];};
+const t0=top(0),t1=top(1),step=Math.hypot(t1[0]-t0[0],t1[1]-t0[1]);rm=[1,2,5,10,20,50,100,200,500].find(v=>v*step>=20)||1000;
+const K=Math.min(150,Math.ceil(900/(step*rm)));
+for(let j=-K;j<=K;j++){const k=j*rm,P=top(k),F=[P[0]-off[0],P[1]-off[1]];
+if(Math.min(P[0],F[0])>550||Math.max(P[0],F[0])<0||Math.min(P[1],F[1])>360||Math.max(P[1],F[1])<0)continue;
+h+='<line x1="'+F[0]+'" y1="'+F[1]+'" x2="'+P[0]+'" y2="'+P[1]+'" stroke="#1D9E75" stroke-width="'+(k===0?2.6:1.1)+'"/>';
+h+='<circle cx="'+P[0]+'" cy="'+P[1]+'" r="2.5" fill="#1D9E75"/><circle cx="'+F[0]+'" cy="'+F[1]+'" r="2.5" fill="#1D9E75"/>';
+const X=F[0]-N[0]*14,Y=F[1]-N[1]*14+4;if(k!==0&&X>10&&X<500&&Y>14&&Y<354)h+='<text class="g" x="'+X+'" y="'+Y+'" text-anchor="middle">'+m(k)+'</text>';}}
 h+='<line x1="'+(Q[0]-un[0]*700)+'" y1="'+(Q[1]-un[1]*700)+'" x2="'+(Q[0]+un[0]*700)+'" y2="'+(Q[1]+un[1]*700)+'" stroke="#7F77DD" stroke-width="3"/>';
 S.forEach((p,i)=>{if(i===ch[0])return;const dv=pix(p),t=D/(dv[0]*N[0]+dv[1]*N[1]),P=[E[0]+dv[0]*t,E[1]+dv[1]*t];if(P[0]<8||P[0]>542||P[1]<8||P[1]>352)return;
 const big=i===ch[1]||i===ch[2];h+='<circle cx="'+P[0]+'" cy="'+P[1]+'" r="'+(big?5.5:4)+'" fill="#7F77DD"/>';
 h+='<text class="p" x="'+(P[0]+N[0]*15)+'" y="'+(P[1]+N[1]*15+4)+'" text-anchor="middle"'+(big?' font-size="16"':'')+'>'+fr(labP(i))+'</text>';});
 h+='<circle cx="275" cy="200" r="5" fill="var(--fg)"/><text class="h" x="262" y="222" text-anchor="end">E</text>';
 $('dyn').innerHTML=h;}
+const lt=$('lt'),lg=$('lg');lt.textContent='';lg.textContent='';
+if(lad){const Tc=LD.Tc,Bc=LD.Bc,u=S[ch[2]],o=S.findIndex((p,i)=>!ch.includes(i)),po=S[o];
+const exm=(p,i)=>{const t=ev(Tc,p),b=ev(Bc,p),q=norm([t,b]),same=q[0]===t&&q[1]===b&&b!==1;return pairT(i)+': T reads '+m(t)+' and B reads '+m(b)+', so the label is '+FR(m(t),m(b))+(same?'':', which is '+frH(q))+'.';};
+lt.appendChild(row('','Label = '+FR('T','B')+', where T reads '+lin(Tc)+' and B reads '+lin(Bc)+'. T and B are covectors: each takes a pair (x, y) and gives one number, its reading.'));
+if(show){lt.appendChild(row('','Rails: the dashed sight line with no label is the level line where B reads 0. The purple picture line is another level line of B, so the two are parallel.'));
+lt.appendChild(row('','<span class="gr">Rungs</span> (green): level lines of T, parallel to the label 0 sight line '+pairT(ch[1])+'. The number at the foot of a rung is the label of every sight line that lands at its top.'+(rm>1?' To keep them apart, rungs are drawn only for labels in steps of '+rm+'.':'')));}
+lt.appendChild(row('n',exm(u,ch[2])));lt.appendChild(row('n',exm(po,o)));
+const hd2=row('h','The same ladder in the supply of 7');hd2.style.fontWeight='600';lg.appendChild(hd2);
+lg.appendChild(row('','Each cell holds the one pair (x, y) that gets that T reading and that B reading, worked in the supply of 7.'));
+let th='<table class="lg"><thead><tr><th></th><th colspan="7">T reads</th></tr><tr><th></th>';for(let t=0;t<7;t++)th+='<th>'+t+'</th>';th+='</tr></thead><tbody>';
+for(let b=0;b<7;b++){th+='<tr'+(b===0?' class="r"':b===1?' class="r pc"':'')+'><th>B reads '+b+'</th>';
+for(let t=0;t<7;t++){const p=LD.cell[b][t],r=repOf(p);th+='<td>('+p[0]+','+p[1]+')'+(b===1?'<small>on ('+r[0]+','+r[1]+')</small>':'')+'</td>';}th+='</tr>';}
+const tw=document.createElement('div');tw.innerHTML=th+'</tbody></table>';lg.appendChild(tw);
+const p23=LD.cell[2][3],r23=repOf(p23);
+lg.appendChild(row('','The row "B reads 0" is the rail with no label: (0, 0), which is E, and the six pairs on the sight line '+pairT(ch[0])+'.'));
+lg.appendChild(row('pu','The row "B reads 1" is the picture line: one pair from each of the other seven sight lines. The column it sits in, its T reading, is that sight line\u2019s label in the supply of 7.'));
+lg.appendChild(row('','Each column is a rung: the seven pairs that T reads alike.'));
+lg.appendChild(row('','Every other row is the picture line slid to another level of B. There the label is T \u00f7 B. For example ('+p23[0]+', '+p23[1]+') has T reading 3 and B reading 2, and 3 \u00f7 2 = 5, because 2 \u00d7 5 = 10, which is 3. It is on the sight line ('+r23[0]+', '+r23[1]+'), whose label is 5.'));
+lg.appendChild(row('n','Caution: the order of the rows and columns, and which cells are neighbours, belong to this table and not to the supply. What the supply has is the grouping: which pairs share a T reading, and which share a B reading.'));}
 const tb=$('tb');tb.textContent='';S.forEach((p,i)=>{const tr=document.createElement('tr');if(ch.includes(i))tr.className='k';
 const c0=document.createElement('td');c0.textContent=pairT(i);const c1=document.createElement('td');c1.className='pu';const c2=document.createElement('td');
 const a=labP(i),b=labS(i);c1.innerHTML=a===null?'none (bottom is 0)':frH(a);c2.textContent=b===null?'none (\u00f7 0)':String(b);tr.append(c0,c1,c2);tb.appendChild(tr);});
@@ -121,7 +169,7 @@ const ex=FR('['+nm[2]+', '+nm[0]+'] \u00d7 ['+nm[3]+', '+nm[1]+']','['+nm[2]+', 
 cr.appendChild(row('pu','On paper: '+ex+(q[1]===1?' = '+m(q[0]):'')+'.'));
 cr.appendChild(row('','In the supply of 7: '+m(tp)+' \u00f7 '+m(bt)+' = '+sv+(mod(bt)===1?'':', because '+mod(bt)+' \u00d7 '+sv+' = '+(mod(bt)*sv)+(mod(bt)*sv>=7?', which is '+mod(mod(bt)*sv):''))+'.'));
 if(dsel===7)cr.appendChild(row('n','With d = (1, 0), the two brackets containing d each come to 1. Multiplying or dividing by 1 changes nothing, which is why they can be left out when working from labels.'));}
-$('pP').onclick=()=>{ch=[7,0,1];draw();};$('pG').onclick=()=>{ch=[2,7,0];draw();};$('tg').onclick=()=>{show=!show;draw();};$('d3').onclick=()=>{dsel=3;draw();};$('d7').onclick=()=>{dsel=7;draw();};
+$('pP').onclick=()=>{ch=[7,0,1];draw();};$('pG').onclick=()=>{ch=[2,7,0];draw();};$('tg').onclick=()=>{show=!show;draw();};$('lb').onclick=()=>{lad=!lad;draw();};$('d3').onclick=()=>{dsel=3;draw();};$('d7').onclick=()=>{dsel=7;draw();};
 draw();
 </script>
 </body>
