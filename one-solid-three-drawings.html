@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One solid, three drawings</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1c1a;--soft:#5d5b55;--rule:#d9d6cd;--shade:#e7e4da;--card:#ffffff;--accent:#7a3b2e}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1b19;--ink:#ecebe6;--soft:#a9a69d;--rule:#3b3a36;--shade:#34332f;--card:#232320;--accent:#e0a392}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;font-weight:600}
+h2{font-size:22px;line-height:1.3;margin:44px 0 10px;font-weight:600;border-top:1px solid var(--rule);padding-top:22px}
+h3{font-size:18px;margin:26px 0 6px;font-weight:600}
+p{margin:0 0 14px}
+.sub{color:var(--soft);margin:0 0 4px}
+.meta{color:var(--soft);font-size:14px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;margin:0 0 22px}
+a{color:var(--accent)}
+ul,ol{margin:0 0 14px;padding-left:24px}
+li{margin:0 0 6px}
+figure{margin:18px 0 22px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 10px 14px}
+figure svg{display:block;width:100%;height:auto;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+figcaption{font:14px/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--soft);padding:6px 6px 0}
+.controls{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;padding:4px 6px 0}
+.controls label{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+.controls input[type=range]{width:100%;margin:0;height:34px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.stops{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.stops button{font:15px -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:8px;padding:9px 12px;min-height:42px}
+.stops button:active{background:var(--shade)}
+label.ck{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);margin:12px 0 0;min-height:36px}
+label.ck input{width:22px;height:22px;margin:0}
+#stage{font-size:15px;color:var(--ink);min-height:48px;margin:10px 0 0}
+.legend{list-style:none;padding:0 6px;margin:12px 0 0;font:14px/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--soft);display:grid;grid-template-columns:1fr;gap:6px}
+.legend li{display:flex;align-items:center;gap:10px;margin:0}
+.legend svg{flex:0 0 44px;width:44px;height:20px}
+table{border-collapse:collapse;width:100%;margin:6px 0 18px;font:15px/1.45 -apple-system,"Helvetica Neue",Arial,sans-serif}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--soft);font-size:13px;letter-spacing:.02em}
+dl{margin:0}
+dt{font-weight:600;margin-top:14px}
+dd{margin:2px 0 0 0;color:var(--ink)}
+.note{font-size:15px;color:var(--soft)}
+.src{font:13px/1.55 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+
+<h1>One solid, three drawings</h1>
+<p class="sub">The seven-point plane as a tetrahedron, as an octahedron, and as the triangle drawing.</p>
+<p class="meta">The Reading Sessions · the supply thread · 1 January 2027 · <a href="the-supply.html">back to The supply</a></p>
+
+<h2 style="border-top:0;padding-top:0;margin-top:18px">In brief</h2>
+<p>The plane over the supply of 2 has seven points and seven lines, with three points on every line. This page shows that three drawings of it, which look nothing alike, are one solid seen at three stages.</p>
+<ol>
+<li>Hold point 5. Three lines pass through it. Four lines miss it. Name those four P, Q, R and S.</li>
+<li>Every two of the four lines share exactly one point. There are six ways to pick two of four, and the six shared points are the six points other than 5.</li>
+<li>Four things, with every two joined by one thing, is a tetrahedron: four corners and six edges. So take the four lines as corners and the six points as edges.</li>
+<li>Now cut the corners off, a little at a time. Each corner opens into a small triangle. Each edge gets shorter.</li>
+<li>When the cuts meet at the middle of every edge, the edges have shrunk to spots. The solid is an octahedron.</li>
+<li>Flatten the octahedron, and it is the familiar triangle drawing of the seven points. The circle of that drawing is the one triangle that does not flatten.</li>
+</ol>
+<p>At every stage each line holds the same three points. Only sizes change.</p>
+
+<h2>Drawing 1, to operate</h2>
+<p>Drag the slider, or press one of the three buttons to land exactly on a stop.</p>
+
+<figure>
+<svg id="d1" viewBox="0 0 550 452" role="img" aria-label="Drawing 1: a slider changes a tetrahedron into an octahedron and then into the seven-point drawing"></svg>
+<div class="controls">
+<label for="sl">Position between the three stops</label>
+<input id="sl" type="range" min="0" max="200" value="60" step="1">
+<div class="ticks"><span>tetrahedron</span><span>octahedron</span><span>seven-point drawing</span></div>
+<div class="stops">
+<button type="button" data-u="0">Tetrahedron</button>
+<button type="button" data-u="100">Octahedron</button>
+<button type="button" data-u="200">Seven-point drawing</button>
+</div>
+<label class="ck" for="ck"><input id="ck" type="checkbox"> Also draw line S as a circle</label>
+<p id="stage" aria-live="polite"></p>
+</div>
+<ul class="legend">
+<li><svg viewBox="0 0 44 20" aria-hidden="true"><polygon points="4,17 22,3 40,17" fill="var(--shade)" stroke="var(--soft)" stroke-width="1"/></svg><span>Shaded triangle: one of the four lines P, Q, R, S. At the tetrahedron stop it has shrunk to a spot.</span></li>
+<li><svg viewBox="0 0 44 20" aria-hidden="true"><line x1="6" y1="10" x2="38" y2="10" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/></svg><span>Heavy stroke: one of the six points 1, 2, 3, 4, 6, 7. From the octahedron stop onward it has shrunk to a heavy spot.</span></li>
+<li><svg viewBox="0 0 44 20" aria-hidden="true"><circle cx="22" cy="10" r="4.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/></svg><span>Open circle: point 5, the centre of the solid. Seen from above, it lies directly beneath S.</span></li>
+<li><svg viewBox="0 0 44 20" aria-hidden="true"><line x1="4" y1="10" x2="40" y2="10" stroke="var(--soft)" stroke-width="1" stroke-dasharray="4 4"/></svg><span>Thin dashed: one of the three lines through point 5.</span></li>
+<li><svg viewBox="0 0 44 20" aria-hidden="true"><circle cx="22" cy="10" r="8" fill="none" stroke="var(--ink)" stroke-width="2.5"/></svg><span>Circle, shown when the box is ticked: a second mark for line S, drawn through the three corners of triangle S.</span></li>
+</ul>
+<figcaption>Drawing 1. The solid is seen from directly above corner S throughout. Letters name lines. Numerals name points. Each of the letters P, Q, R stands just beyond its own triangle, past the numeral at that triangle's outer corner.</figcaption>
+</figure>
+
+<h2>What never changes</h2>
+<p>Wherever the slider stands, each shaded triangle has the same three heavy strokes or spots at its corners.</p>
+<table>
+<tr><th>Line</th><th>Its three points</th><th>In the seven-point drawing</th></tr>
+<tr><td>P</td><td>1, 2, 3</td><td>the base of the triangle</td></tr>
+<tr><td>Q</td><td>1, 4, 7</td><td>the left side</td></tr>
+<tr><td>R</td><td>3, 6, 7</td><td>the right side</td></tr>
+<tr><td>S</td><td>2, 4, 6</td><td>the bent line, usually drawn as a circle</td></tr>
+</table>
+<p>The other three lines are the ones through point 5. They are the thin dashed lines of Drawing 1.</p>
+<table>
+<tr><th>Line through 5</th><th>Its three points</th><th>In the solid</th></tr>
+<tr><td>first</td><td>1, 5, 6</td><td>joins the middles of edges 1 and 6</td></tr>
+<tr><td>second</td><td>3, 5, 4</td><td>joins the middles of edges 3 and 4</td></tr>
+<tr><td>third</td><td>7, 5, 2</td><td>joins the middles of edges 7 and 2</td></tr>
+</table>
+<p>In a tetrahedron, edges 1 and 6 do not touch. Neither do 3 and 4, nor 7 and 2. So the three lines through 5 are the three pairs of edges that do not touch, and point 5 is the one point that is not an edge at all.</p>
+
+<h2>The three stops</h2>
+
+<h3>The tetrahedron</h3>
+<figure>
+<svg id="d2" viewBox="0 0 550 452" role="img" aria-label="Drawing 2: the tetrahedron seen from above corner S"></svg>
+<figcaption>Drawing 2. The tetrahedron. Corners P, Q, R and S are the four lines. The six heavy strokes are the six points. Corner S is nearest the eye and covers point 5.</figcaption>
+</figure>
+<p>Here lines are drawn as spots and points are drawn as strokes. Nothing is bent. The price is point 5, which has no stroke of its own.</p>
+
+<h3>The octahedron</h3>
+<figure>
+<svg id="d3" viewBox="0 0 550 452" role="img" aria-label="Drawing 3: the octahedron"></svg>
+<figcaption>Drawing 3. The octahedron. The six points are its six corners. The four lines are four of its eight faces, shaded. Triangle S is nearest the eye and lies over parts of P, Q and R.</figcaption>
+</figure>
+<p>This is the fair stop. Neither points nor lines are squeezed.</p>
+<ul>
+<li>Seven points: the six corners of the octahedron, and its centre, which is point 5.</li>
+<li>Seven lines: four of the eight faces, which are P, Q, R and S, and the three diagonals through the centre.</li>
+</ul>
+<p>The other four faces are not lines of the plane. One of them is the face with corners 1, 3 and 7, which lies farthest from the eye in Drawing 3.</p>
+
+<h3>The seven-point drawing</h3>
+<figure>
+<svg id="d4" viewBox="0 0 550 452" role="img" aria-label="Drawing 4: the seven-point drawing"></svg>
+<figcaption>Drawing 4. The seven-point drawing. Triangles P, Q and R have closed into straight strokes. Triangle S stays open around point 5.</figcaption>
+</figure>
+<p>To reach this stop from the octahedron, points 1, 3 and 7 move outward until each of the triangles P, Q and R closes flat. Triangle S cannot close, because it faces the eye.</p>
+
+<h3>The circle</h3>
+<p>The usual picture of the seven-point plane has six straight strokes and one circle. The circle is line S. Drawing 4 shows S as a triangle with straight sides. Drawing 5 adds the circle through the same three points.</p>
+<figure>
+<svg id="d5" viewBox="0 0 550 452" role="img" aria-label="Drawing 5: the seven-point drawing with line S also drawn as a circle"></svg>
+<figcaption>Drawing 5. The seven-point drawing, with line S drawn twice: as the shaded triangle and as the circle. Both marks pass through points 2, 4 and 6 and through no other point.</figcaption>
+</figure>
+<p>The triangle and the circle are two marks for one line. What makes either of them line S is only that it passes through 2, 4 and 6. Round the three sides of the triangle outward and it becomes the circle.</p>
+<ul>
+<li>The circle touches each side of the large triangle at one point only: side P at 2, side Q at 4, side R at 6. That is the paper's way of showing that S shares exactly one point with each of P, Q and R.</li>
+<li>The circle also crosses each dashed line a second time, on the far side of point 5 from the point it holds. No point of the plane is at those three crossings. They are surplus.</li>
+<li>Tick the box under Drawing 1 and the circle is drawn at every position of the slider. It grows from nothing at corner S, through the cut corner, to its full size at the octahedron, and keeps that size to the end. At the octahedron stop alone, the circle also runs through points 1, 3 and 7. That is an accident of the view and is surplus: those three points are not on line S. The ring at S in the sketch “Transition?” is this circle part-way along.</li>
+<li>Lift the circle off the paper, above and below by turns, so that it no longer crosses the dashed lines, and it is the curve of the sketch “Twice around”.</li>
+</ul>
+
+<h2>Why S is the odd one</h2>
+<p>In the octahedron all four lines are triangles of the same size. The seven-point drawing looks straight down onto S. So S is seen full face, and P, Q and R are seen edge-on. Seen edge-on, a triangle is a straight stroke. Seen full face, it is not.</p>
+<p>The bentness of the seventh line therefore belongs to the direction of view. Turn the solid so that P faces the eye, and P would be the bent line while S became a straight side.</p>
+
+<h2>Supply and surplus</h2>
+<p><strong>Supply.</strong> Seven points, seven lines, and the list of which points are on which line. That is all the plane over the supply of 2 contains. The two tables above are the whole of it.</p>
+<p><strong>Surplus.</strong> Everything else on this page. The positions of the spots, the lengths of the strokes, the sizes of the triangles, the solid itself, the direction of view, and the slider. On paper the change from one stop to the next is continuous. In the supply nothing is happening at all: the same seven points are on the same seven lines from one end of the slider to the other.</p>
+<p class="note">The paper needs these devices because it has signs and the supply of 2 has none. On paper the three midpoints 2, 4 and 6 are the corners of a triangle, so no straight stroke holds all three. In the supply of 2 they are on one line, because 1 + 1 is 2, which is 0.</p>
+
+<h2>Glossary</h2>
+<p class="note">Three sets of words are kept apart on this page: words for the plane, words for the solid, and words for marks on the paper.</p>
+
+<h3>Words for the plane</h3>
+<dl>
+<dt>Supply of 2</dt><dd>The two numbers 0 and 1, together with the facts of how they add and multiply. The fact that matters here is 1 + 1 = 0.</dd>
+<dt>Seven-point plane</dt><dd>The plane over the supply of 2. It has seven points and seven lines. Every line holds three points, and every point is on three lines. Its standard name is the Fano plane.</dd>
+<dt>Point</dt><dd>One of the seven members of the plane. On this page the points carry the names 1 to 7.</dd>
+<dt>Name</dt><dd>A mark used to tell one point or line from another. The numerals 1 to 7 and the letters P, Q, R, S are names. They are not numbers of the supply, and no arithmetic is done with them.</dd>
+<dt>Line</dt><dd>One of the seven sets of three points. A line of the plane need not be drawn straight, or drawn as a stroke at all.</dd>
+<dt>P, Q, R, S</dt><dd>The four lines that do not pass through point 5. P holds 1, 2, 3. Q holds 1, 4, 7. R holds 3, 6, 7. S holds 2, 4, 6.</dd>
+<dt>Bent line</dt><dd>The line S, so called because the seven-point drawing cannot show it as a straight stroke.</dd>
+<dt>Point 5</dt><dd>The point that is on none of P, Q, R, S. In the seven-point drawing it is the centre of the triangle.</dd>
+<dt>Shares</dt><dd>Two lines share a point when that point is on both. Any two lines of the plane share exactly one point.</dd>
+</dl>
+
+<h3>Words for the solid</h3>
+<dl>
+<dt>Tetrahedron</dt><dd>The solid with four corners, six edges and four faces. Every two corners are joined by one edge.</dd>
+<dt>Octahedron</dt><dd>The solid with six corners, twelve edges and eight faces. Every face is a triangle.</dd>
+<dt>Corner</dt><dd>A point of a solid where edges meet. Used only for solids on this page.</dd>
+<dt>Edge</dt><dd>A straight join between two corners of a solid.</dd>
+<dt>Face</dt><dd>A flat side of a solid.</dd>
+<dt>Diagonal</dt><dd>In the octahedron, a join between two corners that lie opposite each other. It passes through the centre. There are three.</dd>
+<dt>Cutting a corner</dt><dd>Slicing a corner off a solid with a flat cut. The cut leaves a new triangular face where the corner was, and shortens each edge that met there.</dd>
+<dt>Edges that do not touch</dt><dd>Two edges of the tetrahedron with no corner in common. There are three such pairs.</dd>
+</dl>
+
+<h3>Words for marks on the paper</h3>
+<dl>
+<dt>Spot</dt><dd>A small round mark.</dd>
+<dt>Stroke</dt><dd>A straight mark with two ends.</dd>
+<dt>Heavy stroke, heavy spot</dt><dd>The mark for a point of the plane in Drawings 1 to 4. A heavy spot is a heavy stroke that has shrunk to no length.</dd>
+<dt>Shaded triangle</dt><dd>The mark for one of the lines P, Q, R, S in Drawings 1 to 4.</dd>
+<dt>Open circle</dt><dd>The mark for point 5.</dd>
+<dt>Circle</dt><dd>In the usual seven-point drawing, the round mark for line S. It passes through points 2, 4 and 6. On this page it is a second mark for the same line as shaded triangle S, and it is not the small open circle that marks point 5.</dd>
+<dt>Stop</dt><dd>One of the three positions of the slider at which the drawing is a familiar figure: the tetrahedron, the octahedron, the seven-point drawing.</dd>
+<dt>Seven-point drawing</dt><dd>The usual picture of the seven-point plane: a triangle with its three corners, the three middles of its sides, and its centre.</dd>
+<dt>Seen from above corner S</dt><dd>The direction of view in every drawing on this page. The eye is on the line from the centre of the solid through S, on the side of S.</dd>
+<dt>Surplus</dt><dd>Whatever a drawing shows that the supply does not contain.</dd>
+</dl>
+
+<h2>Where this comes from</h2>
+<p class="src">The sketch “Twice around…” (30 December 2026) replaced the circle of the seven-point drawing with a curve passing twice through the three midpoints. The sketch “Transition?” (1 January 2027) shrank that circle to a ring at S, which is the cut corner of Drawing 1. The seven-point plane was described by Gino Fano in 1892. Cutting the corners of a tetrahedron back to the middles of its edges is known as rectification, and its result is the regular octahedron. The octahedron with its centre, four alternate faces and three diagonals, is a long-known model of the seven-point plane.</p>
+
+</main>
+
+<script>
+(function(){
+var cx=275,cy=232,rho=160,h=Math.sqrt(3)/2;
+var C={P:[0,1],Q:[-h,-0.5],R:[h,-0.5],S:[0,0]};
+var PT={"1":["P","Q"],"3":["P","R"],"7":["Q","R"],"2":["P","S"],"4":["Q","S"],"6":["R","S"]};
+var OUT={"1":[-h,0.5],"3":[h,0.5],"7":[0,-1]};
+var INK="var(--ink)",SOFT="var(--soft)";
+function px(p){return [cx+rho*p[0],cy+rho*p[1]];}
+function ends(k,u){
+  var X=C[PT[k][0]],Y=C[PT[k][1]];
+  if(u<=1){var t=u/2;
+    return [[X[0]+t*(Y[0]-X[0]),X[1]+t*(Y[1]-X[1])],[Y[0]+t*(X[0]-Y[0]),Y[1]+t*(X[1]-Y[1])]];}
+  var s=u-1,f=(PT[k][1]==="S")?1:1+s,p=[(X[0]+Y[0])/2*f,(X[1]+Y[1])/2*f];
+  return [p,p];
+}
+function mid(e){return [(e[0][0]+e[1][0])/2,(e[0][1]+e[1][1])/2];}
+function n(v){return v.toFixed(1);}
+function txt(x,y,s,c){
+  return '<text x="'+n(x)+'" y="'+n(y)+'" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:600;fill:'+c+';paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">'+s+'</text>';
+}
+function draw(id,u,title,ring){
+  var E={},k,o='';
+  for(k in PT)E[k]=ends(k,u);
+  o+='<text x="20" y="26" style="font-size:15px;font-weight:600;fill:'+INK+'">'+title+'</text>';
+  var names=["P","Q","R","S"],cen={};
+  for(var i=0;i<4;i++){
+    var X=names[i],pts=[],sx=0,sy=0;
+    for(k in PT){var j=PT[k].indexOf(X);
+      if(j>=0){var q=px(E[k][j]);pts.push(n(q[0])+','+n(q[1]));sx+=q[0];sy+=q[1];}}
+    cen[X]=[sx/3,sy/3];
+    o+='<polygon points="'+pts.join(' ')+'" fill="var(--shade)" fill-opacity="0.8" stroke="'+SOFT+'" stroke-width="1" stroke-linejoin="round"/>';
+  }
+  if(ring){var rr=(u<=1?u/2:0.5)*rho;
+    if(rr>1)o+='<circle cx="'+cx+'" cy="'+cy+'" r="'+n(rr)+'" fill="none" stroke="'+INK+'" stroke-width="2.5"/>';}
+  var ax=[["1","6"],["3","4"],["7","2"]];
+  for(var a=0;a<3;a++){
+    var m1=px(mid(E[ax[a][0]])),m2=px(mid(E[ax[a][1]]));
+    o+='<line x1="'+n(m1[0])+'" y1="'+n(m1[1])+'" x2="'+n(m2[0])+'" y2="'+n(m2[1])+'" stroke="'+SOFT+'" stroke-width="1" stroke-dasharray="4 4"/>';
+  }
+  for(k in PT){
+    var p1=px(E[k][0]),p2=px(E[k][1]);
+    o+='<line x1="'+n(p1[0])+'" y1="'+n(p1[1])+'" x2="'+n(p2[0])+'" y2="'+n(p2[1])+'" stroke="'+INK+'" stroke-width="8" stroke-linecap="round"/>';
+  }
+  o+='<circle cx="'+cx+'" cy="'+cy+'" r="4.5" fill="var(--card)" stroke="'+INK+'" stroke-width="1.5"/>';
+  for(k in PT){
+    var pos;
+    if(OUT[k]){var m=px(mid(E[k]));pos=[m[0]+16*OUT[k][0],m[1]+16*OUT[k][1]];}
+    else{var d0=C[PT[k][0]],oe=px(E[k][0]);pos=[oe[0]+18*d0[0],oe[1]+18*d0[1]];}
+    o+=txt(pos[0],pos[1],k,INK);
+  }
+  var SE={P:"2",Q:"4",R:"6"};
+  for(var i2=0;i2<3;i2++){
+    var X2=names[i2],d=C[X2],v=px(E[SE[X2]][0]);
+    o+=txt(v[0]+40*d[0],v[1]+40*d[1],X2,SOFT);
+  }
+  o+=txt(cx+26,cy,"S",SOFT);
+  o+=txt(cx-26,cy,"5",INK);
+  document.getElementById(id).innerHTML=o;
+}
+function stageText(u){
+  if(u===0)return "Tetrahedron. The four lines are corners. The six points are edges.";
+  if(u<1)return "Corners cut back. Each line is a small shaded triangle. Each point is a shorter stroke joining two triangles.";
+  if(u===1)return "Octahedron. Each line is a full shaded triangle. Each point has shrunk to a spot.";
+  if(u<2)return "Flattening. Points 1, 3 and 7 move outward, and triangles P, Q and R close up.";
+  return "Seven-point drawing. P, Q and R have closed into strokes. S is still a triangle, around point 5.";
+}
+var sl=document.getElementById("sl"),st=document.getElementById("stage");
+var ck=document.getElementById("ck");
+function update(){var u=sl.value/100;draw("d1",u,"Drawing 1. One solid, three drawings",ck.checked);st.textContent=stageText(u)+(ck.checked?(u===0?" The circle has shrunk to nothing at corner S.":(u===1?" The circle passes through points 2, 4 and 6. At this stop alone it also runs through 1, 3 and 7. That is surplus: those three are not on line S.":" The circle passes through points 2, 4 and 6, the three corners of triangle S.")):"");}
+ck.addEventListener("change",update);
+sl.addEventListener("input",update);
+var bs=document.querySelectorAll(".stops button");
+for(var b=0;b<bs.length;b++){bs[b].addEventListener("click",function(){sl.value=this.getAttribute("data-u");update();});}
+update();
+draw("d2",0,"Drawing 2. The tetrahedron");
+draw("d3",1,"Drawing 3. The octahedron");
+draw("d4",2,"Drawing 4. The seven-point drawing");
+draw("d5",2,"Drawing 5. The seven-point drawing, with S as a circle",true);
+})();
+</script>
+</body>
+</html>
