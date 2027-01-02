@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A line seen two ways</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1c1a;--soft:#5d5b55;--rule:#d9d6cd;--shade:#e7e4da;--card:#ffffff;--accent:#7a3b2e;--hot:#b4472f}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1b19;--ink:#ecebe6;--soft:#a9a69d;--rule:#3b3a36;--shade:#34332f;--card:#232320;--accent:#e0a392;--hot:#e88a70}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;font-weight:600}
+h2{font-size:22px;line-height:1.3;margin:44px 0 10px;font-weight:600;border-top:1px solid var(--rule);padding-top:22px}
+h3{font-size:18px;margin:26px 0 6px;font-weight:600}
+p{margin:0 0 14px}
+.sub{color:var(--soft);margin:0 0 4px}
+.meta{color:var(--soft);font-size:14px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;margin:0 0 22px}
+a{color:var(--accent)}
+ul,ol{margin:0 0 14px;padding-left:24px}
+li{margin:0 0 6px}
+figure{margin:18px 0 22px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 10px 14px}
+figure svg{display:block;width:100%;height:auto;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+svg .l{font-size:15px;font-weight:600;fill:var(--ink)}
+svg .m{font-size:15px;fill:var(--ink)}
+svg .s{font-size:13px;fill:var(--soft)}
+figcaption{font:14px/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--soft);padding:6px 6px 0}
+.controls{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;padding:4px 6px 0}
+.controls label.top{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px}
+.controls input[type=range]{width:100%;margin:0;height:34px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.row button{font:15px -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:8px;padding:9px 12px;min-height:42px}
+.row button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row button:active{background:var(--shade)}
+.read{margin:12px 0 0;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);font-size:15px;line-height:1.55;color:var(--ink);min-height:150px}
+.read b{font-weight:600}
+.read div{margin:0 0 4px}
+.legend{list-style:none;padding:0 6px;margin:12px 0 0;font:14px/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--soft);display:grid;grid-template-columns:1fr;gap:6px}
+.legend li{display:flex;align-items:center;gap:10px;margin:0}
+.legend svg{flex:0 0 44px;width:44px;height:20px}
+table{border-collapse:collapse;width:100%;margin:6px 0 18px;font:15px/1.45 -apple-system,"Helvetica Neue",Arial,sans-serif}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--soft);font-size:13px;letter-spacing:.02em}
+dl{margin:0}
+dt{font-weight:600;margin-top:14px}
+dd{margin:2px 0 0 0}
+.note{font-size:15px;color:var(--soft)}
+.src{font:13px/1.55 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--soft)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.2;margin:0 .2em}
+.fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em 1px}
+.fr span:last-child{padding:1px .35em 0}
+.work{margin:0 0 14px;padding:10px 14px;border-left:3px solid var(--rule);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:2.1}
+</style>
+</head>
+<body>
+<main>
+
+<h1>A line seen two ways</h1>
+<p class="sub">Three points, a triangle, an edge view, and the six values of a cross-ratio.</p>
+<p class="meta">The Reading Sessions · the supply thread · 2 January 2027 · <a href="the-supply.html">back to The supply</a> · companion to <a href="one-solid-three-drawings.html">One solid, three drawings</a></p>
+
+<h2 style="border-top:0;padding-top:0;margin-top:18px">In brief</h2>
+<p>Three bodies of work meet on this page: descriptive geometry, the cross-ratio, and the supply of 2. Each has a “three” and a “six”. The page shows that they are the same three and the same six.</p>
+<ol>
+<li>In the seven-point plane a line is three points that belong together. Three points make a flat triangle.</li>
+<li>A flat triangle has two singular views. Seen head-on it is in true shape. Seen along its own plane it is in edge view: one straight stroke with three points on it. The stroke that paper calls a line is an edge view.</li>
+<li>Turn the eye within the plane of the triangle. The three points change order on the stroke. In a full turn every one of the six possible orders appears once.</li>
+<li>Each point is in the middle for a range of directions, and that range is the triangle's angle at that point. The three ranges fill the half-turn.</li>
+<li>Put labels on the stroke: 0 on one point, 1 on another. The third point then receives a label, which is a cross-ratio. There are six ways to place the 0 and the 1, and they give the six values of the cross-ratio.</li>
+<li>As the eye turns, that label runs once through every number. It passes 0, 1 and “no number” at the three directions where the eye looks along a side.</li>
+<li>The supply of 2 keeps exactly those three, 0, 1 and “no number”, and nothing between them.</li>
+</ol>
+
+<h2>1. A line as a triangle</h2>
+<p>On paper a line is a straight stroke, and three points “on a line” sit along that stroke. In the seven-point plane a line is only three points that belong together. Nothing says they must sit along a stroke.</p>
+<p>Three points always make a flat triangle, and a flat triangle has two singular views.</p>
+<ul>
+<li><strong>True shape.</strong> The eye looks at the triangle head-on. Its sides, its angles and its area appear at their true size.</li>
+<li><strong>Edge view.</strong> The eye looks along the plane of the triangle. The whole triangle appears as one straight stroke, with its three points on that stroke.</li>
+</ul>
+<p>Every other view is foreshortened: a triangle, but not the true one.</p>
+
+<figure>
+<svg viewBox="0 0 550 470" role="img" aria-label="Drawing 1: one triangle in true shape, with three edge views of it">
+<text x="20" y="26" class="l">Drawing 1. One triangle in true shape, and three edge views</text>
+<polygon points="230,160 370,220 280,320" fill="var(--shade)" stroke="var(--soft)" stroke-width="1"/>
+<g stroke="var(--soft)" stroke-width="1" stroke-dasharray="4 4" fill="none">
+<line x1="230" y1="160" x2="230" y2="400"/><line x1="280" y1="320" x2="280" y2="400"/><line x1="370" y1="220" x2="370" y2="400"/>
+<line x1="230" y1="160" x2="470" y2="160"/><line x1="370" y1="220" x2="470" y2="220"/><line x1="280" y1="320" x2="470" y2="320"/>
+<line x1="230" y1="160" x2="175" y2="105"/><line x1="370" y1="220" x2="215" y2="65"/><line x1="280" y1="320" x2="120" y2="160"/>
+</g>
+<g stroke="var(--ink)" stroke-width="3" stroke-linecap="round">
+<line x1="200" y1="400" x2="400" y2="400"/><line x1="470" y1="130" x2="470" y2="350"/><line x1="98" y1="182" x2="234" y2="46"/>
+</g>
+<g fill="var(--ink)">
+<circle cx="230" cy="160" r="5"/><circle cx="370" cy="220" r="5"/><circle cx="280" cy="320" r="5"/>
+<circle cx="230" cy="400" r="5"/><circle cx="280" cy="400" r="5"/><circle cx="370" cy="400" r="5"/>
+<circle cx="470" cy="160" r="5"/><circle cx="470" cy="220" r="5"/><circle cx="470" cy="320" r="5"/>
+<circle cx="175" cy="105" r="5"/><circle cx="215" cy="65" r="5"/><circle cx="120" cy="160" r="5"/>
+</g>
+<text class="l" x="242" y="150">A</text><text class="l" x="380" y="210">B</text><text class="l" x="262" y="340" text-anchor="end">C</text>
+<text class="l" x="230" y="424" text-anchor="middle">A</text><text class="l" x="280" y="424" text-anchor="middle">C</text><text class="l" x="370" y="424" text-anchor="middle">B</text>
+<text class="l" x="484" y="165">A</text><text class="l" x="484" y="225">B</text><text class="l" x="484" y="325">C</text>
+<text class="l" x="106" y="150" text-anchor="end">C</text><text class="l" x="161" y="97" text-anchor="end">A</text><text class="l" x="201" y="57" text-anchor="end">B</text>
+<text class="s" x="300" y="448" text-anchor="middle">edge view 1: C in the middle</text>
+<text class="s" x="470" y="376" text-anchor="middle">edge view 2:</text><text class="s" x="470" y="393" text-anchor="middle">B in the middle</text>
+<text class="s" x="20" y="222">edge view 3:</text><text class="s" x="20" y="239">A in the middle</text>
+</svg>
+<figcaption>Drawing 1. The shaded triangle A B C is in true shape. Each heavy stroke is an edge view of it, taken from a different direction within its plane. The thin dashed lines are projectors: they carry each corner across to the stroke. A different point is in the middle on each stroke.</figcaption>
+</figure>
+
+<p>So the shaded triangle and each heavy stroke are the same three points, seen from different positions. Each is the line.</p>
+
+<h2>2. Turning the eye</h2>
+<p>Drawing 1 shows three edge views. There are endlessly many, one for each direction the eye may take within the plane. Drawing 2 lets you turn the eye all the way round and watch the stroke.</p>
+
+<figure>
+<svg id="d2" viewBox="0 0 550 400" role="img" aria-label="Drawing 2: a triangle in true shape, an edge view that turns with the eye, and the circle of directions"></svg>
+<div class="controls">
+<label class="top" for="th">Where the eye stands, in degrees round the triangle</label>
+<input id="th" type="range" min="0" max="360" value="100" step="1">
+<div class="ticks"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div>
+<label class="top">Look straight along a side</label>
+<div class="row" id="along">
+<button type="button" data-s="AB">along AB</button>
+<button type="button" data-s="AC">along AC</button>
+<button type="button" data-s="BC">along BC</button>
+</div>
+<label class="top">Which points carry the labels 0 and 1</label>
+<div class="row" id="lab">
+<button type="button" data-z="A" data-o="B">0 at A, 1 at B</button>
+<button type="button" data-z="B" data-o="A">0 at B, 1 at A</button>
+<button type="button" data-z="A" data-o="C">0 at A, 1 at C</button>
+<button type="button" data-z="C" data-o="A">0 at C, 1 at A</button>
+<button type="button" data-z="B" data-o="C">0 at B, 1 at C</button>
+<button type="button" data-z="C" data-o="B">0 at C, 1 at B</button>
+</div>
+<label class="top">Shape of the triangle</label>
+<div class="row" id="shape">
+<button type="button" data-t="0">as in Drawing 1</button>
+<button type="button" data-t="1">equal-sided</button>
+<button type="button" data-t="2">right-angled at A</button>
+</div>
+<div class="read" id="read" aria-live="polite"></div>
+</div>
+<ul class="legend">
+<li><svg viewBox="0 0 44 20" aria-hidden="true"><polygon points="4,17 22,3 40,17" fill="var(--shade)" stroke="var(--soft)" stroke-width="1"/></svg><span>Shaded triangle: the three points A, B, C in true shape. It does not turn.</span></li>
+<li><svg viewBox="0 0 44 20" aria-hidden="true"><line x1="4" y1="10" x2="40" y2="10" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="10" r="4" fill="var(--ink)"/><circle cx="24" cy="10" r="4" fill="var(--ink)"/><circle cx="34" cy="10" r="4" fill="var(--ink)"/></svg><span>Heavy stroke with three spots: the edge view the eye sees. The small letters L and R mark the eye's left and right.</span></li>
+<li><svg viewBox="0 0 44 20" aria-hidden="true"><circle cx="30" cy="10" r="6" fill="none" stroke="var(--hot)" stroke-width="2"/><line x1="24" y1="10" x2="8" y2="10" stroke="var(--hot)" stroke-width="2"/></svg><span>Ring with a short line: the eye, and the way it is looking.</span></li>
+<li><svg viewBox="0 0 44 20" aria-hidden="true"><line x1="4" y1="10" x2="40" y2="10" stroke="var(--soft)" stroke-width="1" stroke-dasharray="4 4"/></svg><span>Thin dashed: a projector, carrying a corner to its spot on the stroke.</span></li>
+<li><svg viewBox="0 0 44 20" aria-hidden="true"><circle cx="22" cy="10" r="8" fill="none" stroke="var(--ink)" stroke-width="1.5"/><line x1="22" y1="10" x2="29" y2="6" stroke="var(--hot)" stroke-width="2"/></svg><span>Circle at the right: the circle of directions. Its pointer shows where the eye stands. Each line across it is a direction along one side. Each letter names the point seen in the middle from that sector.</span></li>
+</ul>
+<figcaption>Drawing 2. Turn the eye with the slider. The triangle stays in true shape. The stroke is its edge view from where the eye stands.</figcaption>
+</figure>
+
+<h3>What to watch for</h3>
+<ul>
+<li>The order on the stroke changes only when the eye looks straight along a side. There two points fall on one spot, and then pass each other.</li>
+<li>A triangle has three sides, so this happens three times in a half-turn. Between those three directions the point in the middle does not change.</li>
+<li>In a full turn the order changes six times, and every one of the six possible orders of A, B, C appears once. The second half-turn repeats the first with left and right exchanged.</li>
+</ul>
+
+<h2>3. What can be measured</h2>
+<p>The true shape has one area. The edge view has no one length, because the stroke is longer or shorter as the eye turns. But the turning itself can be measured.</p>
+<p>Point A is in the middle exactly when the eye's direction lies inside the triangle's angle at A. Only then does the sight line through A pass between B and C. So the range of directions with A in the middle is the angle at A, and the same holds for B and for C.</p>
+
+<figure>
+<svg viewBox="0 0 550 460" role="img" aria-label="Drawing 3: the angles of the triangle, and the sectors of the circle of directions">
+<text class="l" x="20" y="26">Drawing 3. Which point is in the middle, by direction</text>
+<polygon points="50,170 190,230 100,330" fill="var(--shade)" stroke="var(--soft)" stroke-width="1"/>
+<g fill="var(--ink)"><circle cx="50" cy="170" r="4.5"/><circle cx="190" cy="230" r="4.5"/><circle cx="100" cy="330" r="4.5"/></g>
+<text class="l" x="40" y="162" text-anchor="end">A</text>
+<text class="l" x="202" y="234">B</text>
+<text class="l" x="96" y="352" text-anchor="middle">C</text>
+<text class="s" x="76" y="198" text-anchor="middle">49°</text>
+<text class="s" x="154" y="240" text-anchor="middle">71°</text>
+<text class="s" x="109" y="298" text-anchor="middle">59°</text>
+<circle cx="390" cy="240" r="95" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+<g stroke="var(--ink)" stroke-width="1.5">
+<line x1="302.7" y1="202.6" x2="477.3" y2="277.4"/><line x1="361.6" y1="149.4" x2="418.4" y2="330.6"/><line x1="453.6" y1="169.4" x2="326.4" y2="310.6"/>
+</g>
+<g text-anchor="middle" dominant-baseline="central">
+<text class="l" x="420" y="274">A</text><text class="s" x="440" y="296">49°</text>
+<text class="l" x="360" y="207">A</text><text class="s" x="340" y="185">49°</text>
+<text class="l" x="380" y="284">C</text><text class="s" x="374" y="312">59°</text>
+<text class="l" x="400" y="196">C</text><text class="s" x="406" y="168">59°</text>
+<text class="l" x="346" y="250">B</text><text class="s" x="318" y="256">71°</text>
+<text class="l" x="434" y="230">B</text><text class="s" x="462" y="224">71°</text>
+</g>
+<text class="s" x="484" y="286">along AB</text>
+<text class="s" x="424" y="350" text-anchor="middle">along AC</text>
+<text class="s" x="320" y="326" text-anchor="end">along BC</text>
+<text class="s" x="120" y="384" text-anchor="middle">the triangle, in true shape</text>
+<text class="s" x="390" y="384" text-anchor="middle">the circle of directions</text>
+<text class="s" x="20" y="418">Letter in a sector: the point seen in the middle from that direction.</text>
+<text class="s" x="20" y="438">Line across the circle: a direction along one side, where two points coincide.</text>
+</svg>
+<figcaption>Drawing 3. The triangle of Drawing 1 and its circle of directions. Each sector is as wide as the triangle's angle at the point named in it.</figcaption>
+</figure>
+
+<ul>
+<li>The three ranges are the triangle's three angles. Together they fill the half-turn. So “the angles of a triangle add up to 180°” can be read as: the three points share out the half-turn between them, each taking its turn in the middle.</li>
+<li>The ranges can be compared. In this triangle B is in the middle most often (71°) and A least (49°). A point at a sharp corner is seldom in the middle. A point at a blunt corner usually is.</li>
+<li>In an equal-sided triangle each range is 60°. Each point is in the middle for a third of the directions. Press “equal-sided” under Drawing 2 to see it.</li>
+<li>The edge views, taken all together, give back the true shape. The three ranges are the three angles, which fix the shape. One stroke length then fixes the size.</li>
+</ul>
+
+<h3>The area, from an edge view</h3>
+<p>Look straight along one side. The two corners on that side fall on one spot. The length of the stroke is then the height of the triangle above that side.</p>
+<div class="work">area = <span class="fr"><span>1</span><span>2</span></span> × true length of that side × length of the stroke seen along it</div>
+<p>Press “along AB” under Drawing 2, and the panel beneath it works this out for the triangle shown.</p>
+
+<h2>4. Labels on the stroke</h2>
+<p>Take one edge view and put numbers on it, as on the page <a href="three-choices-fix-a-labelling.html">Three choices fix a labelling</a>. Three choices are needed.</p>
+<ul>
+<li>The point with no number. Here it is the stroke's far end: the direction in which the stroke runs off the paper.</li>
+<li>The point that gets 0.</li>
+<li>The point that gets 1.</li>
+</ul>
+<p>The third point of the triangle then receives a label.</p>
+<div class="work">label of the third point = <span class="fr"><span>distance from the 0 point to the third point</span><span>distance from the 0 point to the 1 point</span></span></div>
+<p>The distance on top is counted as negative when the third point lies on the other side of the 0 point from the 1 point.</p>
+<p>This label is a cross-ratio. Its four points are the 0 point, the 1 point, the third point, and the stroke's far end.</p>
+
+<p>The far end is already chosen. That leaves 3 choices for the 0 point and then 2 for the 1 point: six in all. Those six choices are the six orders of three things. Drawing 4 works all six, for a stroke on which B is 1 unit from A and C is 3 units from A.</p>
+
+<figure>
+<svg viewBox="0 0 550 470" role="img" aria-label="Drawing 4: six labellings of three points on one stroke">
+<text class="l" x="20" y="26">Drawing 4. Six labellings of one edge view</text>
+<text class="l" x="170" y="62" text-anchor="middle">A</text>
+<text class="l" x="250" y="62" text-anchor="middle">B</text>
+<text class="l" x="410" y="62" text-anchor="middle">C</text>
+<text class="s" x="490" y="62" text-anchor="middle">as λ, with λ = 3</text>
+<g stroke="var(--ink)" stroke-width="2" stroke-linecap="round">
+<line x1="150" y1="90" x2="430" y2="90"/><line x1="150" y1="146" x2="430" y2="146"/><line x1="150" y1="202" x2="430" y2="202"/><line x1="150" y1="258" x2="430" y2="258"/><line x1="150" y1="314" x2="430" y2="314"/><line x1="150" y1="370" x2="430" y2="370"/>
+</g>
+<g fill="var(--ink)">
+<circle cx="170" cy="90" r="5"/><circle cx="250" cy="90" r="5"/><circle cx="410" cy="90" r="5"/>
+<circle cx="170" cy="146" r="5"/><circle cx="250" cy="146" r="5"/><circle cx="410" cy="146" r="5"/>
+<circle cx="170" cy="202" r="5"/><circle cx="250" cy="202" r="5"/><circle cx="410" cy="202" r="5"/>
+<circle cx="170" cy="258" r="5"/><circle cx="250" cy="258" r="5"/><circle cx="410" cy="258" r="5"/>
+<circle cx="170" cy="314" r="5"/><circle cx="250" cy="314" r="5"/><circle cx="410" cy="314" r="5"/>
+<circle cx="170" cy="370" r="5"/><circle cx="250" cy="370" r="5"/><circle cx="410" cy="370" r="5"/>
+</g>
+<text class="s" x="20" y="94">0 at A, 1 at B</text>
+<text class="s" x="20" y="150">0 at B, 1 at A</text>
+<text class="s" x="20" y="206">0 at A, 1 at C</text>
+<text class="s" x="20" y="262">0 at C, 1 at A</text>
+<text class="s" x="20" y="318">0 at B, 1 at C</text>
+<text class="s" x="20" y="374">0 at C, 1 at B</text>
+<g text-anchor="middle">
+<text class="s" x="170" y="112">0</text><text class="s" x="250" y="112">1</text><text class="l" x="410" y="113">3</text>
+<text class="s" x="170" y="168">1</text><text class="s" x="250" y="168">0</text><text class="l" x="410" y="169">−2</text>
+<text class="s" x="170" y="224">0</text><text class="s" x="410" y="224">1</text>
+<text class="l" x="250" y="222">1</text><text class="l" x="250" y="243">3</text>
+<text class="s" x="170" y="280">1</text><text class="s" x="410" y="280">0</text>
+<text class="l" x="250" y="278">2</text><text class="l" x="250" y="299">3</text>
+<text class="s" x="250" y="336">0</text><text class="s" x="410" y="336">1</text>
+<text class="l" x="155" y="344">−</text><text class="l" x="170" y="334">1</text><text class="l" x="170" y="355">2</text>
+<text class="s" x="250" y="392">1</text><text class="s" x="410" y="392">0</text>
+<text class="l" x="170" y="390">3</text><text class="l" x="170" y="411">2</text>
+<text class="m" x="490" y="94">λ</text>
+<text class="m" x="490" y="150">1 − λ</text>
+<text class="m" x="490" y="198">1</text><text class="m" x="490" y="219">λ</text>
+<text class="m" x="490" y="254">λ − 1</text><text class="m" x="490" y="275">λ</text>
+<text class="m" x="490" y="310">1</text><text class="m" x="490" y="331">1 − λ</text>
+<text class="m" x="490" y="366">λ</text><text class="m" x="490" y="387">λ − 1</text>
+</g>
+<g stroke="var(--ink)" stroke-width="1.5">
+<line x1="242" y1="227" x2="258" y2="227"/><line x1="242" y1="283" x2="258" y2="283"/><line x1="162" y1="339" x2="178" y2="339"/><line x1="162" y1="395" x2="178" y2="395"/>
+</g>
+<g stroke="var(--ink)" stroke-width="1">
+<line x1="478" y1="203" x2="502" y2="203"/><line x1="468" y1="259" x2="512" y2="259"/><line x1="468" y1="315" x2="512" y2="315"/><line x1="468" y1="371" x2="512" y2="371"/>
+</g>
+<text class="s" x="20" y="442">Bold under a point: the label that point receives in that row.</text>
+</svg>
+<figcaption>Drawing 4. One stroke, drawn six times. In each row one point is given 0 and another 1, and the third receives the bold label. The column at the right writes each label in terms of λ, the label in the first row.</figcaption>
+</figure>
+
+<h3>One row worked in full</h3>
+<p>The fourth row: 0 is at C and 1 is at A. The third point is B.</p>
+<div class="work">
+distance from C to B = 2 units, toward A<br>
+distance from C to A = 3 units<br>
+label of B = <span class="fr"><span>2</span><span>3</span></span> &nbsp; and &nbsp; <span class="fr"><span>λ − 1</span><span>λ</span></span> = <span class="fr"><span>3 − 1</span><span>3</span></span> = <span class="fr"><span>2</span><span>3</span></span>
+</div>
+<p>The six expressions in the right-hand column are the six values of a cross-ratio. So the six values are what one point receives under the six ways of placing the 0 and the 1. Each way gives one value, and each value comes from one way.</p>
+<p>Under Drawing 2, the six buttons “0 at A, 1 at B” and so on make the same six choices on the turning stroke.</p>
+
+<h2>5. The label as the eye turns</h2>
+<p>Keep one labelling, 0 at A and 1 at B, and call the label of C by the letter λ. As the eye turns, λ changes. At the three directions along a side it takes three special values.</p>
+<ul>
+<li>Looking along side AC, C falls on A, the 0 point. So λ is 0.</li>
+<li>Looking along side BC, C falls on B, the 1 point. So λ is 1.</li>
+<li>Looking along side AB, A and B fall on one spot. The distance from the 0 point to the 1 point is nothing, and λ has no number.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 550 430" role="img" aria-label="Drawing 5: the circle of directions, with the label lambda">
+<text class="l" x="20" y="26">Drawing 5. The circle of directions, with the label λ</text>
+<circle cx="275" cy="210" r="110" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+<g stroke="var(--ink)" stroke-width="1.5">
+<line x1="173.9" y1="166.7" x2="376.1" y2="253.3"/><line x1="242.1" y1="105.1" x2="307.9" y2="314.9"/><line x1="348.6" y1="128.3" x2="201.4" y2="291.7"/>
+</g>
+<g text-anchor="middle" dominant-baseline="central">
+<text class="l" x="307" y="246">A</text><text class="s" x="330" y="271">below 0</text>
+<text class="l" x="243" y="174">A</text><text class="s" x="220" y="149">below 0</text>
+<text class="l" x="265" y="257">C</text><text class="s" x="257" y="290">0 to 1</text>
+<text class="l" x="285" y="163">C</text><text class="s" x="293" y="130">0 to 1</text>
+<text class="l" x="228" y="220">B</text><text class="s" x="195" y="228">above 1</text>
+<text class="l" x="322" y="200">B</text><text class="s" x="355" y="192">above 1</text>
+</g>
+<text class="s" x="386" y="264">no number</text>
+<text class="s" x="316" y="338" text-anchor="middle">λ = 0</text>
+<text class="s" x="190" y="308" text-anchor="end">λ = 1</text>
+<text class="s" x="20" y="378">Labelling used: 0 at A, 1 at B. λ is the label C receives.</text>
+<text class="s" x="20" y="398">Letter in a sector: the point in the middle. Words beneath: where λ lies.</text>
+</svg>
+<figcaption>Drawing 5. Drawing 3 again, with the label λ written in. The three lines across the circle are the three special values. The three kinds of sector are the three stretches of numbers between them.</figcaption>
+</figure>
+
+<table>
+<tr><th>In the middle</th><th>λ lies</th><th>Order on the stroke</th></tr>
+<tr><td>A, the 0 point</td><td>below 0</td><td>C, A, B</td></tr>
+<tr><td>C, the third point</td><td>between 0 and 1</td><td>A, C, B</td></tr>
+<tr><td>B, the 1 point</td><td>above 1</td><td>A, B, C</td></tr>
+</table>
+<p>Which point is in the middle is the same fact as which stretch λ lies in. In one half-turn of the eye, λ runs once through every number, and passes 0, 1 and “no number” once each.</p>
+
+<h3>The two sixes are one six</h3>
+<ul>
+<li>Changing which point is 0, which is 1 and which receives the label is a rearrangement of the three points A, B, C.</li>
+<li>That rearranges the three special values 0, 1 and “no number” among the three directions along a side.</li>
+<li>The six expressions of Drawing 4 are the six ways of doing that. For example, 1 − λ exchanges 0 with 1 and leaves “no number” alone. One over λ exchanges 0 with “no number” and leaves 1 alone.</li>
+</ul>
+
+<h2>6. What the supply of 2 keeps</h2>
+<p>The line over the supply of 2 has exactly three points. Their labels are 0, 1 and “no number”. It has the three special values and nothing between them.</p>
+
+<figure>
+<svg viewBox="0 0 550 300" role="img" aria-label="Drawing 6: the three special values alone">
+<text class="l" x="20" y="26">Drawing 6. What the supply of 2 keeps</text>
+<circle cx="150" cy="160" r="90" fill="none" stroke="var(--soft)" stroke-width="1" stroke-dasharray="3 5"/>
+<g stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round">
+<line x1="67.3" y1="124.5" x2="232.7" y2="195.5"/><line x1="123.1" y1="74.1" x2="176.9" y2="245.9"/><line x1="210.2" y1="93.1" x2="89.8" y2="226.9"/>
+</g>
+<text class="l" x="242" y="204">no number</text>
+<text class="l" x="182" y="266" text-anchor="middle">0</text>
+<text class="l" x="80" y="242" text-anchor="end">1</text>
+<g fill="var(--ink)"><circle cx="370" cy="110" r="6"/><circle cx="370" cy="160" r="6"/><circle cx="370" cy="210" r="6"/></g>
+<text class="l" x="388" y="115">0</text>
+<text class="l" x="388" y="165">1</text>
+<text class="l" x="388" y="215">no number</text>
+<text class="s" x="150" y="288" text-anchor="middle">the three directions along a side</text>
+<text class="s" x="420" y="260" text-anchor="middle">the three points of a line</text>
+<text class="s" x="420" y="277" text-anchor="middle">over the supply of 2</text>
+</svg>
+<figcaption>Drawing 6. Left: the circle of directions with its sectors emptied, leaving only the three lines across it. Right: the three points of a line over the supply of 2, with their labels. The three lines and the three points carry the same three labels.</figcaption>
+</figure>
+
+<p>On paper the eye can stand anywhere on the circle of directions, and λ can be any number. The supply of 2 has only 0 and 1 for numbers, so its line has only the three labels. The six rearrangements of Drawing 4 still work there, and they are all there is. One check, in the supply of 2:</p>
+<div class="work">
+1 − λ, with λ = 0, is 1 &nbsp;·&nbsp; 1 − λ, with λ = 1, is 0 &nbsp;·&nbsp; so 1 − λ exchanges the 0 point with the 1 point
+</div>
+<p>In the seven-point plane every line is such a line. On the page <a href="one-solid-three-drawings.html">One solid, three drawings</a> each line is a face of an octahedron, which is an equal-sided triangle. Its three ranges are 60° each, so no point of a line is favoured for the middle.</p>
+
+<h2>How the threads meet</h2>
+<table>
+<tr><th>Body of work</th><th>Its three</th><th>Its six</th></tr>
+<tr><td>Descriptive geometry</td><td>the three directions along a side, where two points coincide on the edge view</td><td>the six orders of three points on an edge view</td></tr>
+<tr><td>The cross-ratio</td><td>the three special values: 0, 1 and “no number”</td><td>the six values of a cross-ratio</td></tr>
+<tr><td>The supply of 2</td><td>the three points of a line</td><td>the six ways to rearrange those three points</td></tr>
+</table>
+<p>Read down a column and the entries are one thing under three descriptions. Drawing 5 is the picture that holds them together: three lines across a circle, and six sectors between them.</p>
+
+<h2>Shown, and not shown</h2>
+<ul>
+<li><strong>Shown.</strong> For three points on a stroke, with the stroke's far end as the fourth point: the six orders and the six cross-ratio values correspond one to one, and the three middles correspond to the three special values.</li>
+<li><strong>Shown.</strong> The range of directions with a point in the middle is the triangle's angle at that point.</li>
+<li><strong>Not shown.</strong> The general case of four ordinary points. Four points can be rearranged in 24 ways, and the 24 give only six values, because exchanging two pairs at once changes nothing. That is stated here and not demonstrated.</li>
+<li><strong>Not new.</strong> The mathematics is old. What this page offers is one picture of it, in the terms of true shape and edge view.</li>
+</ul>
+
+<h2>Supply and surplus</h2>
+<p><strong>Supply.</strong> Three points that belong together, and the six ways to rearrange them.</p>
+<p><strong>Surplus.</strong> The triangle's sides, angles and area. The position of the eye. The length of the stroke. The order of the points on it, and which is in the middle. Every value of λ other than 0, 1 and “no number”. All of these belong to one particular triangle drawn on paper and to where the eye stands.</p>
+<p class="note">The surplus is not waste. It is what lets the eye walk round the three points and see that the six orders are six positions on one circle.</p>
+
+<h2>Glossary</h2>
+<p class="note">Four sets of words are kept apart: words for views, words for the stroke and its labels, words for the circle of directions, and words for the supply.</p>
+
+<h3>Words for views</h3>
+<dl>
+<dt>View</dt><dd>What a flat figure looks like from one position of the eye. On this page the eye is far away, so that the lines from eye to figure are parallel.</dd>
+<dt>Eye</dt><dd>The position from which a view is taken. In Drawing 2 it is the ring with a short line.</dd>
+<dt>True shape</dt><dd>The view of a flat figure taken head-on, at a right angle to its plane. Lengths, angles and area appear at their true size. A flat figure has one true shape.</dd>
+<dt>Edge view</dt><dd>A view of a flat figure taken along its own plane. The whole figure appears as one straight stroke. A flat figure has many edge views, one for each direction within its plane.</dd>
+<dt>Foreshortened</dt><dd>Seen neither head-on nor along the plane. The figure appears as a figure of the same kind, squeezed in one direction.</dd>
+<dt>Singular view</dt><dd>A view that differs in kind from those around it. True shape and edge view are the two singular views of a flat figure.</dd>
+<dt>Direction of view</dt><dd>The direction in which the eye looks. For an edge view it lies within the plane of the figure.</dd>
+<dt>Projector</dt><dd>A thin dashed line that carries a corner of the triangle across to its spot on an edge view. It runs in the direction of view.</dd>
+<dt>Half-turn</dt><dd>A turn of the eye through 180°. After a half-turn the eye sees the same edge view with left and right exchanged.</dd>
+</dl>
+
+<h3>Words for the stroke and its labels</h3>
+<dl>
+<dt>Stroke</dt><dd>A straight mark with two ends. Here, the edge view of the triangle.</dd>
+<dt>Spot</dt><dd>A small round mark. On the stroke, the mark for one of the three points.</dd>
+<dt>Order</dt><dd>The sequence of the three points along the stroke, read from the eye's left to the eye's right.</dd>
+<dt>In the middle</dt><dd>Said of the point that has one of the other two on each side of it along the stroke.</dd>
+<dt>Coincide</dt><dd>Two points coincide on a stroke when they fall on one spot. This happens when the eye looks straight along the side that joins them.</dd>
+<dt>Far end</dt><dd>The direction in which a stroke runs off the paper. It is the point of the stroke that gets no number.</dd>
+<dt>0 point, 1 point</dt><dd>The two points of the triangle chosen to carry the labels 0 and 1.</dd>
+<dt>Third point</dt><dd>The point of the triangle that is neither the 0 point nor the 1 point.</dd>
+<dt>Label</dt><dd>One number made from the positions of three points on a stroke: the distance from the 0 point to the third point, over the distance from the 0 point to the 1 point.</dd>
+<dt>λ</dt><dd>The letter used for the label of C when 0 is at A and 1 is at B.</dd>
+<dt>No number</dt><dd>What the label is when the 0 point and the 1 point coincide. On the page “Three choices fix a labelling” it is the sight line that gets no label.</dd>
+<dt>Special values</dt><dd>The three values 0, 1 and “no number”. The label takes them when the eye looks straight along a side.</dd>
+<dt>Cross-ratio</dt><dd>One number made from four points of a line. Here the four are the 0 point, the 1 point, the third point and the far end, and the number is the label.</dd>
+<dt>Six values</dt><dd>The six numbers a cross-ratio takes when its points are rearranged: λ, 1 − λ, 1 over λ, λ − 1 over λ, 1 over 1 − λ, and λ over λ − 1.</dd>
+</dl>
+
+<h3>Words for the circle of directions</h3>
+<dl>
+<dt>Circle of directions</dt><dd>A circle on which each position stands for one position of the eye round the triangle.</dd>
+<dt>Line across the circle</dt><dd>A line through the centre of the circle of directions, drawn parallel to one side of the triangle. From either of its ends the eye looks straight along that side.</dd>
+<dt>Sector</dt><dd>A part of the circle of directions between two neighbouring lines across it. Throughout a sector the same point is in the middle.</dd>
+<dt>Pointer</dt><dd>In Drawing 2, the coloured mark on the circle of directions that shows where the eye stands.</dd>
+<dt>Range</dt><dd>The width of a sector, in degrees.</dd>
+</dl>
+
+<h3>Words for the supply</h3>
+<dl>
+<dt>Supply of 2</dt><dd>The two numbers 0 and 1, together with the facts of how they add and multiply.</dd>
+<dt>Line over the supply of 2</dt><dd>A line with exactly three points, whose labels are 0, 1 and “no number”.</dd>
+<dt>Seven-point plane</dt><dd>The plane over the supply of 2: seven points and seven lines, three points to a line.</dd>
+<dt>Name</dt><dd>A mark used to tell one point from another. A, B and C are names. No arithmetic is done with them.</dd>
+<dt>Rearrange</dt><dd>To give the same three points their names, or their labels, in a different order. Three things can be rearranged in six ways.</dd>
+<dt>Surplus</dt><dd>Whatever a drawing shows that the supply does not contain.</dd>
+</dl>
+
+<h2>Where this comes from</h2>
+<p class="src">The terms true shape and edge view are those of descriptive geometry. Reading a line of three points as a flat triangle with those two singular views, and turning it to find the orders on the edge view, is from the conversation of 2 January 2027. The labelling by three choices is that of the page “Three choices fix a labelling”, and the label as one number made from a pair is that of “From labels to brackets, one small step at a time”. The six values of a cross-ratio, and the six rearrangements of 0, 1 and the point with no number that produce them, are classical. Drawings 1, 3, 4 and 5 are drawings 25 to 28 of that conversation.</p>
+
+</main>
+
+<script>
+(function(){
+var G=[200,212],R=120,CC=[455,205],CR=68;
+var TRI=[
+ {A:[-50.7,-58.7],B:[61.3,-10.7],C:[-10.7,69.3]},
+ {A:[0,-70],B:[60.6,35],C:[-60.6,35]},
+ {A:[-34,-25.5],B:[68,-25.5],C:[-34,51]}
+];
+var st={th:100,t:0,z:"A",o:"B"};
+var INK="var(--ink)",SOFT="var(--soft)",HOT="var(--hot)";
+function n(v){return v.toFixed(1);}
+function txt(x,y,s,cls,extra){return '<text x="'+n(x)+'" y="'+n(y)+'" text-anchor="middle" dominant-baseline="central" class="'+cls+'" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round'+(extra||'')+'">'+s+'</text>';}
+function seg(a,b,stl){return '<line x1="'+n(a[0])+'" y1="'+n(a[1])+'" x2="'+n(b[0])+'" y2="'+n(b[1])+'" '+stl+'/>';}
+function sideAngle(P,a,b){var v=Math.atan2(P[b][1]-P[a][1],P[b][0]-P[a][0])*180/Math.PI;v=((v%180)+180)%180;return v;}
+function angleAt(P,a,b,c){var u=[P[b][0]-P[a][0],P[b][1]-P[a][1]],w=[P[c][0]-P[a][0],P[c][1]-P[a][1]];
+ return Math.acos((u[0]*w[0]+u[1]*w[1])/(Math.sqrt(u[0]*u[0]+u[1]*u[1])*Math.sqrt(w[0]*w[0]+w[1]*w[1])))*180/Math.PI;}
+function dist(P,a,b){var x=P[a][0]-P[b][0],y=P[a][1]-P[b][1];return Math.sqrt(x*x+y*y);}
+function proj(P,deg){var r=deg*Math.PI/180,u=[-Math.sin(r),Math.cos(r)],p={};
+ for(var k in P)p[k]=P[k][0]*u[0]+P[k][1]*u[1];return p;}
+function middleOf(p){var ks=["A","B","C"].sort(function(a,b){return p[a]-p[b];});return ks[1];}
+function third(){var ks=["A","B","C"];for(var i=0;i<3;i++)if(ks[i]!==st.z&&ks[i]!==st.o)return ks[i];}
+function render(){
+ var P=TRI[st.t],r=st.th*Math.PI/180,d=[Math.cos(r),Math.sin(r)],u=[-d[1],d[0]];
+ var S0=[G[0]+R*d[0],G[1]+R*d[1]],p=proj(P,st.th),ks=["A","B","C"],o='';
+ o+='<text x="20" y="26" class="l">Drawing 2. The edge view, as the eye turns</text>';
+ var V={},F={};
+ for(var i=0;i<3;i++){var k=ks[i];V[k]=[G[0]+P[k][0],G[1]+P[k][1]];F[k]=[S0[0]+p[k]*u[0],S0[1]+p[k]*u[1]];}
+ o+='<polygon points="'+ks.map(function(k){return n(V[k][0])+','+n(V[k][1]);}).join(' ')+'" fill="var(--shade)" stroke="'+SOFT+'" stroke-width="1"/>';
+ for(i=0;i<3;i++)o+=seg(V[ks[i]],F[ks[i]],'stroke="'+SOFT+'" stroke-width="1" stroke-dasharray="4 4"');
+ var pmin=Math.min(p.A,p.B,p.C),pmax=Math.max(p.A,p.B,p.C);
+ var e1=[S0[0]+(pmin-16)*u[0],S0[1]+(pmin-16)*u[1]],e2=[S0[0]+(pmax+16)*u[0],S0[1]+(pmax+16)*u[1]];
+ o+=seg(e1,e2,'stroke="'+INK+'" stroke-width="3" stroke-linecap="round"');
+ o+=txt(S0[0]+(pmax+30)*u[0],S0[1]+(pmax+30)*u[1],"L","s");
+ o+=txt(S0[0]+(pmin-30)*u[0],S0[1]+(pmin-30)*u[1],"R","s");
+ var E=[G[0]+(R+46)*d[0],G[1]+(R+46)*d[1]];
+ o+='<circle cx="'+n(E[0])+'" cy="'+n(E[1])+'" r="7" fill="var(--card)" stroke="'+HOT+'" stroke-width="2"/>';
+ o+=seg([E[0]-7*d[0],E[1]-7*d[1]],[E[0]-20*d[0],E[1]-20*d[1]],'stroke="'+HOT+'" stroke-width="2" stroke-linecap="round"');
+ for(i=0;i<3;i++){k=ks[i];
+  o+='<circle cx="'+n(V[k][0])+'" cy="'+n(V[k][1])+'" r="5" fill="'+INK+'"/>';
+  o+='<circle cx="'+n(F[k][0])+'" cy="'+n(F[k][1])+'" r="5" fill="'+INK+'"/>';
+  var len=Math.sqrt(P[k][0]*P[k][0]+P[k][1]*P[k][1]);
+  o+=txt(V[k][0]+16*P[k][0]/len,V[k][1]+16*P[k][1]/len,k,"l");}
+ var groups=[],used={};
+ for(i=0;i<3;i++){k=ks[i];if(used[k])continue;var g=[k];
+  for(var j=i+1;j<3;j++){if(Math.abs(p[ks[j]]-p[k])<0.6){g.push(ks[j]);used[ks[j]]=1;}}
+  groups.push(g);}
+ var gs=groups.slice().sort(function(x,y){return p[x[0]]-p[y[0]];}),prevP=-1e9,prevOut=false;
+ for(i=0;i<gs.length;i++){var f=F[gs[i][0]],lab=gs[i].join(" "),hw=(gs[i].length>1?14:5);
+  var off=12+hw*Math.abs(d[0])+6*Math.abs(d[1]);
+  var close=(p[gs[i][0]]-prevP)<17,out=close&&!prevOut;
+  if(out)off+=17;
+  prevP=p[gs[i][0]];prevOut=out;
+  o+=txt(f[0]+off*d[0],f[1]+off*d[1],lab,"l");}
+ o+='<circle cx="'+CC[0]+'" cy="'+CC[1]+'" r="'+CR+'" fill="none" stroke="'+INK+'" stroke-width="1.5"/>';
+ var sides=[["A","B"],["A","C"],["B","C"]],bd=[];
+ for(i=0;i<3;i++){var a=sideAngle(P,sides[i][0],sides[i][1]),ar=a*Math.PI/180,c=Math.cos(ar),s=Math.sin(ar);
+  bd.push({a:a,name:sides[i][0]+sides[i][1]});
+  o+=seg([CC[0]-CR*c,CC[1]-CR*s],[CC[0]+CR*c,CC[1]+CR*s],'stroke="'+INK+'" stroke-width="1.5"');
+  var sg=(Math.abs(s)<=0.05)?(c>0?1:-1):1;
+  var lx=CC[0]+sg*(CR+14)*c,ly=CC[1]+sg*(CR+14)*s;
+  o+=txt(lx,ly,sides[i][0]+sides[i][1],"s");}
+ bd.sort(function(x,y){return x.a-y.a;});
+ o+=seg([CC[0]-CR*d[0],CC[1]-CR*d[1]],CC,'stroke="'+HOT+'" stroke-width="1.5" stroke-dasharray="3 4"');
+ o+=seg(CC,[CC[0]+CR*d[0],CC[1]+CR*d[1]],'stroke="'+HOT+'" stroke-width="2.5" stroke-linecap="round"');
+ o+='<circle cx="'+n(CC[0]+CR*d[0])+'" cy="'+n(CC[1]+CR*d[1])+'" r="5.5" fill="'+HOT+'"/>';
+ for(i=0;i<3;i++){var a0=bd[i].a,a1=(i<2)?bd[i+1].a:bd[0].a+180,mid=(a0+a1)/2,mk=middleOf(proj(P,mid));
+  for(var h=0;h<2;h++){var mr=(mid+180*h)*Math.PI/180;
+   o+=txt(CC[0]+40*Math.cos(mr),CC[1]+40*Math.sin(mr),mk,"l");}}
+ o+='<text x="'+CC[0]+'" y="'+(CC[1]+CR+46)+'" text-anchor="middle" class="s">circle of directions</text>';
+ document.getElementById("d2").innerHTML=o;
+
+ var ord=groups.slice().sort(function(x,y){return p[y[0]]-p[x[0]];});
+ var ordS=ord.map(function(g){return g.length>1?g.join(" and ")+" on one spot":g[0];}).join(", then ");
+ var hh='<div><b>The eye stands at</b> '+(Math.round(st.th*10)/10)+'°.</div>';
+ hh+='<div><b>Order on the stroke</b>, from the eye\'s left to its right: '+ordS+'.</div>';
+ if(groups.length===3)hh+='<div><b>In the middle:</b> '+middleOf(p)+'.</div>';
+ else hh+='<div><b>In the middle:</b> no point. Two points coincide, and are about to pass each other.</div>';
+ var w=pmax-pmin;
+ hh+='<div><b>Length of the stroke:</b> '+w.toFixed(1)+' units of the drawing.</div>';
+ var T=third(),den=p[st.o]-p[st.z],num=p[T]-p[st.z];
+ hh+='<div><b>Label of '+T+'</b>, with 0 at '+st.z+' and 1 at '+st.o+': ';
+ if(Math.abs(den)<0.6)hh+='no number. The 0 point and the 1 point coincide.';
+ else{var lam=num/den;
+  if(Math.abs(num)<0.6)hh+='0. '+T+' falls on the 0 point.';
+  else if(Math.abs(p[T]-p[st.o])<0.6)hh+='1. '+T+' falls on the 1 point.';
+  else hh+=lam.toFixed(2)+', which lies '+(lam<0?'below 0':(lam<1?'between 0 and 1':'above 1'))+'.';}
+ hh+='</div>';
+ if(groups.length===2){var pair=null;for(i=0;i<groups.length;i++)if(groups[i].length===2)pair=groups[i];
+  var sl=dist(P,pair[0],pair[1]);
+  hh+='<div><b>Looking along side '+pair[0]+pair[1]+'.</b> The stroke\'s length is the triangle\'s height above that side. One half × '+sl.toFixed(1)+' × '+w.toFixed(1)+' = '+(0.5*sl*w).toFixed(0)+', the area of the triangle.</div>';}
+ else{hh+='<div><b>Ranges:</b> A is in the middle for '+angleAt(P,"A","B","C").toFixed(0)+'° of each half-turn, B for '+angleAt(P,"B","A","C").toFixed(0)+'°, C for '+angleAt(P,"C","A","B").toFixed(0)+'°.</div>';}
+ document.getElementById("read").innerHTML=hh;
+ var bs=document.querySelectorAll("#lab button");
+ for(i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",(bs[i].getAttribute("data-z")===st.z&&bs[i].getAttribute("data-o")===st.o)?"true":"false");
+ bs=document.querySelectorAll("#shape button");
+ for(i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",(+bs[i].getAttribute("data-t")===st.t)?"true":"false");
+}
+var sl=document.getElementById("th");
+sl.addEventListener("input",function(){st.th=+sl.value;render();});
+function each(sel,fn){var bs=document.querySelectorAll(sel);for(var i=0;i<bs.length;i++)bs[i].addEventListener("click",fn);}
+each("#along button",function(){var s=this.getAttribute("data-s"),a=sideAngle(TRI[st.t],s[0],s[1]);
+ var c=[a,a+180],best=c[0],bd=1e9;
+ for(var i=0;i<2;i++){var dd=Math.abs(c[i]-st.th);if(dd<bd){bd=dd;best=c[i];}}
+ st.th=best;sl.value=Math.round(best);render();});
+each("#lab button",function(){st.z=this.getAttribute("data-z");st.o=this.getAttribute("data-o");render();});
+each("#shape button",function(){st.t=+this.getAttribute("data-t");render();});
+render();
+})();
+</script>
+</body>
+</html>
